@@ -21,64 +21,94 @@
 <meta name="twitter:image" content="https://maryna-smm.netlify.app/slides/1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Noto+Serif:wght@400;600&family=Playfair+Display:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&family=Marck+Script&family=Playfair+Display:wght@600;700&display=swap">
+<script>
+/* Swarm gate, before first paint: the cursor intro runs only for people (no reduced motion, no data saver,
+   no bots or automation); ?swarm=on|off overrides. If the intro script never starts, the page shows itself. */
+(function(w){try{var d=document.documentElement,n=navigator,q=/[?&]swarm=(on|off)\b/.exec(location.search),run;
+if(q)run=q[1]==='on';else run=!((w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(n.connection&&n.connection.saveData)||n.webdriver||/bot|crawl|spider|slurp|facebookexternalhit|headless|lighthouse/i.test(n.userAgent)||(n.deviceMemory&&n.deviceMemory<2));
+if(run){d.classList.add('sw','swi');setTimeout(function(){if(!w.__sw)d.classList.remove('sw','swi')},3500)}}catch(e){}})(window);
+</script>
 <style>
-/* VOICE occasion: a young SMM manager's portfolio for her first clients, elegant and hushed
-   IDEA her own lookbook: grey cover stock, oxblood pages and script headings, as in her slides
-   PICTURE the presentation itself, slide after slide, each opening full screen on tap
-   COLOUR grey #e6e6e6 ground, oxblood #360000 bands, ink #250000, blush #e1d8d9, wine #8c1c2c accent
-   TYPE Playfair Display + Noto Serif, Great Vibes for script headings
-   LAYOUT laptop: name left, links and button right, slides in one wide column; phone: name, button, slides full width */
-:root{color-scheme:light;--bg:#e6e6e6;--ink:#250000;--ox:#360000;--blush:#e1d8d9;--wine:#8c1c2c;--milk:#f3eded}
+/* VOICE a young SMM manager's portfolio for her first clients: confident, a little playful
+   IDEA her team of "cursors" (strategy, reels, stories, design, content) builds the page in front of you
+   COLOUR deep oxblood ink #170a0c, milk #f6f1f0, signal rose #d43a56, wine #8c1c2c, paper #efe9e8 for stories
+   TYPE Playfair Display headings, Great Vibes script role, Commissioner text, JetBrains Mono labels */
+:root{--ink:#170a0c;--ink2:#211013;--line:rgba(246,241,240,.12);--line2:rgba(246,241,240,.24);--milk:#f6f1f0;--mute:#c2b1b2;--paper:#efe9e8;--pink:#250000;--pmute:#6b5153;--wine:#8c1c2c;--signal:#d43a56;--signal2:#ff7b93;
+--sans:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Playfair Display",Georgia,serif;--script:"Great Vibes","Marck Script",cursive;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:var(--ink);color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--milk);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%}
 body.lock{overflow:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+:focus-visible{outline:2px solid var(--signal2);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1000px;margin-inline:auto}
-.head{padding-bottom:clamp(18px,2.4vw,28px)}
-.head .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px}
-.who{margin-right:auto}
-h1{margin:0;font:700 clamp(40px,6vw,56px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
-.role{margin:4px 0 0;font:400 clamp(26px,3.2vw,34px)/1.1 "Great Vibes","Marck Script",cursive;color:var(--wine)}
-.links{display:flex;flex-wrap:wrap;gap:0 20px}
-.links a{display:inline-block;padding:11px 0;text-decoration:none;border-bottom:1px solid transparent}
-.links a:hover{border-bottom-color:currentColor}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--ox);color:var(--milk);text-decoration:none;font-weight:600;white-space:nowrap;transition:background .2s}
-.btn:hover{background:var(--wine)}
-.btn svg{width:20px;height:20px;flex:none}
-.deck-band{padding-top:0}
-.deck{display:grid;gap:clamp(14px,2.2vw,26px)}
-.slide{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--ox);cursor:zoom-in;box-shadow:0 0 0 1px rgba(37,0,0,.14),0 3px 10px -4px rgba(37,0,0,.3)}
-.slide:first-child{background:var(--bg)}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:10;background:rgba(23,10,12,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;text-decoration:none}
+.logo b{font:700 22px/1 var(--serif)}
+.logo span{color:var(--signal2)}
+.nav{display:flex;gap:4px 22px}
+.nav a{padding:10px 0;color:var(--mute);text-decoration:none;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav a:hover{color:var(--milk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:0;border-radius:6px;background:var(--signal);color:#fff;text-decoration:none;font:600 15px/1.2 var(--sans);white-space:nowrap;cursor:pointer;transition:background .2s}
+.btn:hover{background:#e14a65}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.link{display:inline-flex;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid var(--line2);text-decoration:none;font-weight:500}
+.link:hover{border-bottom-color:currentColor}
+.hero{padding:clamp(44px,8vw,110px) 0 clamp(30px,5vw,56px)}
+.hero-g{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{margin:0 0 18px;color:var(--signal2)}
+h1{margin:0;font:700 clamp(64px,10vw,124px)/.92 var(--serif);letter-spacing:-.03em}
+h1>span{display:block}
+.role{margin-top:8px;font:400 clamp(40px,5.6vw,66px)/1.05 var(--script);letter-spacing:0;color:var(--signal2)}
+.lead{margin:26px 0 0;max-width:33em;font-size:clamp(17px,1.6vw,19px)}
+.lead2{margin:12px 0 0;max-width:36em;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.chips li{padding:6px 10px;border:1px solid var(--line2);border-radius:4px;color:var(--mute)}
+.me{position:relative;justify-self:center;width:min(100%,340px);margin:0}
+.me img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line2),0 0 0 10px var(--ink),0 0 0 11px rgba(255,123,147,.55)}
+.me a{position:absolute;right:-4px;bottom:9%;padding:6px 10px;border-radius:4px;background:var(--milk);color:var(--ink);text-decoration:none}
+.idx{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:clamp(36px,6vw,64px);padding-top:16px;border-top:1px solid var(--line);color:var(--mute)}
+.idx a{padding:6px 0;text-decoration:none}
+.idx a:hover{color:var(--milk)}
+.idx b{margin-right:8px;font-weight:500;color:var(--signal2)}
+.sec{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+.sec-h{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:8px 22px;margin-bottom:28px}
+.sec-h .n{color:var(--signal2);padding-bottom:6px}
+h2{margin:0;font:700 clamp(36px,4.8vw,56px)/1.04 var(--serif);letter-spacing:-.02em}
+.sec-h p{margin:0;max-width:28em;justify-self:end;text-align:right;color:var(--mute)}
+.paper{background:var(--paper);color:var(--pink);border-top:0}
+.paper .sec-h p{color:var(--pmute)}
+.paper .sec-h .n{color:var(--wine)}
+.deck{display:grid;gap:18px;max-width:1000px}
+.slide{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--ink2);cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.slide:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line2),0 22px 44px -22px #000}
 .slide img{width:100%;height:auto;aspect-ratio:16/9}
-.slide .pi{left:50%;top:50%;bottom:auto;width:64px;height:64px;margin:-32px 0 0 -32px}
-.slide .pi svg{width:24px;height:24px}
-.hint{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:#5e3a3d}
-.hint svg{width:16px;height:16px;flex:none}
-.dark{background:var(--ox);color:var(--milk)}
-.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:22px}
-h2{margin:0;font-weight:400}
-.script{font:400 clamp(44px,5.4vw,58px)/1 "Great Vibes","Marck Script",cursive}
-.sub{margin:0;opacity:.82}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr));gap:12px}
-.tile{position:relative;aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:#1d0000;cursor:pointer}
-.tile img{width:100%;height:100%;object-fit:cover}
-.pi{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff}
+.pi{position:absolute;left:10px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff}
 .pi svg{width:15px;height:15px}
-.st .tile{padding:3px;background:linear-gradient(160deg,var(--wine),var(--blush))}
-.st .tile img{border-radius:9px}
-.foot{background:var(--ink);color:var(--milk)}
-.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
-.foot h2{font:700 clamp(32px,4.4vw,48px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
-.btn.lt{background:var(--milk);color:var(--ink)}
-.btn.lt:hover{background:var(--blush)}
+.slide .pi{left:50%;top:50%;bottom:auto;width:66px;height:66px;margin:-33px 0 0 -33px;background:var(--signal)}
+.slide .pi svg{width:24px;height:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr));gap:12px}
+.tile{position:relative;aspect-ratio:9/16;padding:0;border:0;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 34px -18px rgba(0,0,0,.75)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.paper .tile{box-shadow:0 0 0 1px rgba(37,0,0,.12)}
+.fin{padding:clamp(60px,9vw,120px) 0;background:var(--signal);color:#fff;text-align:center;scroll-margin-top:64px}
+.fin h2{font-size:clamp(38px,5.8vw,66px)}
+.fin p{margin:16px auto 30px;max-width:30em;opacity:.92}
+.fin .btn{background:var(--ink)}
+.fin .btn:hover{background:#000}
+.fin .at{display:block;width:max-content;margin:18px auto 0;padding:8px 0}
+.foot{padding:24px 0;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .ov{position:fixed;inset:0;z-index:20;background:#120000;color:#fff;animation:fade .2s ease-out}
 @keyframes fade{from{opacity:0}}
 .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
@@ -111,51 +141,98 @@ h2{margin:0;font-weight:400}
 #lb.r .track img{max-width:calc(100vh - 190px);max-width:calc(100svh - 190px);max-height:calc(100vw - 40px);transform:rotate(90deg)}
 #lb.r .track video{width:calc(100vh - 190px);width:calc(100svh - 190px);max-width:none;max-height:calc(100vw - 40px);transform:rotate(90deg)}
 }
+/* cursor swarm */
+.sw [data-b]{opacity:0}
+.sw [data-b].on{opacity:1}
+[data-b].in,.in{animation:bin .55s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes bin{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.swi .sec:not(.built) .sec-h h2:not(.on){visibility:hidden}
+.swi .sec:not(.built) :is(.tile,.slide){opacity:0}
+#swarm{position:fixed;inset:0;z-index:15;overflow:hidden;pointer-events:none}
+.ag{position:absolute;left:0;top:0;will-change:transform;transition:opacity .6s}
+.ag svg{display:block;width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.ag i{position:absolute;left:15px;top:19px;padding:3px 7px;border-radius:3px;font:500 11px/1.2 var(--mono);font-style:normal;letter-spacing:.04em;white-space:nowrap}
+#swarm.dim .ag{opacity:.38}
+#swarm.dock .ag{opacity:.55}
+#swarm.dock .ag i{opacity:0}
+.ag i{transition:opacity .3s}
+.gx,.gy{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s}
+.gx{width:100%;border-top:1px dashed rgba(255,123,147,.4)}
+.gy{height:100%;border-left:1px dashed rgba(255,123,147,.4)}
+.mq{position:absolute;border:1px dashed var(--signal2);border-radius:2px;background:rgba(212,58,86,.08);transition:opacity .4s}
+.spark{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--signal2)}
+.hud{position:fixed;left:16px;bottom:16px;z-index:16;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 280px);padding:8px 12px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s;pointer-events:none}
+.hud b{flex:none;width:7px;height:7px;border-radius:50%;background:var(--signal2);animation:pulse 1s infinite}
+.hud span{overflow:hidden;text-overflow:ellipsis}
+@keyframes pulse{50%{opacity:.25}}
+.swc{position:fixed;right:16px;bottom:16px;z-index:16;display:flex;gap:6px}
+.swc button{min-height:38px;padding:6px 12px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);color:var(--milk);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.swc button:hover{border-color:var(--milk)}
+.swc button[aria-pressed=true]{background:var(--signal);border-color:var(--signal)}
+@media(max-width:860px){.hero-g{grid-template-columns:1fr}.me{justify-self:start;width:min(62vw,250px)}.nav{display:none}.sec-h{grid-template-columns:auto 1fr}.sec-h p{grid-column:1/-1;justify-self:start;text-align:left}}
+@media(max-width:600px){.hud{bottom:62px;max-width:calc(100vw - 32px)}.top .btn{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="band head">
+<header class="top">
   <div class="wrap">
-    <div class="who">
-      <h1>Марина</h1>
-      <p class="role">Social Media Manager</p>
-    </div>
-    <nav class="links" id="nav" aria-label="Розділи"></nav>
-    <a class="btn" href="https://instagram.com/maryna_zmr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Написати в Instagram</a>
+    <a class="logo" href="#top" data-b="pop"><b>Марина</b><span class="mono">SMM</span></a>
+    <nav class="nav links" id="nav" aria-label="Розділи" data-b="mq"></nav>
+    <a class="btn sm" href="https://instagram.com/maryna_zmr" data-b="pop">Написати</a>
   </div>
 </header>
 
-<main>
-  <section id="presentation" class="band deck-band">
-    <h2 class="vh">Презентація</h2>
+<main id="top">
+  <section class="hero">
     <div class="wrap">
-      <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>Натисніть на слайд, щоб відкрити на весь екран</p>
+      <div class="hero-g">
+        <div>
+          <p class="eyebrow mono" data-b="type">Портфоліо · Social Media Manager</p>
+          <h1><span data-b="type">Марина</span><span class="role" data-b="type">Social Media Manager</span></h1>
+          <p class="lead" data-b="mq">Допомагаю бізнесам виходити на новий рівень у соціальних мережах.</p>
+          <p class="lead2" data-b="mq">Пишу SMM-стратегії та створюю весь контент: reels, сторіс і каруселі. Працюю у Figma, Canva, VN, InShot і CapCut.</p>
+          <div class="cta" data-b="mq"><a class="btn" href="https://instagram.com/maryna_zmr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Написати в Instagram</a><a class="link" href="#presentation">Дивитися роботи ↓</a></div>
+          <ul class="chips mono" aria-label="Що роблю"><li data-b="pop">Стратегія</li><li data-b="pop">Контент-план</li><li data-b="pop">Reels</li><li data-b="pop">Сторіс</li><li data-b="pop">Каруселі</li></ul>
+        </div>
+        <figure class="me" data-b="mq"><img src="me.jpg" width="408" height="408" alt="Марина" fetchpriority="high"><a class="mono" href="https://instagram.com/maryna_zmr">@maryna_zmr</a></figure>
+      </div>
+      <nav class="idx mono" aria-label="Зміст" data-b="mq"><a href="#presentation"><b>01</b>Презентація</a><a href="#video"><b>02</b>Відео</a><a href="#stories"><b>03</b>Сторіс</a><a href="#contacts"><b>04</b>Контакти</a></nav>
+    </div>
+  </section>
+
+  <section id="presentation" class="sec">
+    <div class="wrap">
+      <div class="sec-h"><span class="n mono">01</span><h2>Презентація</h2><p>Хто я, як працюю, пакети та ціни. Натисніть на слайд, щоб відкрити на весь екран.</p></div>
       <div class="deck" id="deck"></div>
     </div>
   </section>
 
-  <section id="video" class="band dark" hidden>
+  <section id="video" class="sec" hidden>
     <div class="wrap">
-      <div class="sec-h"><h2 class="script">Відео</h2><p class="sub">Натисніть, щоб переглянути зі звуком</p></div>
+      <div class="sec-h"><span class="n mono">02</span><h2>Відео</h2><p>Reels для клієнтів: салон краси, SPA, квітковий магазин, танцювальна студія. Натисніть, щоб переглянути зі звуком.</p></div>
       <div class="grid" id="vGrid"></div>
     </div>
   </section>
 
-  <section id="stories" class="band" hidden>
+  <section id="stories" class="sec paper" hidden>
     <div class="wrap">
-      <div class="sec-h"><h2 class="script">Сторіс</h2><p class="sub">Натисніть, щоб переглянути</p></div>
+      <div class="sec-h"><span class="n mono">03</span><h2>Сторіс</h2><p>За проєктами: спершу колаж, далі «Що дає SMM» і самі сторіс.</p></div>
       <div class="grid st" id="sGrid"></div>
+    </div>
+  </section>
+
+  <section id="contacts" class="fin">
+    <div class="wrap">
+      <h2>Хочете так само для свого бізнесу?</h2>
+      <p>Напишіть мені в Instagram, обговоримо ваш проєкт.</p>
+      <a class="btn" href="https://instagram.com/maryna_zmr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Написати в Instagram</a>
+      <a class="at mono" href="https://instagram.com/maryna_zmr">@maryna_zmr</a>
     </div>
   </section>
 </main>
 
-<footer id="contacts" class="band foot">
-  <div class="wrap">
-    <h2>Напишіть мені</h2>
-    <a class="btn lt" href="https://instagram.com/maryna_zmr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram @maryna_zmr</a>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><span>Марина · Social Media Manager</span><a href="https://instagram.com/maryna_zmr">Instagram @maryna_zmr</a></div></footer>
 
 <div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Презентація на весь екран" hidden>
   <div class="track" id="lbTrack"></div>
@@ -301,6 +378,182 @@ document.addEventListener('keydown',e=>{
   else if(!pl.hidden){if(e.key==='Escape')closePl();else if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();else if(e.key===' '){e.preventDefault();paused?resume():pause()}}
 });
 }
+</script>
+<script>
+/* Cursor swarm: Marina's "team" of cursors builds the hero, then waits and builds each section as it scrolls in.
+   Sound is synthesized (Web Audio), off until the visitor turns it on. Skip/Esc shows everything at once. */
+(function(){
+const root=document.documentElement;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const fine=matchMedia('(pointer:fine)').matches;
+
+/* ---- sound ---- */
+const snd=(()=>{let ctx=null,on=false,last=0;
+  const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+  const env=(g,t,a,d,v)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+  const noise=(c,dur)=>{const b=c.createBuffer(1,Math.ceil(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s};
+  const tone=(type,f0,f1,dur,vol)=>{const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);o.connect(g).connect(c.destination);env(g,t,.003,dur,vol);o.start(t);o.stop(t+dur+.05)};
+  return {
+    isOn:()=>on,
+    setOn(v){on=v;if(v)ac()},
+    tick(){if(!on)return;const c=ac();if(!c)return;const t=c.currentTime;if(t-last<.03)return;last=t;const s=noise(c,.03),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.frequency.value=2400+Math.random()*1800;f.Q.value=1.3;s.connect(f).connect(g).connect(c.destination);env(g,t,.002,.03,.22);s.start(t);s.stop(t+.05)},
+    click(){if(on)tone('sine',980,420,.09,.12)},
+    hover(){if(on)tone('triangle',1500+Math.random()*300,0,.04,.035)},
+    whoosh(){if(!on)return;const c=ac();if(!c)return;const t=c.currentTime,s=noise(c,.45),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2600,t+.32);s.connect(f).connect(g).connect(c.destination);env(g,t,.09,.32,.07);s.start(t);s.stop(t+.47)}
+  }})();
+
+/* hover/click sounds and "magnetic" buttons work with or without the swarm */
+let hv=0;
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.tile,.slide,.btn,.link,.nav a,.idx a');if(t&&t!==hv){hv=t;snd.hover()}else if(!t)hv=0});
+document.addEventListener('click',e=>{if(e.target.closest('.tile,.slide,.btn,.link,.nav a,.idx a'))snd.click()});
+if(fine)document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.22}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transform=''});
+});
+
+/* sound button: always available, top of the swarm controls */
+const box=document.createElement('div');box.className='swc';
+const mk=t=>{const b=document.createElement('button');b.type='button';b.textContent=t;box.append(b);return b};
+const bS=mk('Звук');bS.setAttribute('aria-pressed','false');
+bS.addEventListener('click',()=>{snd.setOn(!snd.isOn());bS.setAttribute('aria-pressed',String(snd.isOn()));snd.click()});
+document.body.append(box);
+
+if(!root.classList.contains('sw'))return;
+window.__sw=1;
+
+const touch=!fine||innerWidth<700;
+const NAMES=touch?['Reels','Сторіс','Дизайн']:['Стратегія','Reels','Сторіс','Дизайн','Контент'];
+const COL=[['#d43a56','#fff','#fff'],['#f6f1f0','#170a0c','#170a0c'],['#ff7b93','#170a0c','#170a0c'],['#e1d8d9','#170a0c','#170a0c'],['#8c1c2c','#fff','#fff']];
+const layer=document.createElement('div');layer.id='swarm';layer.setAttribute('aria-hidden','true');
+const gx=document.createElement('div');gx.className='gx';const gy=document.createElement('div');gy.className='gy';layer.append(gx,gy);
+document.body.append(layer);
+const hud=document.createElement('div');hud.className='hud';hud.setAttribute('aria-hidden','true');hud.innerHTML='<b></b><span></span>';document.body.append(hud);
+const bK=mk('Пропустити');
+const say=t=>{hud.style.opacity='1';hud.lastChild.textContent=t};
+
+const agents=NAMES.map((n,i)=>{
+  const [bg,fg,st]=COL[i%COL.length],el=document.createElement('div');el.className='ag';
+  el.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 2.5l15 8.6-6.6 1.5-3 6.9z" fill="${bg}" stroke="${st==='#fff'?'#fff':'#170a0c'}" stroke-width="1.3" stroke-linejoin="round"/></svg><i style="background:${bg};color:${fg}">${n}</i>`;
+  layer.append(el);
+  const a=Math.PI*2*i/NAMES.length+.4,R=Math.hypot(innerWidth,innerHeight)*.6;
+  return {el,name:n,x:innerWidth/2+Math.cos(a)*R,y:innerHeight/2+Math.sin(a)*R,tw:null,busy:false,ph:Math.random()*6.3};
+});
+agents.forEach(a=>{a.go=(x,y,d,straight)=>new Promise(res=>{const dx=x-a.x,dy=y-a.y,dist=Math.hypot(dx,dy),k=straight?0:(Math.random()-.5)*.5;
+  a.tw={x0:a.x,y0:a.y,x1:x,y1:y,cx:a.x+dx/2-dy*k,cy:a.y+dy/2+dx*k,t0:performance.now(),d:d||Math.max(320,Math.min(950,dist*1.1)),res}})});
+
+let mode='build',lead=null,mx=innerWidth*.62,my=innerHeight*.45,moved=0,ended=false,total=0,done=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;moved=performance.now();layer.classList.remove('dim')},{passive:true});
+
+function frame(now){
+  if(mode==='gone')return;
+  agents.forEach((a,i)=>{
+    if(a.tw){const w=a.tw,t=Math.min(1,(now-w.t0)/w.d),e=ease(t),u=1-e;a.x=u*u*w.x0+2*u*e*w.cx+e*e*w.x1;a.y=u*u*w.y0+2*u*e*w.cy+e*e*w.y1;if(t>=1){a.tw=null;w.res()}}
+    else if(!a.busy&&mode==='idle'){
+      let tx,ty,k;
+      if(!touch){
+        const still=now-moved>2500,ld=agents[i-1];
+        if(!ld||ld.busy){tx=mx+26+(still?Math.cos(now/1300+a.ph)*70:0);ty=my+24+(still?Math.sin(now/1700+a.ph)*46:0);k=.1}
+        else{tx=ld.x+16;ty=ld.y+24;k=.16}
+        if(now-moved>7000)layer.classList.add('dim');
+      }else{tx=innerWidth-26+Math.sin(now/1500+a.ph)*3;ty=innerHeight-120-i*20;k=.08}
+      a.x+=(tx-a.x)*k;a.y+=(ty-a.y)*k;
+    }
+    a.el.style.transform=`translate3d(${a.x}px,${a.y}px,0)`;
+  });
+  layer.classList.toggle('dock',touch&&mode==='idle'&&!agents.some(x=>x.busy));
+  if(lead&&lead.busy){gx.style.opacity=gy.style.opacity='1';gx.style.transform=`translateY(${lead.y}px)`;gy.style.transform=`translateX(${lead.x}px)`}else gx.style.opacity=gy.style.opacity='0';
+  requestAnimationFrame(frame);
+}
+
+function sparks(x,y){for(let i=0;i<7;i++){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';layer.append(s);const a=Math.random()*6.3,d=14+Math.random()*24;
+  s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`,opacity:0}],{duration:420+Math.random()*220,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>s.remove()}}
+
+const full=new Map();
+async function typeIn(a,el,speed){
+  const t=el.textContent;full.set(el,t);
+  const s1=document.createElement('span'),s2=document.createElement('span');s2.style.visibility='hidden';s2.textContent=t;el.textContent='';el.append(s1,s2);el.classList.add('on');
+  const caret=()=>{const rs=s1.textContent?s1.getClientRects():s2.getClientRects(),r=s1.textContent?rs[rs.length-1]:rs[0];return r?{x:s1.textContent?r.right:r.left,y:r.top+r.height*.62}:null};
+  let c=caret();if(c)await a.go(c.x,c.y);
+  const per=speed||Math.max(18,Math.min(58,800/t.length));
+  for(let i=1;i<=t.length&&!ended;i++){s1.textContent=t.slice(0,i);s2.textContent=t.slice(i);c=caret();if(c){a.x=c.x;a.y=c.y}if(t[i-1]!==' ')snd.tick();await wait(per)}
+  el.textContent=t;full.delete(el);
+}
+async function marquee(a,el,clip){
+  let r=el.getBoundingClientRect();
+  let x0=r.left-6,y0=r.top-6,x1=r.right+6,y1=r.bottom+6;
+  if(clip){y0=Math.max(y0,70);y1=Math.min(y1,innerHeight-24)}
+  await a.go(x0,y0);snd.click();
+  const m=document.createElement('div');m.className='mq';layer.append(m);
+  const d=480,t0=performance.now(),p=a.go(x1,y1,d,true);
+  (function draw(){const k=Math.min(1,(performance.now()-t0)/d),e=ease(k);m.style.cssText=`left:${x0}px;top:${y0}px;width:${(x1-x0)*e}px;height:${(y1-y0)*e}px`;if(k<1)requestAnimationFrame(draw)})();
+  await p;snd.click();sparks(x1,y1);
+  if(!clip)el.classList.add('on','in');
+  await wait(200);m.style.opacity='0';setTimeout(()=>m.remove(),450);
+}
+async function pop(a,el){const r=el.getBoundingClientRect();await a.go(r.left+r.width*.5,r.top+r.height*.55);snd.click();el.classList.add('on','in');sparks(r.left+r.width*.5,r.top+r.height*.5);await wait(60)}
+
+const ACT={type:'друкує',mq:'виділяє блок',pop:'додає'};
+const jobs=[...document.querySelectorAll('[data-b]')];total=jobs.length;
+async function worker(a){
+  while(jobs.length&&!ended){
+    const el=jobs.shift(),r=el.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight-30){el.classList.add('on','in');done++;continue}
+    a.busy=true;lead=a;const kind=el.dataset.b;
+    say(`${a.name} · ${ACT[kind]} · ${Math.round(done/total*100)}%`);
+    try{if(kind==='type')await typeIn(a,el);else if(kind==='mq')await marquee(a,el);else await pop(a,el)}catch(e){el.classList.add('on','in')}
+    done++;
+  }
+  a.busy=false;
+}
+
+function showAll(){
+  ended=true;full.forEach((t,el)=>{el.textContent=t});full.clear();
+  document.querySelectorAll('[data-b]').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.add('built'));
+  root.classList.remove('sw','swi');
+}
+async function flyOut(){
+  if(mode==='gone'||mode==='out')return;mode='out';showAll();hud.style.opacity='0';
+  await Promise.all(agents.map((a,i)=>{a.busy=true;const ang=Math.PI*2*i/agents.length-.6,R=Math.hypot(innerWidth,innerHeight);return a.go(innerWidth/2+Math.cos(ang)*R,innerHeight/2+Math.sin(ang)*R,700)}));
+  mode='gone';layer.remove();hud.remove();bK.remove();removeEventListener('keydown',onKey);io&&io.disconnect();
+}
+function onKey(e){if(e.key==='Escape'&&document.getElementById('pl').hidden&&document.getElementById('lb').hidden)flyOut()}
+addEventListener('keydown',onKey);
+bK.addEventListener('click',flyOut);
+
+/* sections: a free cursor types the heading and selects the grid, then the tiles drop in */
+let io=null;const queue=[];
+async function buildSection(sec){
+  if(sec.classList.contains('built')||sec.dataset.q)return;sec.dataset.q='1';
+  let a=null;for(let t=0;t<14&&!(a=agents.find(x=>!x.busy&&!x.tw));t++)await wait(100);
+  if(!a||mode!=='idle'&&mode!=='build'){sec.classList.add('built');return}
+  a.busy=true;lead=a;
+  try{
+    const h=sec.querySelector('h2');say(`${a.name} · друкує «${h.textContent}»`);
+    await typeIn(a,h,45);
+    const g=sec.querySelector('.grid,.deck');
+    if(g&&!ended){say(`${a.name} · виділяє роботи`);await marquee(a,g,true)}
+  }catch(e){}
+  sec.classList.add('built');
+  sec.querySelectorAll('.tile,.slide').forEach((t,i)=>{t.style.animationDelay=Math.min(i,14)*45+'ms';t.classList.add('in')});
+  a.busy=false;setTimeout(()=>{if(!agents.some(x=>x.busy))hud.style.opacity='0'},1200);
+}
+
+(async()=>{
+  requestAnimationFrame(frame);
+  await Promise.race([document.fonts?document.fonts.ready:0,wait(900)]);
+  const h=document.querySelector('h1').getBoundingClientRect(),cx=Math.min(h.left+h.width*.5,innerWidth*.5),cy=h.top+h.height*.5;
+  say('команда збирає сторінку · 0%');snd.whoosh();
+  await Promise.all(agents.map((a,i)=>{const ang=Math.PI*2*i/agents.length;return a.go(cx+Math.cos(ang)*90,cy+Math.sin(ang)*60,900)}));
+  await Promise.all(agents.map((a,i)=>wait(i*110).then(()=>worker(a))));
+  if(ended)return;
+  root.classList.remove('sw');say('сторінка готова · 100%');setTimeout(()=>{if(!agents.some(x=>x.busy))hud.style.opacity='0'},1600);
+  mode='idle';bK.textContent='Сховати курсори';
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);buildSection(e.target.closest('.sec'))}}),{rootMargin:'0px 0px -25% 0px'});
+  document.querySelectorAll('.sec:not([hidden]) .sec-h').forEach(x=>io.observe(x));
+})();
+})();
 </script>
 </body>
 </html>
