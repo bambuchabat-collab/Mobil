@@ -161,16 +161,18 @@ h2{margin:0;font:700 clamp(36px,4.8vw,56px)/1.04 var(--serif);letter-spacing:-.0
 .gy{height:100%;border-left:1px dashed rgba(255,123,147,.4)}
 .mq{position:absolute;border:1px dashed var(--signal2);border-radius:2px;background:rgba(212,58,86,.08);transition:opacity .4s}
 .spark{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--signal2)}
-.hud{position:fixed;left:16px;bottom:16px;z-index:16;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 280px);padding:8px 12px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s;pointer-events:none}
+.hud{position:fixed;left:16px;bottom:62px;z-index:16;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:8px 12px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s;pointer-events:none}
 .hud b{flex:none;width:7px;height:7px;border-radius:50%;background:var(--signal2);animation:pulse 1s infinite}
 .hud span{overflow:hidden;text-overflow:ellipsis}
 @keyframes pulse{50%{opacity:.25}}
-.swc{position:fixed;right:16px;bottom:16px;z-index:16;display:flex;gap:6px}
-.swc button{min-height:38px;padding:6px 12px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);color:var(--milk);font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+/* bottom-left: Netlify's own badge sits in the bottom-right corner on the live site */
+.swc{position:fixed;left:16px;bottom:16px;z-index:16;display:flex;gap:6px}
+.swc button{min-height:38px;padding:6px 10px;border:1px solid var(--line2);border-radius:4px;background:rgba(23,10,12,.92);color:var(--milk);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .swc button:hover{border-color:var(--milk)}
 .swc button[aria-pressed=true]{background:var(--signal);border-color:var(--signal)}
 @media(max-width:860px){.hero-g{grid-template-columns:1fr}.me{justify-self:start;width:min(62vw,250px)}.nav{display:none}.sec-h{grid-template-columns:auto 1fr}.sec-h p{grid-column:1/-1;justify-self:start;text-align:left}}
-@media(max-width:600px){.hud{bottom:62px;max-width:calc(100vw - 32px)}.top .btn{padding-inline:12px}}
+@media(max-width:600px){.top .btn{padding-inline:12px}}
+@media(max-width:360px){.swc{flex-direction:column-reverse;align-items:flex-start}.hud{bottom:106px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -549,7 +551,7 @@ async function buildSection(sec){
   await Promise.all(agents.map((a,i)=>wait(i*110).then(()=>worker(a))));
   if(ended)return;
   root.classList.remove('sw');say('сторінка готова · 100%');setTimeout(()=>{if(!agents.some(x=>x.busy))hud.style.opacity='0'},1600);
-  mode='idle';bK.textContent='Сховати курсори';
+  mode='idle';bK.textContent='Сховати';bK.setAttribute('aria-label','Сховати курсори');
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);buildSection(e.target.closest('.sec'))}}),{rootMargin:'0px 0px -25% 0px'});
   document.querySelectorAll('.sec:not([hidden]) .sec-h').forEach(x=>io.observe(x));
 })();
