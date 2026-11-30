@@ -1,0 +1,396 @@
+{
+ "id": "E9",
+ "science": "CHRONOBIOLOGY / CALENDAR + DATE-SEEDED GENERATORS (C rand, MSVC, minstd, MT32/PHP, Java, .NET, V8 xorshift128+, Delphi; index arithmetic; Monday vs Thursday)",
+ "selftest_generators": true,
+ "formulas": [
+  {
+   "rule": "E9_F1_prng_frozen",
+   "n": 142,
+   "mean_hits": 1.323943661971831,
+   "expected": 1.3333333333333333,
+   "p_main": 0.5647991021804457,
+   "hits_ge3": 7,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 19,
+   "p_extra": 0.6570076160763525,
+   "hist": [
+    24,
+    55,
+    56,
+    7,
+    0,
+    0,
+    0
+   ],
+   "definition": "F1: frozen best PRNG config ('MT32', 'SCALE', 'SHUF', 'date', 'JDN') (gen, bounded-kind, procedure, mode, seed) selected on draws 0..29 by (#draws hits>=4, total hits) among 704 configs; main = its 6 numbers, extra = next bounded(7)"
+  },
+  {
+   "rule": "E9_F2_index_arith",
+   "n": 142,
+   "mean_hits": 1.4154929577464788,
+   "expected": 1.3333333333333333,
+   "p_main": 0.15296084800789916,
+   "hits_ge3": 17,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 25,
+   "p_extra": 0.15593421794073536,
+   "hist": [
+    22,
+    60,
+    43,
+    13,
+    4,
+    0,
+    0
+   ],
+   "definition": "F2: frozen best draw-index arithmetic config ('LIN', 22, 7) selected on draws 0..29 among 306 (LIN a*n+c*k mod 27; Fib/Lucas/Trib/primes/k^2/tri/k^3/2^k/Weyl at index mult*base+k); extra = next term mod 7 + 1"
+  },
+  {
+   "rule": "E9_F3_weekday_freq",
+   "n": 142,
+   "mean_hits": 1.4929577464788732,
+   "expected": 1.3333333333333333,
+   "p_main": 0.02180233055085118,
+   "hits_ge3": 18,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 18,
+   "p_extra": 0.7427595545298363,
+   "hist": [
+    18,
+    55,
+    51,
+    17,
+    1,
+    0,
+    0
+   ],
+   "definition": "F3: weekday-conditional frequency: score_i = (c_i^w + 10*c_i/N)/(N_w + 10), w = weekday of target (Mon/Thu); top 6 (tie: overall count, then number); extra = same rule on pb over draws >= 2024-10-01"
+  }
+ ],
+ "search_F1": {
+  "n_configs": 704,
+  "selected": [
+   "MT32",
+   "SCALE",
+   "SHUF",
+   "date",
+   "JDN"
+  ],
+  "selected_ge4_on_0_29": 3,
+  "selected_total_hits_0_29": 53,
+  "selected_mean_hits_0_29": 1.7666666666666666,
+  "dist_ge4count_observed": [
+   532,
+   148,
+   23,
+   1,
+   0,
+   0
+  ],
+  "dist_ge4count_expected_binom": [
+   504.12,
+   169.3,
+   27.48,
+   2.87,
+   0.22,
+   0.01
+  ],
+  "p_single_config_ge_max": 0.004405481383863431,
+  "familywise_p_max": 0.955323638159746,
+  "mean_total_hits_0_29_all_configs": 1.3364109848484849,
+  "top10": [
+   [
+    [
+     "MT32",
+     "SCALE",
+     "SHUF",
+     "date",
+     "JDN"
+    ],
+    3,
+    53
+   ],
+   [
+    [
+     "GLIBC",
+     "MOD",
+     "REJ",
+     "date",
+     "IDX0"
+    ],
+    2,
+    50
+   ],
+   [
+    [
+     "ANSIC",
+     "MOD",
+     "SHUF",
+     "date",
+     "TS18"
+    ],
+    2,
+    49
+   ],
+   [
+    [
+     "MINSTD0",
+     "MOD",
+     "SHUF",
+     "stream",
+     2024
+    ],
+    2,
+    49
+   ],
+   [
+    [
+     "DELPHI",
+     "NAT",
+     "SHUF",
+     "date",
+     "JDN"
+    ],
+    2,
+    49
+   ],
+   [
+    [
+     "ANSIC",
+     "SCALE",
+     "REJ",
+     "stream",
+     42
+    ],
+    2,
+    48
+   ],
+   [
+    [
+     "JAVA",
+     "NAT",
+     "REJ",
+     "stream",
+     2024
+    ],
+    2,
+    48
+   ],
+   [
+    [
+     "ANSIC",
+     "SCALE",
+     "REJ",
+     "date",
+     "DMY"
+    ],
+    2,
+    47
+   ],
+   [
+    [
+     "MT32",
+     "SCALE",
+     "SHUF",
+     "date",
+     "IDX1"
+    ],
+    2,
+    46
+   ],
+   [
+    [
+     "GLIBC",
+     "MOD",
+     "SHUF",
+     "stream",
+     42
+    ],
+    2,
+    45
+   ]
+  ]
+ },
+ "search_F2": {
+  "n_configs": 306,
+  "selected": [
+   "LIN",
+   22,
+   7
+  ],
+  "selected_ge4_on_0_29": 3,
+  "selected_total_hits_0_29": 54,
+  "selected_mean_hits_0_29": 1.8,
+  "dist_ge4count_observed": [
+   197,
+   87,
+   19,
+   3,
+   0,
+   0
+  ],
+  "dist_ge4count_expected_binom": [
+   219.12,
+   73.59,
+   11.94,
+   1.25,
+   0.09,
+   0.01
+  ],
+  "familywise_p_max": 0.7410332278560909,
+  "top10": [
+   [
+    [
+     "LIN",
+     22,
+     7
+    ],
+    3,
+    54
+   ],
+   [
+    [
+     "LIN",
+     2,
+     5
+    ],
+    3,
+    49
+   ],
+   [
+    [
+     "LIN",
+     18,
+     13
+    ],
+    3,
+    46
+   ],
+   [
+    [
+     "LIN",
+     15,
+     4
+    ],
+    2,
+    53
+   ],
+   [
+    [
+     "SEQ",
+     "CUBE",
+     1,
+     "n"
+    ],
+    2,
+    51
+   ],
+   [
+    [
+     "SEQ",
+     "CUBE",
+     7,
+     "n"
+    ],
+    2,
+    51
+   ],
+   [
+    [
+     "SEQ",
+     "WEYL_pi",
+     7,
+     "n+1"
+    ],
+    2,
+    50
+   ],
+   [
+    [
+     "LIN",
+     9,
+     11
+    ],
+    2,
+    49
+   ],
+   [
+    [
+     "LIN",
+     20,
+     2
+    ],
+    2,
+    49
+   ],
+   [
+    [
+     "LIN",
+     8,
+     11
+    ],
+    2,
+    47
+   ]
+  ]
+ },
+ "family_check_30_171_descriptive": {
+  "prng": {
+   "n_configs": 704,
+   "mean_of_mean_hits_30_171": 1.3342369558258644,
+   "sd_of_mean_hits": 0.07584505318797287,
+   "max_mean_hits": 1.556338028169014,
+   "min_mean_hits": 1.1126760563380282,
+   "rate_ge4": 0.01111355633802817,
+   "expected_rate_ge4": 0.011070571940137157,
+   "expected_mean": 1.3333333333333333
+  },
+  "index": {
+   "n_configs": 306,
+   "mean_of_mean_hits_30_171": 1.331377151799687,
+   "sd_of_mean_hits": 0.07005572280796643,
+   "max_mean_hits": 1.5352112676056338,
+   "min_mean_hits": 1.1690140845070423,
+   "rate_ge4": 0.011046672190002762,
+   "expected_rate_ge4": 0.011070571940137157,
+   "expected_mean": 1.3333333333333333
+  }
+ },
+ "prediction_30_11": {
+  "main": [
+   1,
+   7,
+   15,
+   21,
+   23,
+   25
+  ],
+  "extra": 6,
+  "formula": "F1"
+ },
+ "prediction_30_11_F2": {
+  "main": [
+   5,
+   6,
+   12,
+   13,
+   19,
+   26
+  ],
+  "extra": 5
+ },
+ "prediction_30_11_F3": {
+  "main": [
+   9,
+   11,
+   17,
+   19,
+   20,
+   25
+  ],
+  "extra": 2
+ }
+}

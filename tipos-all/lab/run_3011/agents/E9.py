@@ -135,7 +135,7 @@ class DOTNET:               # System.Random(int seed), legacy Knuth subtractive
         for i in range(1, 55):
             ii = (21 * i) % 55
             sa[ii] = mk
-            mk = mj - mk
+            mk = i32(mj - mk)
             if mk < 0: mk += self.MBIG
             mj = sa[ii]
         for _ in range(1, 5):
