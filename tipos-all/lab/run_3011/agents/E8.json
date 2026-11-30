@@ -1,0 +1,566 @@
+{
+ "id": "E8",
+ "science": "COMBINATORICS / NUMBER THEORY",
+ "formulas": [
+  {
+   "rule": "E8_F1",
+   "n": 142,
+   "mean_hits": 1.2605633802816902,
+   "expected": 1.3333333333333333,
+   "p_main": 0.8397458303886325,
+   "hits_ge3": 11,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 33,
+   "p_extra": 0.00289390511114227,
+   "hist": [
+    26,
+    66,
+    39,
+    9,
+    2,
+    0,
+    0
+   ],
+   "definition": "Max-entropy shape model: IPF-fit P(T) ∝ exp(Σθ_k(s_k(T))) over all C(27,6) sets to 27 shape marginals (sum/range/max-gap decile bins, #odd, decade counts, #consecutive pairs, class counts mod 3,4,5,7) of past draws, smoothed toward exact baseline with A=30 pseudo-draws; main = argmax P(T)/P0(T). Extra = pb_last + modal (pb_s−pb_{s−1}) mod 7 over past pairs dated ≥2024-10-01.",
+   "mean_hits_first_half": 1.267605633802817,
+   "mean_hits_second_half": 1.2535211267605635
+  },
+  {
+   "rule": "E8_F2",
+   "n": 142,
+   "mean_hits": 1.443661971830986,
+   "expected": 1.3333333333333333,
+   "p_main": 0.0828230949041581,
+   "hits_ge3": 21,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 0,
+   "extra_correct": 0,
+   "p_extra": null,
+   "hist": [
+    21,
+    60,
+    40,
+    19,
+    2,
+    0,
+    0
+   ],
+   "definition": "Residue-class balance between consecutive draws: for m∈{3,4,5,7}, class excess e=c−6n_m(r)/27; walk-forward β_m = Σe_s·e_{s−1}/Σe_{s−1}²; score(x)=Σ_m β_m e_{last,m}(x mod m)/n_m(x mod m); main = top-6 scores. No extra.",
+   "mean_hits_first_half": 1.4647887323943662,
+   "mean_hits_second_half": 1.4225352112676057
+  },
+  {
+   "rule": "E8_F3",
+   "n": 142,
+   "mean_hits": 1.4788732394366197,
+   "expected": 1.3333333333333333,
+   "p_main": 0.03304651402018484,
+   "hits_ge3": 15,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 0,
+   "extra_correct": 0,
+   "p_extra": null,
+   "hist": [
+    17,
+    56,
+    54,
+    14,
+    1,
+    0,
+    0
+   ],
+   "definition": "Bayes-optimal version of F1: same max-entropy shape model, inclusion probability π(x)=Σ_T P(T)1[x∈T]; main = top-6 π. No extra.",
+   "mean_hits_first_half": 1.6056338028169015,
+   "mean_hits_second_half": 1.352112676056338
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   3,
+   5,
+   11,
+   15,
+   19,
+   23
+  ],
+  "extra": 1,
+  "formula": "F1"
+ },
+ "other_predictions_30_11": {
+  "F2": {
+   "main": [
+    4,
+    9,
+    10,
+    14,
+    24,
+    25
+   ],
+   "extra": null
+  },
+  "F3": {
+   "main": [
+    11,
+    16,
+    17,
+    19,
+    25,
+    26
+   ],
+   "extra": null
+  }
+ },
+ "model_diagnostics_all172": {
+  "ipf_sweeps": 50,
+  "ipf_max_dev": 0.0001638418992335744,
+  "max_pi_over_6_27": 1.3069542477104106,
+  "min_pi_over_6_27": 0.8272440612261481,
+  "model_expected_hits_F3_set": 1.5467318330339208,
+  "model_LR_of_F1_set": 40.87942669296853,
+  "n_tied_F1": 1
+ },
+ "descriptive_tests": {
+  "shape_vs_exact": {
+   "sum (10 decile bins)": {
+    "stat": 8.918,
+    "p_mc": 0.4618769061546923,
+    "obs": [
+     13,
+     10,
+     16,
+     23,
+     14,
+     17,
+     21,
+     19,
+     19,
+     20
+    ],
+    "exp": [
+     16.76,
+     18.31,
+     15.57,
+     18.02,
+     15.4,
+     19.29,
+     18.02,
+     15.57,
+     18.31,
+     16.76
+    ]
+   },
+   "range t6-t1 (bins)": {
+    "stat": 3.516,
+    "p_mc": 0.9413029348532573,
+    "obs": [
+     20,
+     16,
+     24,
+     16,
+     15,
+     17,
+     17,
+     20,
+     11,
+     16
+    ],
+    "exp": [
+     16.87,
+     15.7,
+     23.02,
+     14.22,
+     15.77,
+     16.89,
+     17.39,
+     17.0,
+     15.44,
+     19.7
+    ]
+   },
+   "max gap (bins)": {
+    "stat": 5.778,
+    "p_mc": 0.5749212539373031,
+    "obs": [
+     24,
+     24,
+     30,
+     22,
+     21,
+     19,
+     14,
+     18
+    ],
+    "exp": [
+     21.79,
+     21.15,
+     26.42,
+     26.5,
+     22.7,
+     17.53,
+     21.37,
+     14.54
+    ]
+   },
+   "min gap": {
+    "stat": 3.688,
+    "p_mc": 0.295685215739213,
+    "obs": [
+     120,
+     45,
+     7,
+     0,
+     0
+    ],
+    "exp": [
+     128.65,
+     36.16,
+     6.65,
+     0.53,
+     0.0
+    ]
+   },
+   "odd count": {
+    "stat": 7.935,
+    "p_mc": 0.27393630318484075,
+    "obs": [
+     1,
+     13,
+     32,
+     52,
+     59,
+     12,
+     3
+    ],
+    "exp": [
+     1.0,
+     10.47,
+     37.81,
+     60.49,
+     45.37,
+     15.12,
+     1.74
+    ]
+   },
+   "decade composition (joint)": {
+    "stat": 40.914,
+    "p_mc": 0.02909854507274636,
+    "obs": [
+     0,
+     0,
+     5,
+     1,
+     6,
+     3,
+     1,
+     0,
+     5,
+     10,
+     26,
+     8,
+     1,
+     3,
+     7,
+     34,
+     21,
+     1,
+     4,
+     8,
+     11,
+     5,
+     0,
+     8,
+     3,
+     1,
+     0,
+     0
+    ],
+    "exp": [
+     0.05,
+     0.73,
+     3.29,
+     5.86,
+     4.39,
+     1.32,
+     0.12,
+     0.59,
+     5.86,
+     17.57,
+     20.08,
+     8.79,
+     1.17,
+     2.05,
+     13.67,
+     26.36,
+     17.57,
+     3.42,
+     2.73,
+     11.71,
+     13.18,
+     3.9,
+     1.46,
+     3.66,
+     1.83,
+     0.29,
+     0.33,
+     0.02
+    ]
+   },
+   "consecutive pairs": {
+    "stat": 7.219,
+    "p_mc": 0.1327933603319834,
+    "obs": [
+     52,
+     61,
+     51,
+     7,
+     1,
+     0
+    ],
+    "exp": [
+     43.35,
+     76.51,
+     42.5,
+     8.95,
+     0.67,
+     0.01
+    ]
+   },
+   "mod 3: occupied classes": {
+    "stat": 0.958,
+    "p_mc": 0.5153242337883106,
+    "obs": [
+     0,
+     28,
+     144
+    ],
+    "exp": [
+     0.15,
+     32.07,
+     139.79
+    ]
+   },
+   "mod 4: occupied classes": {
+    "stat": 1.922,
+    "p_mc": 0.3930303484825759,
+    "obs": [
+     0,
+     11,
+     75,
+     86
+    ],
+    "exp": [
+     0.01,
+     8.19,
+     82.68,
+     81.12
+    ]
+   },
+   "mod 5: occupied classes": {
+    "stat": 1.188,
+    "p_mc": 0.783660816959152,
+    "obs": [
+     0,
+     2,
+     44,
+     92,
+     34
+    ],
+    "exp": [
+     0.0,
+     2.51,
+     44.87,
+     95.86,
+     28.76
+    ]
+   },
+   "mod 7: occupied classes": {
+    "stat": 1.362,
+    "p_mc": 0.8805559722013899,
+    "obs": [
+     1,
+     13,
+     69,
+     75,
+     14
+    ],
+    "exp": [
+     0.27,
+     13.42,
+     71.59,
+     73.63,
+     13.09
+    ]
+   },
+   "mod 3: class totals (chi2)": {
+    "stat": 2.378,
+    "p_mc": 0.2328883555822209,
+    "obs": [
+     321,
+     352,
+     359
+    ],
+    "exp": [
+     344.0,
+     344.0,
+     344.0
+    ]
+   },
+   "mod 4: class totals (chi2)": {
+    "stat": 1.438,
+    "p_mc": 0.6229188540572972,
+    "obs": [
+     229,
+     264,
+     256,
+     283
+    ],
+    "exp": [
+     229.33,
+     267.56,
+     267.56,
+     267.56
+    ]
+   },
+   "mod 5: class totals (chi2)": {
+    "stat": 5.5,
+    "p_mc": 0.14914254287285636,
+    "obs": [
+     201,
+     242,
+     213,
+     171,
+     205
+    ],
+    "exp": [
+     191.11,
+     229.33,
+     229.33,
+     191.11,
+     191.11
+    ]
+   },
+   "mod 7: class totals (chi2)": {
+    "stat": 4.703,
+    "p_mc": 0.4459777011149443,
+    "obs": [
+     107,
+     136,
+     153,
+     154,
+     167,
+     165,
+     150
+    ],
+    "exp": [
+     114.67,
+     152.89,
+     152.89,
+     152.89,
+     152.89,
+     152.89,
+     152.89
+    ]
+   }
+  },
+  "shape_family_minp_calibrated": 0.34278286085695714,
+  "consecutive_balance": {
+   "mod 3": {
+    "C": -3.0,
+    "null_mean": -0.147,
+    "null_sd": 29.938,
+    "z": -0.095,
+    "beta_all": -0.0064,
+    "p_two_sided": 0.9328533573321334
+   },
+   "mod 4": {
+    "C": 36.444,
+    "null_mean": -0.043,
+    "null_sd": 27.394,
+    "z": 1.332,
+    "beta_all": 0.0562,
+    "p_two_sided": 0.1830908454577271
+   },
+   "mod 5": {
+    "C": 32.444,
+    "null_mean": -0.06,
+    "null_sd": 25.47,
+    "z": 1.276,
+    "beta_all": 0.0504,
+    "p_two_sided": 0.19929003549822508
+   },
+   "mod 7": {
+    "C": -13.0,
+    "null_mean": 0.395,
+    "null_sd": 22.224,
+    "z": -0.603,
+    "beta_all": -0.0185,
+    "p_two_sided": 0.5427728613569321
+   },
+   "extra (pb_s - pb_{s-1}) mod 7": {
+    "obs": [
+     34,
+     10,
+     22,
+     17,
+     18,
+     19,
+     23
+    ],
+    "n_pairs": 143,
+    "G": 15.511,
+    "p_mc": 0.016749162541872906
+   }
+  },
+  "holm_over_all_descriptive_tests": {
+   "sum (10 decile bins)": 1.0,
+   "range t6-t1 (bins)": 1.0,
+   "max gap (bins)": 1.0,
+   "min gap": 1.0,
+   "odd count": 1.0,
+   "decade composition (joint)": 0.5529,
+   "consecutive pairs": 1.0,
+   "mod 3: occupied classes": 1.0,
+   "mod 4: occupied classes": 1.0,
+   "mod 5: occupied classes": 1.0,
+   "mod 7: occupied classes": 1.0,
+   "mod 3: class totals (chi2)": 1.0,
+   "mod 4: class totals (chi2)": 1.0,
+   "mod 5: class totals (chi2)": 1.0,
+   "mod 7: class totals (chi2)": 1.0,
+   "mod 3": 1.0,
+   "mod 4": 1.0,
+   "mod 5": 1.0,
+   "mod 7": 1.0,
+   "extra (pb_s - pb_{s-1}) mod 7": 0.335
+  },
+  "min_raw_p": {
+   "test": "extra (pb_s - pb_{s-1}) mod 7",
+   "p": 0.016749162541872906,
+   "holm": 0.3349832508374581
+  }
+ },
+ "notes": {
+  "F1_extra_is_repeat_last": "Walk-forward modal (pb_s-pb_{s-1}) mod 7 was d=0 at every evaluated draw, so F1 extra = previous extra.",
+  "F1_extra_by_period": {
+   "2024-10..2025-10": [
+    18,
+    54,
+    7.7
+   ],
+   "2025-11..2026-11": [
+    15,
+    88,
+    12.6
+   ],
+   "format": [
+    "correct",
+    "n",
+    "expected n/7"
+   ]
+  },
+  "F1_extra_prior_art": "lab/agent_extra prereg B2 (15.11.2026) found this lag-1 repeat in discovery (<2025-11) and it FAILED its holdout (15/84, p=0.21). Low p_extra here is mostly the same discovery-period excess, not independent evidence.",
+  "F3_by_half": "mean hits 1.606 (first 71) vs 1.352 (last 71): fading.",
+  "shape_tests_summary": "No shape statistic deviates from its exact C(27,6) distribution: min raw p 0.029 (decade composition), family-calibrated min-p 0.34; consecutive residue balance mod 3/4/5/7 z in [-0.6, 1.3], p>=0.18; Holm over all 20 descriptive tests min 0.33."
+ }
+}
