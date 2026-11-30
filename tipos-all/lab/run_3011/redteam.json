@@ -1,0 +1,774 @@
+{
+ "E5_F3_verdict": "WEAKENED",
+ "E5_F3_reasons": [
+  "No look-ahead: 4 perturbation cuts (future replaced by random, fresh and warm caches) give identical predictions; single-pass = sequential; mean 1.634 reproduced.",
+  "Data snooping: the hot-number family was discovered on these same draws. Commit 32d0224 (4.11.2026, 165 draws to 2026-11-02, backtest from 2024-10-21 = the same start as harness3 t=30) found hot_last52 p=0.0023, hot_all p=0.008; the 0.5/0.35/0.15 (all/52/20) mixed formula was built next day; FINDINGS §2 told E5 it worked in 2024-25. 135 of the 142 tested draws were already mined. Final Hedge weight is on exactly these experts (mixed 0.13, ewma30 0.12, hot52 0.10, hot_all 0.08). Without the frequency family the Hedge is at chance (1.338, p=0.49).",
+  "Temporal decay: <2025-11 mean 1.815 p=1e-4; 2025-11..2026-07 1.623 p=0.014; 2026-07-30..11-26 1.371 p=0.43; 7 draws never seen by any earlier analysis 1.43 p=0.46. Plain hot_all: 1.778 / 1.547 / 1.200 (p 0.0003 / 0.053 / 0.83).",
+  "No replication with the identical procedure: Euromilióny 1212 draws mean 1.452 vs 1.485 (p=0.88), VAN 385 draws 5.418 vs 5.5 (p=0.91); hot_all/hot_52/mixed there p>=0.29.",
+  "Frequency profile not stable across eras: corr(pre-2025-11, post) = 0.25 (MC p 0.09), corr(2025-11..2026-07, last 35) = -0.11; top-6 sets disjoint except 19.",
+  "Holm over the 30 formulas of this session ignores the >45 earlier EV formulas and the post-hoc choice of the family; honest status: an exploratory effect of 2024-25 that is not confirmed out of sample."
+ ],
+ "segments": {
+  "E5_F3_hedge": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.815,
+    "p": 0.0001
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.623,
+    "p": 0.014
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.371,
+    "p": 0.4349
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.561,
+    "p": 0.0267
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.523,
+    "p": 0.0309
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.429,
+    "p": 0.4634
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.634,
+    "p": 0.0001
+   }
+  },
+  "hot_all(top6 all-history)": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.778,
+    "p": 0.0003
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.547,
+    "p": 0.0533
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.2,
+    "p": 0.8299
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.424,
+    "p": 0.2287
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.409,
+    "p": 0.2353
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.0,
+    "p": 0.8817
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.549,
+    "p": 0.0031
+   }
+  },
+  "hot_last10": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.426,
+    "p": 0.2502
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.547,
+    "p": 0.0533
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.429,
+    "p": 0.2978
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.515,
+    "p": 0.0621
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.5,
+    "p": 0.0505
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.286,
+    "p": 0.6269
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.472,
+    "p": 0.0403
+   }
+  },
+  "hot_last20": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.556,
+    "p": 0.0449
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.528,
+    "p": 0.0711
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.4,
+    "p": 0.364
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.5,
+    "p": 0.0799
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.477,
+    "p": 0.0791
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.571,
+    "p": 0.3086
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.507,
+    "p": 0.014
+   }
+  },
+  "hot_last30": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.704,
+    "p": 0.0022
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.415,
+    "p": 0.2806
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.4,
+    "p": 0.364
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.47,
+    "p": 0.1269
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.409,
+    "p": 0.2353
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.857,
+    "p": 0.0971
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.521,
+    "p": 0.0087
+   }
+  },
+  "hot_last52": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.778,
+    "p": 0.0003
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.472,
+    "p": 0.1525
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.429,
+    "p": 0.2978
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.53,
+    "p": 0.0475
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.455,
+    "p": 0.1186
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.714,
+    "p": 0.1836
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.577,
+    "p": 0.001
+   }
+  },
+  "mixed_formula_0.5/0.35/0.15": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.778,
+    "p": 0.0003
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.566,
+    "p": 0.0392
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.343,
+    "p": 0.5082
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.515,
+    "p": 0.0621
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.477,
+    "p": 0.0791
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.286,
+    "p": 0.6269
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.592,
+    "p": 0.0005
+   }
+  },
+  "ewma_h30": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.741,
+    "p": 0.0009
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.566,
+    "p": 0.0392
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.457,
+    "p": 0.2378
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.576,
+    "p": 0.0196
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.523,
+    "p": 0.0309
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.714,
+    "p": 0.1836
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.606,
+    "p": 0.0003
+   }
+  },
+  "hedge_without_frequency_family": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.537,
+    "p": 0.0605
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.264,
+    "p": 0.7325
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.143,
+    "p": 0.9087
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.182,
+    "p": 0.9223
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.216,
+    "p": 0.8973
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.0,
+    "p": 0.8817
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.338,
+    "p": 0.4919
+   }
+  },
+  "hedge_only_6_hot_experts": {
+   "a_lt_2025-11-01": {
+    "n": 54,
+    "mean": 1.778,
+    "p": 0.0003
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "mean": 1.491,
+    "p": 0.1204
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "mean": 1.429,
+    "p": 0.2978
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "mean": 1.515,
+    "p": 0.0621
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "mean": 1.466,
+    "p": 0.0974
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "mean": 1.429,
+    "p": 0.4634
+   },
+   "ALL_t>=30": {
+    "n": 142,
+    "mean": 1.585,
+    "p": 0.0007
+   }
+  }
+ },
+ "leak_tests": {
+  "perturbation": [
+   {
+    "cut": 45,
+    "cut_date": "2025-02-03",
+    "identical_t_le_cut_fresh": true,
+    "identical_after_fake_warm_cache": true
+   },
+   {
+    "cut": 88,
+    "cut_date": "2025-12-01",
+    "identical_t_le_cut_fresh": true,
+    "identical_after_fake_warm_cache": true
+   },
+   {
+    "cut": 131,
+    "cut_date": "2026-07-09",
+    "identical_t_le_cut_fresh": true,
+    "identical_after_fake_warm_cache": true
+   },
+   {
+    "cut": 160,
+    "cut_date": "2026-10-19",
+    "identical_t_le_cut_fresh": true,
+    "identical_after_fake_warm_cache": true
+   }
+  ],
+  "single_pass_equals_sequential": true
+ },
+ "replication": {
+  "EM_7of33": {
+   "draws_eval": 1212,
+   "hedge_mean": 1.4521452145214522,
+   "expected": 1.4848484848484849,
+   "p": 0.8816400224588264,
+   "p_eta_horizon": 0.6390996545859502,
+   "plain_rules_p": {
+    "hot_all": 0.4077564567845916,
+    "hot_52": 0.5009114648100903,
+    "hot_20": 0.7329195200495271,
+    "mixed_formula": 0.8565415127760933,
+    "ewma_h30": 0.742539614048826,
+    "cold_all": 0.21414599162014922
+   }
+  },
+  "VAN_11of22": {
+   "draws_eval": 385,
+   "hedge_mean": 5.418181818181818,
+   "expected": 5.5,
+   "p": 0.9129143485022392,
+   "p_eta_horizon": 0.8356453784307528,
+   "plain_rules_p": {
+    "hot_all": 0.6644564621833878,
+    "hot_52": 0.584074423046131,
+    "hot_20": 0.7515743181001127,
+    "mixed_formula": 0.2904556331601533,
+    "ewma_h30": 0.39944124192187974,
+    "cold_all": 0.5674408134570157
+   }
+  }
+ },
+ "frequency_stability": {
+  "pre_2025-11_vs_post": {
+   "n1": 84,
+   "n2": 88,
+   "corr": 0.25354439217769553,
+   "p_upper_MC": 0.09095452273863068,
+   "top6_era1": [
+    11,
+    25,
+    17,
+    19,
+    9,
+    20
+   ],
+   "top6_era2": [
+    24,
+    6,
+    19,
+    23,
+    7,
+    14
+   ]
+  },
+  "pre_2026-04_vs_MonThu_era": {
+   "n1": 106,
+   "n2": 66,
+   "corr": 0.33908675125498816,
+   "p_upper_MC": 0.041979010494752625,
+   "top6_era1": [
+    11,
+    25,
+    20,
+    17,
+    19,
+    9
+   ],
+   "top6_era2": [
+    19,
+    6,
+    7,
+    15,
+    16,
+    24
+   ]
+  },
+  "b_vs_c": {
+   "n1": 53,
+   "n2": 35,
+   "corr": -0.11175702496561567,
+   "p_upper_MC": 0.7091454272863568,
+   "top6_era1": [
+    6,
+    20,
+    24,
+    7,
+    23,
+    11
+   ],
+   "top6_era2": [
+    19,
+    16,
+    26,
+    5,
+    22,
+    23
+   ]
+  },
+  "all_history_freq_top": [
+   [
+    11,
+    53
+   ],
+   [
+    19,
+    51
+   ],
+   [
+    25,
+    48
+   ],
+   [
+    20,
+    46
+   ],
+   [
+    17,
+    44
+   ],
+   [
+    6,
+    43
+   ],
+   [
+    26,
+    43
+   ],
+   [
+    9,
+    42
+   ]
+  ],
+  "formula_ticket_freq": {
+   "7": 40,
+   "11": 53,
+   "16": 41,
+   "19": 51,
+   "20": 46,
+   "26": 43
+  },
+  "expected_per_number": 38.22222222222222
+ },
+ "extra_repeat_verdict": "PAST ONLY (not usable now): 2024-11-04..2025-10-27 17/51 = 33% vs 14.3%, p=4.8e-4; 2025-11..2026-07 11/53 = 21%, p=0.13; last 35 draws 4/35 = 11%, p=0.76; post-2025-11 15/88, p=0.27. Also Oct 2024 draws were probably still 1..4 (no pb>4 before 2024-11-04; P=0.0065 under 1..7), which inflates the harness count from 2024-10-01.",
+ "extra_repeat": {
+  "since_2024-10-01": {
+   "a_lt_2025-11-01": {
+    "n": 55,
+    "repeats": 19,
+    "rate": 0.34545454545454546,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.00013512703509137528,
+    "ci95": [
+     0.22237487784283289,
+     0.4858149509393187
+    ]
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "repeats": 11,
+    "rate": 0.20754716981132076,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.12711296763905966,
+    "ci95": [
+     0.10842282328595215,
+     0.3410713669492672
+    ]
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "repeats": 4,
+    "rate": 0.11428571428571428,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.756482869486561,
+    "ci95": [
+     0.03203116902909803,
+     0.2673780437192451
+    ]
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "repeats": 9,
+    "rate": 0.13636363636363635,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.6132250971272334,
+    "ci95": [
+     0.06429818464325537,
+     0.24314133151383904
+    ]
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "repeats": 15,
+    "rate": 0.17045454545454544,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.270562665724299,
+    "ci95": [
+     0.09865978021739524,
+     0.2655089985918243
+    ]
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "repeats": 0,
+    "rate": 0.0,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 1.0000000000000004,
+    "ci95": [
+     0.0,
+     0.4096163972250034
+    ]
+   },
+   "ALL_t>=30": {
+    "n": 143,
+    "repeats": 34,
+    "rate": 0.23776223776223776,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.0016915725207870347,
+    "ci95": [
+     0.1706222941147873,
+     0.3160857082825991
+    ]
+   }
+  },
+  "since_first_pb_gt4": {
+   "a_lt_2025-11-01": {
+    "n": 51,
+    "repeats": 17,
+    "rate": 0.3333333333333333,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.0004833864636939777,
+    "ci95": [
+     0.20758333491373632,
+     0.4792125542306299
+    ]
+   },
+   "b_2025-11-01..2026-07-29": {
+    "n": 53,
+    "repeats": 11,
+    "rate": 0.20754716981132076,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.12711296763905966,
+    "ci95": [
+     0.10842282328595215,
+     0.3410713669492672
+    ]
+   },
+   "c_2026-07-30..2026-11-26": {
+    "n": 35,
+    "repeats": 4,
+    "rate": 0.11428571428571428,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.756482869486561,
+    "ci95": [
+     0.03203116902909803,
+     0.2673780437192451
+    ]
+   },
+   "d_from_2026-04_MonThu": {
+    "n": 66,
+    "repeats": 9,
+    "rate": 0.13636363636363635,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.6132250971272334,
+    "ci95": [
+     0.06429818464325537,
+     0.24314133151383904
+    ]
+   },
+   "post_2025-11-01_all": {
+    "n": 88,
+    "repeats": 15,
+    "rate": 0.17045454545454544,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.270562665724299,
+    "ci95": [
+     0.09865978021739524,
+     0.2655089985918243
+    ]
+   },
+   "new_since_first_hot_analysis_ge_2026-11-03": {
+    "n": 7,
+    "repeats": 0,
+    "rate": 0.0,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 1.0000000000000004,
+    "ci95": [
+     0.0,
+     0.4096163972250034
+    ]
+   },
+   "ALL_t>=30": {
+    "n": 139,
+    "repeats": 32,
+    "rate": 0.2302158273381295,
+    "null": 0.14285714285714285,
+    "p_upper_exact": 0.0038615320351480403,
+    "ci95": [
+     0.1631091954681591,
+     0.3091729938479858
+    ]
+   }
+  },
+  "range_check": {
+   "first_draw_with_pb_gt_4": "2024-11-04",
+   "draws_2024-09-01_to_that": 9,
+   "pb_values": [
+    4,
+    3,
+    3,
+    2,
+    1,
+    4,
+    4,
+    1,
+    1
+   ],
+   "P_all_le4_if_uniform_1to7": 0.006496172696532428
+  }
+ },
+ "ticket_today": {
+  "popularity_factor_tiers3to5_vs_random_field_fair": {
+   "formula_E5_F3": 0.994,
+   "formula_main_with_extra6": 1.011,
+   "unpop_1": 1.142,
+   "unpop_2": 1.088
+  },
+  "model_check": {
+   "my_pair_factor": 1.1149167395169939,
+   "run2311_reported": 1.132337501875286
+  },
+  "P_prize_baseline": 0.10093240093240094,
+  "formula_P_prize_if_effect_as_last35": {
+   "point": 0.1093,
+   "ci_lo": 0.0533,
+   "ci_hi": 0.1895
+  },
+  "formula_P_prize_if_effect_as_post_2025-11": {
+   "point": 0.1463,
+   "ci_lo": 0.1005,
+   "ci_hi": 0.2015
+  },
+  "breakeven_vs_unpop_1": {
+   "extra1": {
+    "mean_hits_needed": 1.3882463762176878,
+    "excess_hits": 0.0549130428843545,
+    "P_prize_at_breakeven": 0.11311613049117142
+   },
+   "extra6": {
+    "mean_hits_needed": 1.381140017424634,
+    "excess_hits": 0.04780668409130073,
+    "P_prize_at_breakeven": 0.11149423457528147
+   }
+  },
+  "two_field_P_any_prize_fair": {
+   "unpop_1+unpop_2 (disjoint)": 0.20051349616567007,
+   "unpop_1+formula (share 20)": 0.19544609979392588,
+   "formula+unpop_2 (share 16,19)": 0.18701395223134354
+  },
+  "recommendation": "KEEP 1 2 14 15 20 21 + 6 and 10 16 18 19 23 24 + 7",
+  "why": "Most recent out-of-sample estimate of the formula: P(prize) 10.9% (95% CI 5.3-18.9%) vs 10.09% - indistinguishable from chance. The formula field holds the two most popular numbers 7 and 11: prize factor 0.99 vs 1.14 for 1 2 14 15 20 21 + 6 (about -13%), so it only pays off if the true edge is >= +0.05 hits per draw (P(prize) >= 11.1-11.3%), which the last 35 draws do not support. Mixing a formula field with an unpopular one lowers P(any prize) from 20.05% to 19.54% (shares 20) or 18.70% (shares 16, 19)."
+ }
+}
