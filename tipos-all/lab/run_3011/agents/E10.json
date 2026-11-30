@@ -1,0 +1,188 @@
+{
+ "id": "E10",
+ "science": "Behavioural economics / operator bias (pari-mutuel popularity from tiers)",
+ "formulas": [
+  {
+   "rule": "E10_F1",
+   "n": 142,
+   "mean_hits": 1.3661971830985915,
+   "expected": 1.3333333333333333,
+   "p_main": 0.3495969180871716,
+   "hits_ge3": 16,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 25,
+   "p_extra": 0.15593421794073536,
+   "hist": [
+    25,
+    57,
+    44,
+    15,
+    1,
+    0,
+    0
+   ],
+   "definition": "Operator minimises payouts: 6 numbers with lowest ridge popularity beta (ridge lam=3 of ln(W3/(bets*P3)) on drawn-number indicators, regime intercepts + adjacent-pair count unpenalised, past draws only); extra = least popular extra (share q=r/(1+r), r=(W3+1+W4+1+W5+1)/(W3+0+W4+0+W5+0), shrink n0=2 to 1/7)."
+  },
+  {
+   "rule": "E10_F2",
+   "n": 142,
+   "mean_hits": 1.4507042253521127,
+   "expected": 1.3333333333333333,
+   "p_main": 0.06986872866198691,
+   "hits_ge3": 17,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 20,
+   "p_extra": 0.563733577758528,
+   "hist": [
+    20,
+    58,
+    47,
+    14,
+    3,
+    0,
+    0
+   ],
+   "definition": "Reverse: 6 numbers with highest ridge popularity beta; extra = most popular extra (same estimators as F1)."
+  },
+  {
+   "rule": "E10_F3",
+   "n": 142,
+   "mean_hits": 1.408450704225352,
+   "expected": 1.3333333333333333,
+   "p_main": 0.17541081251933807,
+   "hits_ge3": 16,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 17,
+   "p_extra": 0.8168492293536465,
+   "hist": [
+    20,
+    61,
+    45,
+    15,
+    1,
+    0,
+    0
+   ],
+   "definition": "Payout controller: R=wins/deposits; if R(prev draw) > median R of the 10 draws before it -> F1 pick (least popular), else F2 pick (most popular)."
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   1,
+   14,
+   15,
+   16,
+   18,
+   20
+  ],
+  "extra": 6,
+  "formula": "F1"
+ },
+ "aux": {
+  "F2_30_11": {
+   "main": [
+    3,
+    7,
+    9,
+    11,
+    17,
+    25
+   ],
+   "extra": 3
+  },
+  "F3_30_11": {
+   "main": [
+    3,
+    7,
+    9,
+    11,
+    17,
+    25
+   ],
+   "extra": 3
+  },
+  "popularity_least_to_most_all172": [
+   14,
+   15,
+   18,
+   20,
+   16,
+   1,
+   2,
+   10,
+   23,
+   22,
+   19,
+   24,
+   8,
+   4,
+   26,
+   21,
+   6,
+   5,
+   12,
+   13,
+   27,
+   9,
+   17,
+   25,
+   3,
+   7,
+   11
+  ],
+  "beta_all172": {
+   "1": -0.01931874795414173,
+   "2": -0.01697877721362407,
+   "3": 0.025946196016261087,
+   "4": -0.0033764670458473244,
+   "5": 0.005102383017624817,
+   "6": 0.00379194777910638,
+   "7": 0.03681814847829599,
+   "8": -0.0034439984390832743,
+   "9": 0.015439416200944802,
+   "10": -0.015244278975294212,
+   "11": 0.03929892648124693,
+   "12": 0.007910536940233902,
+   "13": 0.010812462919791233,
+   "14": -0.024766006827211102,
+   "15": -0.022514686546814974,
+   "16": -0.02083558934655606,
+   "17": 0.016438551131120138,
+   "18": -0.02155765454316225,
+   "19": -0.004899742601540148,
+   "20": -0.021135978825387636,
+   "21": -0.0017962931874649457,
+   "22": -0.005513342860841594,
+   "23": -0.010342993964047947,
+   "24": -0.004892697061652401,
+   "25": 0.024880589149784048,
+   "26": -0.002359005642106568,
+   "27": 0.012537102385262398
+  },
+  "extra_pop_all172": {
+   "1": 0.14420888800320789,
+   "2": 0.15438207701927975,
+   "3": 0.16618485940822925,
+   "4": 0.14863091599590939,
+   "5": 0.12850981518739776,
+   "6": 0.12769283120775468,
+   "7": 0.12879905253312202
+  },
+  "controller_state_30_11": -1.3758967520871579e-08,
+  "diagnostics_not_in_holm": {
+   "oos_corr_popularity_pred_vs_lnW3ratio": 0.8091192054092559,
+   "H1_drawn_popularity_z": -0.061498560582893415,
+   "p_drawn_less_popular_onesided": 0.4754810803633824,
+   "p_drawn_more_popular_onesided": 0.5245189196366176,
+   "controller_spearman_prevR_vs_nextS": -0.04127278175824775,
+   "controller_perm_p_twosided": 0.6316,
+   "mean_S_after_high_R": -0.002858649139020249,
+   "mean_S_after_low_R": 0.002281869919124652,
+   "n_high": 68,
+   "n_low": 74
+  }
+ }
+}
