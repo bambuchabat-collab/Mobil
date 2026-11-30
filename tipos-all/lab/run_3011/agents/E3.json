@@ -1,0 +1,386 @@
+{
+ "id": "E3",
+ "science": "CRYPTANALYSIS / RNG forensics",
+ "selftest_generators": {
+  "xorshift32": true,
+  "xorshift64": true,
+  "xorshift128": true,
+  "splitmix64": true,
+  "pcg32": true,
+  "mt19937_genrand": true,
+  "mt19937_np_match": true,
+  "java_nextInt10": true,
+  "java": true
+ },
+ "F3_control": {
+  "advance_ok": true,
+  "S_contains_truth": true,
+  "mean_S": 3.7,
+  "G_hat_from_t3": [
+   1007
+  ],
+  "hits_6of6_rate": 1.0,
+  "pass": true
+ },
+ "formulas": [
+  {
+   "rule": "E3_F1_date_seeded_prng_family",
+   "n": 142,
+   "mean_hits": 1.1971830985915493,
+   "expected": 1.3333333333333333,
+   "p_main": 0.9664749326592199,
+   "hits_ge3": 10,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 23,
+   "p_extra": 0.29070035692997276,
+   "hist": [
+    28,
+    68,
+    36,
+    10,
+    0,
+    0,
+    0
+   ],
+   "definition": "Date-seeded PRNG family: 33 generator/reductions (xorshift32/64/128, xoshiro128**, splitmix64, PCG32, MT19937 init_genrand & init_by_array x {mod, mulhi, mask-reject, top-bits-reject}; Java Random nextInt) x 6 date encodings x 3 draw procedures = 594 variants; ordered 6 + extra rand(7)+1 right after; variant chosen by max main hits on draws 0-29 (ties: extra hits, lower index). Selected: mt19937_genrand/mod|excel_serial|P5_fisher_yates_back",
+   "selected_variant": "mt19937_genrand/mod|excel_serial|P5_fisher_yates_back",
+   "selection_hits_0_29": 57,
+   "selection_hits_distribution": {
+    "max": 57,
+    "mean": 40.26936026936027,
+    "expected": 40.0
+   }
+  },
+  {
+   "rule": "E3_F2_adjacent_output_cross_stream",
+   "n": 142,
+   "mean_hits": 1.4366197183098592,
+   "expected": 1.3333333333333333,
+   "p_main": 0.09751951594770512,
+   "hits_ge3": 12,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 20,
+   "p_extra": 0.563733577758528,
+   "hist": [
+    20,
+    54,
+    56,
+    10,
+    2,
+    0,
+    0
+   ],
+   "definition": "Adjacent-output cross-stream: e*=extra of last draw; over past transitions j->j+1 with pb_j=e*, main = top-6 by (count first ball order[0]=x, count x in main_{j+1}, fixed tiebreak rng3011); extra = most frequent pb_{j+1} (1..7 era), ties by rng3011 permutation."
+  },
+  {
+   "rule": "E3_F3_xorshift32_state_gap",
+   "n": 142,
+   "mean_hits": 1.3591549295774648,
+   "expected": 1.3333333333333333,
+   "p_main": 0.38398678486950855,
+   "hits_ge3": 14,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 133,
+   "extra_correct": 22,
+   "p_extra": 0.26187169428131785,
+   "hist": [
+    28,
+    51,
+    49,
+    12,
+    2,
+    0,
+    0
+   ],
+   "definition": "Continuous xorshift32(13,17,5) stream, transcript Lehmer(P1)+extra, x mod n: exact candidate states S_j per draw (affine prefilter on leaked low bits + full check); exact gaps between consecutive draws by GF(2^32) discrete log; G_hat = most frequent past gap (>=7; ties smallest); predict window T^G_hat s* -> 6 balls + extra."
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   2,
+   5,
+   10,
+   13,
+   22,
+   26
+  ],
+  "extra": 1,
+  "formula": "F1"
+ },
+ "predictions_other": {
+  "F2": {
+   "main": [
+    6,
+    8,
+    11,
+    17,
+    19,
+    26
+   ],
+   "extra": 1
+  },
+  "F3": {
+   "main": [
+    2,
+    5,
+    10,
+    15,
+    22,
+    27
+   ],
+   "extra": 7,
+   "G_hat": 1809091
+  }
+ },
+ "D6_xorshift32_mod": {
+  "mean_S": 3.1511627906976742,
+  "n_empty_S": 10,
+  "empty_S_dates": [
+   "2024-07-01",
+   "2024-10-14",
+   "2025-01-06",
+   "2025-02-03",
+   "2025-05-12",
+   "2025-07-07",
+   "2026-05-25",
+   "2026-06-15",
+   "2026-10-19",
+   "2026-11-02"
+  ],
+  "note_empty": "under H1 (this exact xorshift32 transcript) S_j can never be empty: each empty window refutes H1 deterministically",
+  "sizes_hist": [
+   10,
+   18,
+   42,
+   35,
+   32,
+   20,
+   3,
+   9,
+   1,
+   2
+  ],
+  "n_gaps": 1727,
+  "min_skipped_outputs": 1809084,
+  "p_min_under_H0": 0.5169251400374102,
+  "n_gaps_skip_lt_2^20": 0,
+  "expected_lt_2^20": 0.4216308594731686,
+  "repeated_gap_values_across_pairs": 0,
+  "expected_repeats": 0.0003472120734740077
+ },
+ "diagnostics": {
+  "D0": {
+   "order_is_perm_of_main": true,
+   "order_equals_sorted": 1,
+   "n_era4": 23,
+   "n_era7": 144,
+   "n_sep2024": 5,
+   "max_pb_era4": 4,
+   "max_pb_era7": 7
+  },
+  "D1": {
+   "era7": {
+    "n": 144,
+    "chi2_uniform": 7.4722222222222205,
+    "p_uniform": 0.27937254663208544,
+    "counts": [
+     23,
+     27,
+     20,
+     17,
+     20,
+     25,
+     12
+    ],
+    "chi2_transition": 35.493837518462385,
+    "p_transition_perm": 0.5127487251274873,
+    "repeats": 34,
+    "repeats_expected": 20.428571428571427,
+    "p_repeats_binom2s": 0.0033831450415740694,
+    "chi2_diff": 15.74825174825175,
+    "p_diff_perm": 0.013398660133986601
+   },
+   "era4": {
+    "n": 23,
+    "chi2_uniform": 1.8695652173913044,
+    "p_uniform": 0.5999150004800087,
+    "counts": [
+     7,
+     6,
+     7,
+     3
+    ],
+    "chi2_transition": 7.171201814058956,
+    "p_transition_perm": 0.6912308769123088,
+    "repeats": 7,
+    "repeats_expected": 5.5,
+    "p_repeats_binom2s": 0.6012606303420398,
+    "chi2_diff": 3.090909090909091,
+    "p_diff_perm": 0.44065593440655937
+   }
+  },
+  "D2": {
+   "e_in_main": 37,
+   "expected": 38.22222222222222,
+   "p_binom2s": 0.9079625577440161,
+   "chi2_tables": [
+    28.280281333637934,
+    41.979997847128885,
+    34.12061083286289,
+    52.09055318070833,
+    28.318933726180408,
+    25.98355771834604,
+    32.75656075446618,
+    37.527918287685445,
+    30.179049353615273,
+    39.96311486794493,
+    21.044224121413666,
+    52.80918623741206
+   ],
+   "max_chi2": 52.80918623741206,
+   "argmax": 11,
+   "p_max_perm": 0.3267673232676732
+  },
+  "D3": {
+   "chi2_lehmer_diff": {
+    "obs": 98.76608187134505,
+    "null_mean": 141.40306432748537,
+    "p_perm2s": 0.0079960019990005
+   },
+   "overlap_prev": {
+    "obs": 1.4035087719298245,
+    "null_mean": 1.3446754385964914,
+    "p_perm2s": 0.4007996001999001
+   },
+   "overlap_prev_plus1": {
+    "obs": 1.3567251461988303,
+    "null_mean": 1.3364269005847953,
+    "p_perm2s": 0.8125937031484258
+   },
+   "overlap_prev_minus1": {
+    "obs": 1.3157894736842106,
+    "null_mean": 1.339049707602339,
+    "p_perm2s": 0.768615692153923
+   },
+   "popcount_xor_rank": {
+    "obs": 14.023391812865498,
+    "null_mean": 13.939809941520467,
+    "p_perm2s": 0.6896551724137931
+   },
+   "n_perm": 2000
+  },
+  "D4": {
+   "leak_bits_n": 906,
+   "linear_complexity": 453,
+   "p_rueppel2s": 1.0,
+   "lowbits_u3mod8_eq_rate_lag1_8": [
+    0.08771929824561403,
+    0.14705882352941177,
+    0.10650887573964497,
+    0.13095238095238096,
+    0.10778443113772455,
+    0.10843373493975904,
+    0.1393939393939394,
+    0.1402439024390244
+   ],
+   "max_rate": 0.14705882352941177,
+   "p_perm": 0.8029197080291971
+  }
+ },
+ "D5_F1_full_history": {
+  "n_variants": 594,
+  "best_variant": "xoshiro128**/mod|excel_serial|P1_pop",
+  "best_total_hits": 265,
+  "best_mean": 1.5406976744186047,
+  "expected_mean": 1.3333333333333333,
+  "p_best_raw": 0.0018781205024298623,
+  "p_best_bonferroni": 1.0,
+  "max_exact_6of6": 0,
+  "total_exact_6of6": 0,
+  "expected_exact_total": 0.3451505016722408,
+  "mean_of_variant_means": 1.331904314462454,
+  "control_true": "xorshift32/mask_reject|unix1800CET|P5_fisher_yates_back",
+  "control_selected": "xorshift32/mask_reject|unix1800CET|P5_fisher_yates_back",
+  "control_hits": 180,
+  "control_pass": true
+ },
+ "D6b_xorshift32_mulhi_first30": {
+  "mean_S": 4.733333333333333,
+  "n_empty_S": 1,
+  "empty_S_dates": [
+   "2024-09-30"
+  ],
+  "note_empty": "under H1 (this exact xorshift32 transcript) S_j can never be empty: each empty window refutes H1 deterministically",
+  "sizes_hist": [
+   1,
+   2,
+   4,
+   1,
+   5,
+   5,
+   5,
+   6,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "n_gaps": 703,
+  "min_skipped_outputs": 1425420,
+  "p_min_under_H0": 0.2081248607452708,
+  "n_gaps_skip_lt_2^20": 0,
+  "expected_lt_2^20": 0.17163085941496092,
+  "repeated_gap_values_across_pairs": 0,
+  "expected_repeats": 5.753349979816319e-05
+ },
+ "post_hoc_descriptive": {
+  "D3a_per_position": {
+   "k0_n27": {
+    "obs": 13.578947368421053,
+    "df": 26,
+    "p_perm2s": 0.0399800099950025
+   },
+   "k1_n26": {
+    "obs": 17.385964912280706,
+    "df": 25,
+    "p_perm2s": 0.26286856571714146
+   },
+   "k2_n25": {
+    "obs": 16.865497076023395,
+    "df": 24,
+    "p_perm2s": 0.31284357821089454
+   },
+   "k3_n24": {
+    "obs": 22.54385964912281,
+    "df": 23,
+    "p_perm2s": 0.9985007496251874
+   },
+   "k4_n23": {
+    "obs": 15.28654970760234,
+    "df": 22,
+    "p_perm2s": 0.28385807096451776
+   },
+   "k5_n22": {
+    "obs": 13.105263157894736,
+    "df": 21,
+    "p_perm2s": 0.20389805097451275
+   }
+  },
+  "D1_repeats_halves_era7": {
+   "first_half": [
+    24,
+    71
+   ],
+   "second_half": [
+    9,
+    71
+   ],
+   "expected_rate": 0.14285714285714285,
+   "prior_test": "agent_extra B2 (prereg 2026-11-15): discovery 27/83, holdout 15/84 vs 12 expected, p=0.21 - did not replicate"
+  }
+ },
+ "runtime_s": 262
+}
