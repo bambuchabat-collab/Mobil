@@ -1,0 +1,347 @@
+{
+ "rows": [
+  {
+   "id": "E5",
+   "science": "MACHINE LEARNING (transfer learning, numpy GBDT, pairwise learning-to-rank, online Hedge)",
+   "rule": "E5_F3",
+   "game": "EV",
+   "mean": 1.6338028169014085,
+   "exp": 1.3333333333333333,
+   "p": 7.120480135693353e-05,
+   "n": 142,
+   "holm": 0.002136144040708006
+  },
+  {
+   "id": "E6",
+   "science": "Bayesian statistics (horseshoe-sparse hierarchical propensities, Bayesian model averaging fair vs biased, Dirichlet posterior predictive)",
+   "rule": "E6_F1",
+   "game": "EV",
+   "mean": 1.528169014084507,
+   "exp": 1.3333333333333333,
+   "p": 0.006815412597884083,
+   "n": 142,
+   "holm": 0.1976469653386384
+  },
+  {
+   "id": "E6",
+   "science": "Bayesian statistics (horseshoe-sparse hierarchical propensities, Bayesian model averaging fair vs biased, Dirichlet posterior predictive)",
+   "rule": "E6_F2",
+   "game": "EV",
+   "mean": 1.528169014084507,
+   "exp": 1.3333333333333333,
+   "p": 0.006815412597884083,
+   "n": 142,
+   "holm": 0.1976469653386384
+  },
+  {
+   "id": "E9",
+   "science": "CHRONOBIOLOGY / CALENDAR + DATE-SEEDED GENERATORS (C rand, MSVC, minstd, MT32/PHP, Java, .NET, V8 xorshift128+, Delphi; index arithmetic; Monday vs Thursday)",
+   "rule": "E9_F3_weekday_freq",
+   "game": "EV",
+   "mean": 1.4929577464788732,
+   "exp": 1.3333333333333333,
+   "p": 0.02180233055085118,
+   "n": 142,
+   "holm": 0.5886629248729818
+  },
+  {
+   "id": "E8",
+   "science": "COMBINATORICS / NUMBER THEORY",
+   "rule": "E8_F3",
+   "game": "EV",
+   "mean": 1.4788732394366197,
+   "exp": 1.3333333333333333,
+   "p": 0.03304651402018484,
+   "n": 142,
+   "holm": 0.8592093645248058
+  },
+  {
+   "id": "E10",
+   "science": "Behavioural economics / operator bias (pari-mutuel popularity from tiers)",
+   "rule": "E10_F2",
+   "game": "EV",
+   "mean": 1.4507042253521127,
+   "exp": 1.3333333333333333,
+   "p": 0.06986872866198691,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E6",
+   "science": "Bayesian statistics (horseshoe-sparse hierarchical propensities, Bayesian model averaging fair vs biased, Dirichlet posterior predictive)",
+   "rule": "E6_F3",
+   "game": "EV",
+   "mean": 1.4507042253521127,
+   "exp": 1.3333333333333333,
+   "p": 0.06986872866198691,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E4",
+   "science": "signal processing / time series (IO-HMM, BOCPD, MSSA/DFM)",
+   "rule": "E4_F2",
+   "game": "EV",
+   "mean": 1.443661971830986,
+   "exp": 1.3333333333333333,
+   "p": 0.0828230949041581,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E8",
+   "science": "COMBINATORICS / NUMBER THEORY",
+   "rule": "E8_F2",
+   "game": "EV",
+   "mean": 1.443661971830986,
+   "exp": 1.3333333333333333,
+   "p": 0.0828230949041581,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E3",
+   "science": "CRYPTANALYSIS / RNG forensics",
+   "rule": "E3_F2_adjacent_output_cross_stream",
+   "game": "EV",
+   "mean": 1.4366197183098592,
+   "exp": 1.3333333333333333,
+   "p": 0.09751951594770512,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E5",
+   "science": "MACHINE LEARNING (transfer learning, numpy GBDT, pairwise learning-to-rank, online Hedge)",
+   "rule": "E5_F1",
+   "game": "EV",
+   "mean": 1.4225352112676057,
+   "exp": 1.3333333333333333,
+   "p": 0.13251954968561522,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E7",
+   "science": "SYSTEMS ANALYSIS / CROSS-GAME SIGNALS (previous-day studio carry-over: VAN, Euromiliony, Loto 5 z 35 -> EV)",
+   "rule": "E7_F2",
+   "game": "EV",
+   "mean": 1.4154929577464788,
+   "exp": 1.3333333333333333,
+   "p": 0.15296084800789916,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E9",
+   "science": "CHRONOBIOLOGY / CALENDAR + DATE-SEEDED GENERATORS (C rand, MSVC, minstd, MT32/PHP, Java, .NET, V8 xorshift128+, Delphi; index arithmetic; Monday vs Thursday)",
+   "rule": "E9_F2_index_arith",
+   "game": "EV",
+   "mean": 1.4154929577464788,
+   "exp": 1.3333333333333333,
+   "p": 0.15296084800789916,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E10",
+   "science": "Behavioural economics / operator bias (pari-mutuel popularity from tiers)",
+   "rule": "E10_F3",
+   "game": "EV",
+   "mean": 1.408450704225352,
+   "exp": 1.3333333333333333,
+   "p": 0.17541081251933807,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E1",
+   "science": "physics of the ball machine: mixing dynamics and ball-set effects (order trajectory transfer from EM/VAN, ball-wear drift, drum-neighbour loading field)",
+   "rule": "E1_F2",
+   "game": "EV",
+   "mean": 1.3943661971830985,
+   "exp": 1.3333333333333333,
+   "p": 0.22628990636194765,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E2",
+   "science": "information theory (joint set-level universal coding / MDL)",
+   "rule": "E2_F1",
+   "game": "EV",
+   "mean": 1.3943661971830985,
+   "exp": 1.3333333333333333,
+   "p": 0.22628990636194765,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E2",
+   "science": "information theory (joint set-level universal coding / MDL)",
+   "rule": "E2_F3",
+   "game": "EV",
+   "mean": 1.3943661971830985,
+   "exp": 1.3333333333333333,
+   "p": 0.22628990636194765,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E10",
+   "science": "Behavioural economics / operator bias (pari-mutuel popularity from tiers)",
+   "rule": "E10_F1",
+   "game": "EV",
+   "mean": 1.3661971830985915,
+   "exp": 1.3333333333333333,
+   "p": 0.3495969180871716,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E4",
+   "science": "signal processing / time series (IO-HMM, BOCPD, MSSA/DFM)",
+   "rule": "E4_F1",
+   "game": "EV",
+   "mean": 1.3661971830985915,
+   "exp": 1.3333333333333333,
+   "p": 0.3495969180871716,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E3",
+   "science": "CRYPTANALYSIS / RNG forensics",
+   "rule": "E3_F3_xorshift32_state_gap",
+   "game": "EV",
+   "mean": 1.3591549295774648,
+   "exp": 1.3333333333333333,
+   "p": 0.38398678486950855,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E7",
+   "science": "SYSTEMS ANALYSIS / CROSS-GAME SIGNALS (previous-day studio carry-over: VAN, Euromiliony, Loto 5 z 35 -> EV)",
+   "rule": "E7_F1",
+   "game": "EV",
+   "mean": 1.323943661971831,
+   "exp": 1.3333333333333333,
+   "p": 0.5647991021804457,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E9",
+   "science": "CHRONOBIOLOGY / CALENDAR + DATE-SEEDED GENERATORS (C rand, MSVC, minstd, MT32/PHP, Java, .NET, V8 xorshift128+, Delphi; index arithmetic; Monday vs Thursday)",
+   "rule": "E9_F1_prng_frozen",
+   "game": "EV",
+   "mean": 1.323943661971831,
+   "exp": 1.3333333333333333,
+   "p": 0.5647991021804457,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E5",
+   "science": "MACHINE LEARNING (transfer learning, numpy GBDT, pairwise learning-to-rank, online Hedge)",
+   "rule": "E5_F2",
+   "game": "EV",
+   "mean": 1.2887323943661972,
+   "exp": 1.3333333333333333,
+   "p": 0.7335216026842898,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E2",
+   "science": "information theory (joint set-level universal coding / MDL)",
+   "rule": "E2_F2",
+   "game": "EV",
+   "mean": 1.2816901408450705,
+   "exp": 1.3333333333333333,
+   "p": 0.7629545662642917,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E1",
+   "science": "physics of the ball machine: mixing dynamics and ball-set effects (order trajectory transfer from EM/VAN, ball-wear drift, drum-neighbour loading field)",
+   "rule": "E1_F1",
+   "game": "EV",
+   "mean": 1.2746478873239437,
+   "exp": 1.3333333333333333,
+   "p": 0.7905326423906863,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E4",
+   "science": "signal processing / time series (IO-HMM, BOCPD, MSSA/DFM)",
+   "rule": "E4_F3",
+   "game": "EV",
+   "mean": 1.2605633802816902,
+   "exp": 1.3333333333333333,
+   "p": 0.8397458303886325,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E8",
+   "science": "COMBINATORICS / NUMBER THEORY",
+   "rule": "E8_F1",
+   "game": "EV",
+   "mean": 1.2605633802816902,
+   "exp": 1.3333333333333333,
+   "p": 0.8397458303886325,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E7",
+   "science": "SYSTEMS ANALYSIS / CROSS-GAME SIGNALS (previous-day studio carry-over: VAN, Euromiliony, Loto 5 z 35 -> EV)",
+   "rule": "E7_F3",
+   "game": "EV",
+   "mean": 1.2464788732394365,
+   "exp": 1.3333333333333333,
+   "p": 0.8807879174181533,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E1",
+   "science": "physics of the ball machine: mixing dynamics and ball-set effects (order trajectory transfer from EM/VAN, ball-wear drift, drum-neighbour loading field)",
+   "rule": "E1_F3",
+   "game": "EV",
+   "mean": 1.2183098591549295,
+   "exp": 1.3333333333333333,
+   "p": 0.9395657916224615,
+   "n": 142,
+   "holm": 1
+  },
+  {
+   "id": "E3",
+   "science": "CRYPTANALYSIS / RNG forensics",
+   "rule": "E3_F1_date_seeded_prng_family",
+   "game": "EV",
+   "mean": 1.1971830985915493,
+   "exp": 1.3333333333333333,
+   "p": 0.9664749326592199,
+   "n": 142,
+   "holm": 1
+  }
+ ],
+ "survivors": [
+  {
+   "id": "E5",
+   "science": "MACHINE LEARNING (transfer learning, numpy GBDT, pairwise learning-to-rank, online Hedge)",
+   "rule": "E5_F3",
+   "game": "EV",
+   "mean": 1.6338028169014085,
+   "exp": 1.3333333333333333,
+   "p": 7.120480135693353e-05,
+   "n": 142,
+   "holm": 0.002136144040708006
+  }
+ ]
+}
