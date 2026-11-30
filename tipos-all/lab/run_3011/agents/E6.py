@@ -65,7 +65,8 @@ def tau_layer(ll):
 
 
 def ticket(q):
-    idx = np.lexsort((np.arange(K), -np.asarray(q)))[:6]      # highest q, ties -> smaller number
+    # highest q, ties -> smaller number; rounding removes 1e-17 float noise that otherwise broke exact ties arbitrarily
+    idx = np.lexsort((np.arange(K), -np.round(np.asarray(q, float), 12)))[:6]
     return sorted(int(i) + 1 for i in idx)
 
 
