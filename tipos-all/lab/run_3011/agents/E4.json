@@ -129,7 +129,7 @@
   },
   "hmm_full_data": {
    "loglik_K2": -2697.6612497528686,
-   "loglik_K1_bernoulli_MAP": -2440.868899880842,
+   "loglik_K1_bernoulli_MAP": -2717.1696828694685,
    "mean_state1_prob_Mon": 0.5333004023362383,
    "mean_state1_prob_Thu": 0.6418978464322491,
    "A_Mon": [
