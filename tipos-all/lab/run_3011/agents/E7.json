@@ -1,0 +1,147 @@
+{
+ "id": "E7",
+ "science": "SYSTEMS ANALYSIS / CROSS-GAME SIGNALS (previous-day studio carry-over: VAN, Euromiliony, Loto 5 z 35 -> EV)",
+ "formulas": [
+  {
+   "rule": "E7_F1",
+   "n": 142,
+   "mean_hits": 1.323943661971831,
+   "expected": 1.3333333333333333,
+   "p_main": 0.5647991021804457,
+   "hits_ge3": 16,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 18,
+   "p_extra": 0.7427595545298363,
+   "hist": [
+    25,
+    63,
+    38,
+    15,
+    1,
+    0,
+    0
+   ],
+   "definition": "PRIMARY. VAN previous-3-days carry-over: V1..V3 = 3 most recent VAN draws dated < D (D-1, D-2, D-3), weights 3,2,1; score(x)=sum w_j*[x in Vj], x in 1..22; rank by (-score, drawing position in V1, V2, V3 (99 if absent), x); main = top 6, extra = top-ranked x<=7. No VAN before D (EV <= 2025-10-06): seeded random fallback default_rng([3011,7,len(past)]).",
+   "diag_half_means": [
+    1.267605633802817,
+    1.380281690140845
+   ],
+   "diag_van_covered_subset": {
+    "n": 91,
+    "mean_hits": 1.3846153846153846,
+    "p_main": 0.3148370426355028,
+    "extra_n": 91,
+    "extra_correct": 12,
+    "p_extra": 0.662695608527218,
+    "hist": [
+     14,
+     41,
+     23,
+     13,
+     0,
+     0,
+     0
+    ],
+    "first_date": "2025-10-13"
+   }
+  },
+  {
+   "rule": "E7_F2",
+   "n": 142,
+   "mean_hits": 1.4154929577464788,
+   "expected": 1.3333333333333333,
+   "p_main": 0.15296084800789916,
+   "hits_ge3": 18,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 27,
+   "p_extra": 0.07198806543244579,
+   "hist": [
+    20,
+    63,
+    41,
+    16,
+    2,
+    0,
+    0
+   ],
+   "definition": "Euromiliony previous draw (Sat for Monday EV, Tue for Thursday EV): walk EM draws dated < D newest first in drawing order, take first 6 distinct numbers <= 27; extra = EM extra (1..6) of newest EM draw dated < D.",
+   "diag_half_means": [
+    1.4225352112676057,
+    1.408450704225352
+   ]
+  },
+  {
+   "rule": "E7_F3",
+   "n": 142,
+   "mean_hits": 1.2464788732394365,
+   "expected": 1.3333333333333333,
+   "p_main": 0.8807879174181533,
+   "hits_ge3": 8,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 20,
+   "p_extra": 0.563733577758528,
+   "hist": [
+    26,
+    64,
+    44,
+    7,
+    1,
+    0,
+    0
+   ],
+   "definition": "Loto 5 z 35 previous draw (D-1: Sun for Monday EV, Wed for Thursday EV): walk L535 draws dated < D newest first in drawing order, take first 6 distinct numbers <= 27; extra = first number <= 7 met in the same walk (1 if none).",
+   "diag_half_means": [
+    1.2816901408450705,
+    1.2112676056338028
+   ]
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   2,
+   5,
+   9,
+   11,
+   18,
+   20
+  ],
+  "extra": 2,
+  "formula": "F1"
+ },
+ "other_predictions_30_11": {
+  "F2": {
+   "main": [
+    2,
+    4,
+    5,
+    12,
+    14,
+    24
+   ],
+   "extra": 4
+  },
+  "F3": {
+   "main": [
+    8,
+    14,
+    16,
+    19,
+    24,
+    25
+   ],
+   "extra": 6
+  }
+ },
+ "inputs_30_11": {
+  "VAN": [
+   "2026-11-29",
+   "2026-11-28",
+   "2026-11-27"
+  ],
+  "EM": "2026-11-28",
+  "L535": "2026-11-29"
+ }
+}

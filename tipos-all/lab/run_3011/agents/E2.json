@@ -1,0 +1,144 @@
+{
+ "id": "E2",
+ "science": "information theory (joint set-level universal coding / MDL)",
+ "formulas": [
+  {
+   "rule": "E2_F1",
+   "n": 142,
+   "mean_hits": 1.3943661971830985,
+   "expected": 1.3333333333333333,
+   "p_main": 0.22628990636194765,
+   "hits_ge3": 12,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 21,
+   "p_extra": 0.4681276884827579,
+   "hist": [
+    17,
+    66,
+    47,
+    11,
+    0,
+    1,
+    0
+   ],
+   "definition": "Joint Bayes mixture over all 296010 six-sets of 6 dependence structures (M0 uniform, M5 pooled persistence, M1 KT biases, M2 per-number lag-1 Markov, M3 within-draw pair Gibbs, M4 cross-number lag-1 transitions), weights 2^-L with L = exact prequential code length of past whole sets; pick top-6 mixture marginals. Extra: 2^-L mixture of uniform/KT-iid/KT-Markov on 1..7 since 2024-09, argmax."
+  },
+  {
+   "rule": "E2_F2",
+   "n": 142,
+   "mean_hits": 1.2816901408450705,
+   "expected": 1.3333333333333333,
+   "p_main": 0.7629545662642917,
+   "hits_ge3": 17,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 18,
+   "p_extra": 0.7427595545298363,
+   "hist": [
+    33,
+    56,
+    36,
+    14,
+    3,
+    0,
+    0
+   ],
+   "definition": "Conditional entropy H(D_t|D_t-1) via mutual information of numbers: 27x27 2x2 tables (x_i at t-1, x_j at t), edge kept if m*MI_bits > 0.5*log2 m (MDL/BIC); score_j = sum_{i in D_t-1} (g_ij+0.001)*PMI_ij (KT-smoothed); top-6. Extra: argmax KT-Markov P(b | previous extra)."
+  },
+  {
+   "rule": "E2_F3",
+   "n": 142,
+   "mean_hits": 1.3943661971830985,
+   "expected": 1.3333333333333333,
+   "p_main": 0.22628990636194765,
+   "hits_ge3": 13,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 21,
+   "p_extra": 0.4681276884827579,
+   "hist": [
+    14,
+    73,
+    42,
+    12,
+    0,
+    1,
+    0
+   ],
+   "definition": "MDL structure choice: among M5,M1,M2,M3,M4 the one with the smallest prequential code length of the last 30 past whole sets; top-6 of its exact set-level marginals. Extra: KT-iid vs KT-Markov by code length on last 30, argmax."
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   5,
+   9,
+   19,
+   20,
+   22,
+   26
+  ],
+  "extra": 2,
+  "formula": "F1"
+ },
+ "other_predictions_30_11": {
+  "F2": {
+   "main": [
+    7,
+    13,
+    15,
+    19,
+    26,
+    27
+   ],
+   "extra": 1
+  },
+  "F3": {
+   "main": [
+    5,
+    9,
+    19,
+    20,
+    22,
+    26
+   ],
+   "extra": 2
+  },
+  "F3_model": "M5"
+ },
+ "diagnostics": {
+  "code_excess_bits_all172": {
+   "M0": 0.0,
+   "M5": 1.407,
+   "M1": 71.828,
+   "M2": 121.664,
+   "M3": 855.423,
+   "M4": 34.61
+  },
+  "code_excess_bits_eval142": {
+   "M0": 0.0,
+   "M5": 0.531,
+   "M1": 20.148,
+   "M2": 57.053,
+   "M3": 608.864,
+   "M4": 19.965
+  },
+  "mixture_excess_bits_all172": 2.123,
+  "mixture_excess_bits_eval142": 0.166,
+  "F3_choice_counts": {
+   "M5": 120,
+   "M1": 21,
+   "M2": 0,
+   "M3": 0,
+   "M4": 1
+  },
+  "final_F1_weights": {
+   "M0": 0.726228,
+   "M5": 0.273772,
+   "M1": 0.0,
+   "M2": 0.0,
+   "M3": 0.0,
+   "M4": 0.0
+  }
+ }
+}

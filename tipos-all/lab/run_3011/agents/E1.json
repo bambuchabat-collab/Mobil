@@ -1,0 +1,133 @@
+{
+ "id": "E1",
+ "science": "physics of the ball machine: mixing dynamics and ball-set effects (order trajectory transfer from EM/VAN, ball-wear drift, drum-neighbour loading field)",
+ "formulas": [
+  {
+   "rule": "E1_F1",
+   "n": 142,
+   "mean_hits": 1.2746478873239437,
+   "expected": 1.3333333333333333,
+   "p_main": 0.7905326423906863,
+   "hits_ge3": 13,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 33,
+   "p_extra": 0.00289390511114227,
+   "hist": [
+    27,
+    63,
+    39,
+    12,
+    1,
+    0,
+    0
+   ],
+   "definition": "Trajectory-of-order transfer: logit over 7 cross-draw features in normalised drum coordinate (early/late repeat of draw t-1, Gaussian sigma=0.06 proximity to first ball, last ball, linear trajectory extrapolation 2u(o_k)-u(o_k-1), mean proximity to previous set, repeat of t-2); beta fit by IRLS on all EM+VAN draws, frozen: 0.0113, 0.0068, 0.0299, 0.0130, 0.0003, -0.1516, -0.0264; top-6 by score. Extra: EM consecutive-extra lift category \"same\" applied to last pb."
+  },
+  {
+   "rule": "E1_F2",
+   "n": 142,
+   "mean_hits": 1.3943661971830985,
+   "expected": 1.3333333333333333,
+   "p_main": 0.22628990636194765,
+   "hits_ge3": 17,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 20,
+   "p_extra": 0.563733577758528,
+   "hist": [
+    25,
+    55,
+    45,
+    15,
+    2,
+    0,
+    0
+   ],
+   "definition": "Calendar-time ball-wear drift: per-number local-linear WLS of indicator on date, weights 2^(-(T-tau)/H), level at T; H=60 d, sign -1 chosen on EM+VAN walk-forward (grid 5x2); top-6. Extra: same on pb 1..7 (draws >= 2024-09-01)."
+  },
+  {
+   "rule": "E1_F3",
+   "n": 142,
+   "mean_hits": 1.2183098591549295,
+   "expected": 1.3333333333333333,
+   "p_main": 0.9395657916224615,
+   "hits_ge3": 8,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 16,
+   "p_extra": 0.8768265851633974,
+   "hist": [
+    28,
+    63,
+    43,
+    8,
+    0,
+    0,
+    0
+   ],
+   "definition": "Drum-neighbour loading field: Nadaraya-Watson Gaussian smoothing over number index (h=3 balls of 27) of early-weighted all-history counts, sign -1, chosen on EM+VAN walk-forward (grid 3x2x2); top-6. Extra: same smoothing on pb 1..7."
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   3,
+   4,
+   5,
+   6,
+   9,
+   26
+  ],
+  "extra": 1,
+  "formula": "F1"
+ },
+ "other_predictions_30_11": {
+  "F2": {
+   "main": [
+    2,
+    6,
+    11,
+    18,
+    20,
+    25
+   ],
+   "extra": 7
+  },
+  "F3": {
+   "main": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "extra": 7
+  }
+ },
+ "posthoc_not_preregistered": {
+  "extra_repeat_first_half": [
+   24,
+   71,
+   2.8436868737624535e-05
+  ],
+  "extra_repeat_second_half": [
+   9,
+   71,
+   0.7012474806213566
+  ],
+  "split_date": "2026-03-02",
+  "extra_repeat_2024": [
+   4,
+   11
+  ],
+  "extra_repeat_2025": [
+   15,
+   52
+  ],
+  "extra_repeat_2026": [
+   14,
+   79
+  ]
+ }
+}

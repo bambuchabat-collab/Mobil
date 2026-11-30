@@ -1,0 +1,163 @@
+{
+ "id": "E4",
+ "science": "signal processing / time series (IO-HMM, BOCPD, MSSA/DFM)",
+ "formulas": [
+  {
+   "rule": "E4_F1",
+   "n": 142,
+   "mean_hits": 1.3661971830985915,
+   "expected": 1.3333333333333333,
+   "p_main": 0.3495969180871716,
+   "hits_ge3": 14,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 22,
+   "p_extra": 0.3755569068030439,
+   "hist": [
+    30,
+    44,
+    54,
+    14,
+    0,
+    0,
+    0
+   ],
+   "formula": "F1",
+   "definition": "IO-HMM, K=2 latent machine/ball-set states; emissions: 27 independent Bernoulli p_ki (MAP Beta, 30 pseudo-draws at 6/27) + extra categorical q_k (Dirichlet 2, regime draws >=2024-10-01); transitions A^(Mon), A^(Thu) by weekday of the arriving draw, sticky Dirichlet prior diag 10/off 1; pi0=(.5,.5); MAP-EM, 5 restarts seeds 0..4 (Dirichlet(1,1) responsibilities), <=100 iters, tol 1e-8 rel.; best log-posterior. Forecast P(s_t)=alpha_{t-1} A^(weekday(date)); score_i=sum_l P(s_t=l) p_li, top 6; extra=argmax sum_l P(s_t=l) q_l(e).",
+   "halves": {
+    "first71_mean": 1.4366197183098592,
+    "last71_mean": 1.295774647887324
+   }
+  },
+  {
+   "rule": "E4_F2",
+   "n": 142,
+   "mean_hits": 1.443661971830986,
+   "expected": 1.3333333333333333,
+   "p_main": 0.0828230949041581,
+   "hits_ge3": 17,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 142,
+   "extra_correct": 22,
+   "p_extra": 0.3755569068030439,
+   "hist": [
+    22,
+    53,
+    50,
+    16,
+    1,
+    0,
+    0
+   ],
+   "formula": "F2",
+   "definition": "Multivariate BOCPD (Adams-MacKay), hazard 1/52, common change of all 27 propensities + extra; within segment Beta(6,21) per number, Dirichlet(1..1) extra (regime draws). score_i=sum_r w_r (6+n_i^(r))/(27+m^(r)), top 6; extra=argmax sum_r w_r (1+n_e^(r))/(7+m_e^(r)).",
+   "halves": {
+    "first71_mean": 1.4366197183098592,
+    "last71_mean": 1.4507042253521127
+   }
+  },
+  {
+   "rule": "E4_F3",
+   "n": 142,
+   "mean_hits": 1.2605633802816902,
+   "expected": 1.3333333333333333,
+   "p_main": 0.8397458303886325,
+   "hits_ge3": 11,
+   "expected_ge3": 14.332400932400933,
+   "extra_n": 0,
+   "extra_correct": 0,
+   "p_extra": null,
+   "hist": [
+    25,
+    66,
+    40,
+    11,
+    0,
+    0,
+    0
+   ],
+   "formula": "F3",
+   "definition": "MSSA (lag-embedded 27-channel dynamic factor model): centered indicators, window L=min(26,floor(t/3)), stacked Hankel trajectory, r=3 leading eigenvectors, diagonal-averaged reconstruction, LRF one-step forecast R=(1/(1-nu^2)) sum pi_j U_j^nabla; score_i = mean_i + forecast_i, top 6; extra None.",
+   "halves": {
+    "first71_mean": 1.2394366197183098,
+    "last71_mean": 1.2816901408450705
+   }
+  }
+ ],
+ "prediction_30_11": {
+  "main": [
+   9,
+   11,
+   19,
+   20,
+   25,
+   26
+  ],
+  "extra": 2,
+  "formula": "F1"
+ },
+ "other_predictions_30_11": {
+  "F2": {
+   "main": [
+    7,
+    14,
+    16,
+    19,
+    23,
+    26
+   ],
+   "extra": 6
+  },
+  "F3": {
+   "main": [
+    1,
+    8,
+    10,
+    18,
+    20,
+    23
+   ],
+   "extra": null
+  }
+ },
+ "diagnostics": {
+  "D1_weekday_homogeneity": {
+   "draws": 66,
+   "thursdays": 32,
+   "stat": 7.421300414143389,
+   "perm_p": 0.9020048997550123
+  },
+  "hmm_full_data": {
+   "loglik_K2": -2697.6612497528686,
+   "loglik_K1_bernoulli_MAP": -2440.868899880842,
+   "mean_state1_prob_Mon": 0.5333004023362383,
+   "mean_state1_prob_Thu": 0.6418978464322491,
+   "A_Mon": [
+    [
+     0.8464889452392361,
+     0.15351105476076377
+    ],
+    [
+     0.1598719915810445,
+     0.8401280084189555
+    ]
+   ],
+   "A_Thu": [
+    [
+     0.9417104124070966,
+     0.05828958759290337
+    ],
+    [
+     0.12495842446368055,
+     0.8750415755363193
+    ]
+   ],
+   "p_spread_between_states_maxabs": 0.17027917527646294
+  },
+  "bocpd_full_data": {
+   "MAP_run_length": 20,
+   "P_run_le_26": 0.7815907016666633,
+   "mean_run_length": 44.76742606205597
+  }
+ }
+}
