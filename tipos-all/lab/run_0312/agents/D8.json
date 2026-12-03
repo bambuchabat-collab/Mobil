@@ -611,6 +611,19 @@
   "perturb_m": 1e-09,
   "changed": true
  },
+ "control_default_params": {
+  "seed": 8000,
+  "params": "all defaults (no wear)",
+  "main": [
+   9,
+   20,
+   5,
+   1,
+   27,
+   4
+  ],
+  "extra": 7
+ },
  "counts_main": {
   "15": 5,
   "11": 4,
@@ -649,5 +662,5 @@
   "5": 1
  },
  "notes": "Today's set has done ~17-856 air sessions (~1.5e+04-1.3e+06 impacts per ball, median normal impact speed 0.568 m/s, p90 1.272 m/s, i.e. 10-20x softer than table-tennis impacts). Fatigue damage is tiny, so wear_restitution_drop = 0.0005..0.0101 (mostly aging+scuffing), comparable to 1-3 degC of the simulator's own temperature term (0.002/degC); set-to-set restitution offset +/-0.008 is of the same order. Archard abrasion gives mean mass loss of micrograms to ~mg per ball, so mass_tol_g (0.0216..0.0380 g) is dominated by the manufacturing tolerance of the set, not by wear. These are honest physics estimates with wide priors (no Akanis/TIPOS ball data published). Chaos check: perturb_m=1e-9 CHANGED the result, so the specific numbers are set by chaotic trajectory divergence, not by the wear factors; the factors only change the (unchanged-in-expectation) uniform distribution's realisation.",
- "runtime_s": 108.4
+ "runtime_s": 103.9
 }
