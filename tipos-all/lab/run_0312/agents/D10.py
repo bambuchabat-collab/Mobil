@@ -204,10 +204,11 @@ def design():
         site = float(prng.uniform(-3e-4, 3e-4))                          # studio position within the STVR complex
         dphi_tide = math.degrees(-(1 + LOVE_K) * td['north'] / g_loc)    # plumb-line tilt vs spin axis
         dB = prng.normal(0, 7e-9, 3)                                     # Kp~2: 10-20 nT disturbance range
-        q = float(prng.normal(0, sig_q)) * math.sqrt(1.0)               # Boltzmann charge, random sign
+        q = float(prng.normal(0, sig_q))                                 # Boltzmann charge, random sign
         lat_base = LAT0 + site + xi_as / 3600 + dphi_pm_as / 3600 + dphi_tide
         dphi_lor = lorentz_lat_shift_deg(q, mass * 1e-3, lat_base, B_enu + dB)
-        dphi_lor_kp = lorentz_lat_shift_deg(q, mass * 1e-3, lat_base, B_enu + dB) - lorentz_lat_shift_deg(q, mass * 1e-3, lat_base, B_enu)
+        # Kp part computed analytically (a difference of two lat values would be below the float64 ulp of lat_deg)
+        dphi_lor_kp = math.degrees(q / (2 * mass * 1e-3 * OMEGA_MODEL) * (dB[2] * math.cos(D(lat_base)) - dB[1] * math.sin(D(lat_base))))
         lat = lat_base + dphi_lor
         cor = i not in (4, 9)
         params.append(dict(mass_g=mass, mass_g_extra=mass, lat_deg=lat, coriolis=cor, charge_nC=abs(q) * 1e9))

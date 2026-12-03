@@ -1,0 +1,737 @@
+{
+ "id": "D2",
+ "factors": {
+  "group": "ball diameter and surface: diameter tolerance, roughness / print relief -> cd, cd_tol, sphericity",
+  "ranges": {
+   "Re_eff": [
+    15000.0,
+    40000.0
+   ],
+   "f_turb": [
+    0.8,
+    1.0
+   ],
+   "k_relief_um": [
+    20.0,
+    100.0
+   ],
+   "sigma_set_mm": [
+    0.03,
+    0.25
+   ],
+   "roundness_mm": [
+    0.05,
+    0.4
+   ],
+   "sigma_surf": [
+    0.01,
+    0.05
+   ],
+   "beta_print": [
+    -0.5,
+    0.5
+   ]
+  },
+  "formulas": {
+   "Re_eff": "v_rel*d/nu, d=0.05 m, nu=1.521e-05 m2/s (22 C, 1013 hPa, 45% RH defaults), v_rel 4.5..12 m/s",
+   "cd_smooth": "Clift-Gauvin: 24/Re*(1+0.15*Re^0.687) + 0.42/(1+42500*Re^-1.16) -> 0.43..0.48",
+   "cd": "cd_smooth * f_turb * (1 + 10*k/d)",
+   "diam_tol_mm": "sqrt(sigma_set^2 + (roundness/sqrt(12))^2)  [drum3d: std of diameter, mm]",
+   "cd_tol": "sqrt(sigma_surf^2 + (roundness/d)^2)  [drum3d: relative std of per-ball cd]",
+   "print_relief": "cd_i = cd*(1+eps*(digits_i-1)), eps = 0.0076*beta, beta -0.5..0.5; balls 10..27 differ"
+  },
+  "justification": [
+   "ITTF 40 mm plastic ball: diameter 40.00-40.60 mm per ball, approved balls measured 40.02-40.40 mm (uniform-width std 0.11-0.17 mm), roundness (max-min diameter on one ball) < 0.25 mm, celluloid < 0.35 mm. Scaled to the 50 mm drum3d ball (x1.25) and to molded foam -> sigma_set 0.03-0.25 mm, roundness 0.05-0.40 mm.",
+   "Rubber lottery balls (Smartplay via balls.com): 51.10 mm +-0.5 mm on any axis -> upper bound (std 0.29 mm).",
+   "Smartplay validation: micrometer 0.01 mm, go/no-go aperture gauge, scale 0.001 g -> matched sets are sorted much tighter than the single-ball limits, so the low end of the range is realistic.",
+   "Akanis (machine maker for TIPOS): in-house closed-cell foam balls with printed numbers/labels, optional RFID chip, \"precision testing (diameter and weight)\"; no numeric tolerance published.",
+   "Re = 1.5e4..4e4 is subcritical: Achenbach (1974) - roughness lowers the critical Re but k/d = 4e-4..2e-3 still gives Re_crit ~1e5 or more; golf-ball dimples (k/d ~5e-3) are needed for a crisis near 4-5e4. So relief changes cd by at most ~2 %.",
+   "Moradian, Ting, Cheng (2009, Exp. Therm. Fluid Sci. 33:460): Re 2.2e4-8e4, Tu up to 10.7 % - drag always decreases with Tu; drum turbulence is strong, hence f_turb 0.80-1.00 (largest D2 lever on cd).",
+   "Sphericity: an out-of-round ball changes frontal area by ~roundness/d (0.1-0.8 %) and contact radius by up to roundness/2; drum3d has no ball orientation, so both go in as static per-ball scatter."
+  ]
+ },
+ "data_sources": [
+  "https://newsarchive.tabletennisengland.co.uk/content/uploads/2014/09/Plastic_Balls_Q_A.pdf (ITTF Equipment Committee Q&A: diameter, roundness, measured diameters) -> scratchpad sim0312/D2/tte_plastic_balls_qa.{pdf,txt}",
+  "https://balls.com/?p=300 (Smartplay rubber drawing balls 51.10 mm +-0.5 mm) -> balls_com_rubber_spec.html",
+  "https://smartplay.com/lottery-products/lottery-drawing-balls (38/40 mm table-tennis, 40/50 mm foam air-mix balls)",
+  "https://smartplay.com/lottery-products/drawing-ball-validation-tools (0.01 mm micrometer, go/no-go gauge, 0.001 g)",
+  "https://www.texaslottery.com/export/sites/lottery/Games/drawing_procedures.html (ping-pong balls within 0.095 g of set mean - context for how tight sets are)",
+  "https://www.akanis.tech and /drawing-ball-configurator/ (foam balls, printed numbers, labels, RFID)",
+  "Achenbach E. 1974, J. Fluid Mech. 65:113-125, doi 10.1017/S0022112074001285 (roughness vs critical Re; abstract)",
+  "Moradian N., Ting D.S-K., Cheng S. 2009, Exp. Therm. Fluid Sci. 33:460-471 (free-stream turbulence lowers sphere drag, Re 2.2e4-8e4)",
+  "Clift R., Grace J., Weber M. 1978, Bubbles, Drops and Particles (Clift-Gauvin standard drag curve)",
+  "Bearman P., Harvey J. 1976, Aeronaut. Q. 27:112 (golf-ball dimples move the drag crisis to Re ~4-6e4)"
+ ],
+ "params_per_sim": [
+  {
+   "i": 0,
+   "seed": 2000,
+   "factors": {
+    "Re_eff": 30075.36616,
+    "f_turb": 0.85106,
+    "k_relief_um": 46.17399,
+    "sigma_set_mm": 0.06903,
+    "roundness_mm": 0.10651,
+    "sigma_surf": 0.03925,
+    "beta_print": 0.15388
+   },
+   "derived": {
+    "cd_smooth": 0.4739,
+    "f_rough": 1.00923,
+    "cd_base": 0.407,
+    "eps_print_per_digit": 0.00118
+   },
+   "params": {
+    "cd": [
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40704,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752,
+     0.40752
+    ],
+    "cd_tol": 0.03931,
+    "diam_tol_mm": 0.0756
+   }
+  },
+  {
+   "i": 1,
+   "seed": 2001,
+   "factors": {
+    "Re_eff": 25055.64309,
+    "f_turb": 0.87915,
+    "k_relief_um": 29.44472,
+    "sigma_set_mm": 0.07523,
+    "roundness_mm": 0.36324,
+    "sigma_surf": 0.0104,
+    "beta_print": -0.27866
+   },
+   "derived": {
+    "cd_smooth": 0.4666,
+    "f_rough": 1.00589,
+    "cd_base": 0.4126,
+    "eps_print_per_digit": -0.00213
+   },
+   "params": {
+    "cd": [
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41264,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176,
+     0.41176
+    ],
+    "cd_tol": 0.01269,
+    "diam_tol_mm": 0.1291
+   }
+  },
+  {
+   "i": 2,
+   "seed": 2002,
+   "factors": {
+    "Re_eff": 22313.8377,
+    "f_turb": 0.94202,
+    "k_relief_um": 57.50015,
+    "sigma_set_mm": 0.22214,
+    "roundness_mm": 0.22954,
+    "sigma_surf": 0.04739,
+    "beta_print": -0.39355
+   },
+   "derived": {
+    "cd_smooth": 0.4613,
+    "f_rough": 1.0115,
+    "cd_base": 0.4396,
+    "eps_print_per_digit": -0.00301
+   },
+   "params": {
+    "cd": [
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.4396,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827,
+     0.43827
+    ],
+    "cd_tol": 0.04762,
+    "diam_tol_mm": 0.2318
+   }
+  },
+  {
+   "i": 3,
+   "seed": 2003,
+   "factors": {
+    "Re_eff": 33789.14563,
+    "f_turb": 0.9171,
+    "k_relief_um": 89.82168,
+    "sigma_set_mm": 0.17775,
+    "roundness_mm": 0.30845,
+    "sigma_surf": 0.02781,
+    "beta_print": 0.01256
+   },
+   "derived": {
+    "cd_smooth": 0.4779,
+    "f_rough": 1.01796,
+    "cd_base": 0.4461,
+    "eps_print_per_digit": 0.0001
+   },
+   "params": {
+    "cd": [
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44612,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616,
+     0.44616
+    ],
+    "cd_tol": 0.02849,
+    "diam_tol_mm": 0.1988
+   }
+  },
+  {
+   "i": 4,
+   "seed": 2004,
+   "factors": {
+    "Re_eff": 29181.3452,
+    "f_turb": 0.88162,
+    "k_relief_um": 74.11794,
+    "sigma_set_mm": 0.20295,
+    "roundness_mm": 0.20246,
+    "sigma_surf": 0.02375,
+    "beta_print": -0.13572
+   },
+   "derived": {
+    "cd_smooth": 0.4728,
+    "f_rough": 1.01482,
+    "cd_base": 0.423,
+    "eps_print_per_digit": -0.00104
+   },
+   "params": {
+    "cd": [
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.423,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256,
+     0.42256
+    ],
+    "cd_tol": 0.02409,
+    "diam_tol_mm": 0.2112
+   }
+  },
+  {
+   "i": 5,
+   "seed": 2005,
+   "factors": {
+    "Re_eff": 18796.38072,
+    "f_turb": 0.82412,
+    "k_relief_um": 78.09415,
+    "sigma_set_mm": 0.04763,
+    "roundness_mm": 0.12114,
+    "sigma_surf": 0.01762,
+    "beta_print": 0.43849
+   },
+   "derived": {
+    "cd_smooth": 0.4527,
+    "f_rough": 1.01562,
+    "cd_base": 0.3789,
+    "eps_print_per_digit": 0.00335
+   },
+   "params": {
+    "cd": [
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.37893,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802,
+     0.3802
+    ],
+    "cd_tol": 0.01778,
+    "diam_tol_mm": 0.0591
+   }
+  },
+  {
+   "i": 6,
+   "seed": 2006,
+   "factors": {
+    "Re_eff": 35685.58673,
+    "f_turb": 0.81783,
+    "k_relief_um": 96.78465,
+    "sigma_set_mm": 0.23242,
+    "roundness_mm": 0.06474,
+    "sigma_surf": 0.0451,
+    "beta_print": -0.02322
+   },
+   "derived": {
+    "cd_smooth": 0.4795,
+    "f_rough": 1.01936,
+    "cd_base": 0.3998,
+    "eps_print_per_digit": -0.00018
+   },
+   "params": {
+    "cd": [
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39976,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969,
+     0.39969
+    ],
+    "cd_tol": 0.04512,
+    "diam_tol_mm": 0.2332
+   }
+  },
+  {
+   "i": 7,
+   "seed": 2007,
+   "factors": {
+    "Re_eff": 38539.84177,
+    "f_turb": 0.99882,
+    "k_relief_um": 60.76337,
+    "sigma_set_mm": 0.14176,
+    "roundness_mm": 0.17566,
+    "sigma_surf": 0.02059,
+    "beta_print": -0.48915
+   },
+   "derived": {
+    "cd_smooth": 0.4817,
+    "f_rough": 1.01215,
+    "cd_base": 0.487,
+    "eps_print_per_digit": -0.00374
+   },
+   "params": {
+    "cd": [
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48696,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514,
+     0.48514
+    ],
+    "cd_tol": 0.02089,
+    "diam_tol_mm": 0.1506
+   }
+  },
+  {
+   "i": 8,
+   "seed": 2008,
+   "factors": {
+    "Re_eff": 23104.33244,
+    "f_turb": 0.96523,
+    "k_relief_um": 42.36499,
+    "sigma_set_mm": 0.1362,
+    "roundness_mm": 0.37907,
+    "sigma_surf": 0.03025,
+    "beta_print": 0.32101
+   },
+   "derived": {
+    "cd_smooth": 0.463,
+    "f_rough": 1.00847,
+    "cd_base": 0.4507,
+    "eps_print_per_digit": 0.00245
+   },
+   "params": {
+    "cd": [
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45067,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178,
+     0.45178
+    ],
+    "cd_tol": 0.03119,
+    "diam_tol_mm": 0.1747
+   }
+  },
+  {
+   "i": 9,
+   "seed": 2009,
+   "factors": {
+    "Re_eff": 16870.45079,
+    "f_turb": 0.93712,
+    "k_relief_um": 26.89444,
+    "sigma_set_mm": 0.10433,
+    "roundness_mm": 0.29426,
+    "sigma_surf": 0.03459,
+    "beta_print": 0.24491
+   },
+   "derived": {
+    "cd_smooth": 0.4469,
+    "f_rough": 1.00538,
+    "cd_base": 0.421,
+    "eps_print_per_digit": 0.00187
+   },
+   "params": {
+    "cd": [
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42103,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182,
+     0.42182
+    ],
+    "cd_tol": 0.03509,
+    "diam_tol_mm": 0.1345
+   }
+  }
+ ],
+ "sims": [
+  {
+   "seed": 2000,
+   "main": [
+    10,
+    9,
+    3,
+    7,
+    17,
+    21
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 2001,
+   "main": [
+    11,
+    8,
+    21,
+    13,
+    26,
+    23
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 2002,
+   "main": [
+    22,
+    21,
+    18,
+    14,
+    25,
+    24
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 2003,
+   "main": [
+    22,
+    25,
+    5,
+    21,
+    4,
+    15
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 2004,
+   "main": [
+    15,
+    4,
+    27,
+    6,
+    10,
+    3
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 2005,
+   "main": [
+    9,
+    2,
+    15,
+    16,
+    8,
+    24
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 2006,
+   "main": [
+    1,
+    22,
+    14,
+    15,
+    21,
+    5
+   ],
+   "extra": 2
+  },
+  {
+   "seed": 2007,
+   "main": [
+    10,
+    9,
+    1,
+    2,
+    17,
+    19
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 2008,
+   "main": [
+    4,
+    23,
+    12,
+    18,
+    6,
+    16
+   ],
+   "extra": 2
+  },
+  {
+   "seed": 2009,
+   "main": [
+    12,
+    1,
+    22,
+    7,
+    21,
+    20
+   ],
+   "extra": 2
+  }
+ ],
+ "chaos_check": {
+  "seed": 2000,
+  "perturb_m": 1e-09,
+  "base": {
+   "main": [
+    10,
+    9,
+    3,
+    7,
+    17,
+    21
+   ],
+   "extra": 6
+  },
+  "perturbed": {
+   "main": [
+    13,
+    12,
+    22,
+    24,
+    3,
+    21
+   ],
+   "extra": 3
+  },
+  "changed": true
+ },
+ "notes": ""
+}

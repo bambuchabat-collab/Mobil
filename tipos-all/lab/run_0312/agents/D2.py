@@ -82,6 +82,39 @@ def run(params, seed):
     r = drum3d.simulate(p, seed)
     return {'seed': seed, 'main': [int(x) for x in r['main']], 'extra': int(r['extra'])}
 
+def make_notes(sims, chaos, pps):
+    from collections import Counter
+    cm = Counter(x for s in sims for x in s['main']); ce = Counter(s['extra'] for s in sims)
+    top = ', '.join('%d:%d' % kv for kv in sorted(cm.items(), key=lambda kv: (-kv[1], kv[0]))[:10])
+    cds = [q['derived']['cd_base'] for q in pps]; cts = [q['params']['cd_tol'] for q in pps]
+    dts = [q['params']['diam_tol_mm'] for q in pps]; eps = [q['derived']['eps_print_per_digit'] for q in pps]
+    m, g, rho, A = 3.6e-3, 9.81, drum3d.air_density(22, 1013, 45), math.pi * 0.025 ** 2
+    vt = [math.sqrt(2 * m * g / (rho * c * A)) for c in (max(cds), min(cds))]
+    bm, pm = chaos['base']['main'], chaos['perturbed']['main']
+    n_same = sum(a == b for a, b in zip(bm, pm))
+    return ' '.join([
+        'Main-number counts over the 10 sims (number:count): %s; never drawn: %s. Extra counts: %s.' % (
+            top, sorted(set(range(1, 28)) - set(cm)), dict(sorted(ce.items()))),
+        'Ranges actually used: cd %.3f-%.3f (terminal speed %.1f-%.1f m/s), cd_tol %.3f-%.3f, diam_tol_mm %.3f-%.3f, '
+        'print relief %.4f..%.4f per extra digit.' % (min(cds), max(cds), vt[0], vt[1], min(cts), max(cts),
+                                                         min(dts), max(dts), min(eps), max(eps)),
+        'Size of effects: drag force ~ cd*d^2, so diameter scatter 0.06-0.23 mm on 50 mm = 0.2-0.9 % of force; '
+        'per-ball cd scatter 1.3-4.8 %; print relief <= 0.4 %; base cd shift (turbulence) up to -20 %. '
+        'drum3d contacts are soft (k=400 N/m): overlap at 5 m/s ~ v*sqrt(m*/k) ~ 10 mm, i.e. 50x the diameter '
+        'tolerance, so diameter tolerance enters the model almost only through drag area.',
+        'Chaos check (seed %d, perturb_m 1e-9): base %s+%d -> perturbed %s+%d, %d of 6 main positions unchanged, '
+        'changed=%s. A 1e-9 m shift reshuffles the draw, so the 0.2-20 %% force changes from D2 factors only act as '
+        'another reseed: they decide WHICH chaotic trajectory we get, not which numbers are favoured.' % (
+            chaos['seed'], bm, chaos['base']['extra'], pm, chaos['perturbed']['extra'], n_same, chaos['changed']),
+        'Only number-linked D2 factor is printed-number relief (balls 10-27 carry two digits); <=0.4 % drag difference '
+        'would need ~1e5+ draws to show as a bias, so 10 runs say nothing about it. Honest conclusion: D2 factors do '
+        'not make the draw predictable; frequencies above are chaos/seed noise.',
+        'Technical: per-ball cd array passed through a shim around drum3d._chamber that slices it to the chamber size '
+        '(extra chamber balls 1-7 = base cd); rng stream unchanged. A timing run with all defaults at seed 2000 '
+        '(not one of the 10) gave [19, 14, 13, 16, 7, 24]+1, vs %s+%d with D2 params at the same seed.' % (
+            sims[0]['main'], sims[0]['extra']),
+    ])
+
 def main():
     rows, ranges = factor_table()
     params_per_sim, sims = [], []
@@ -151,7 +184,7 @@ def main():
         'params_per_sim': params_per_sim,
         'sims': sims,
         'chaos_check': chaos,
-        'notes': '',
+        'notes': make_notes(sims, chaos, params_per_sim),
     }
     path = os.path.join(HERE, ID + '.json')
     with open(path, 'w') as fh:

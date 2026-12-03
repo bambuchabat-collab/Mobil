@@ -153,7 +153,7 @@ def scenario(u, cal, vn_all, rng):
     s['air_time_per_session_s'] = round(U(40, 150, u[5]), 1)
     s['impact_rate_per_ball_s'] = round(cal['rate_total_per_ball_s'] * U(0.7, 1.3, u[6]), 3)
     N_imp = s['sessions_with_this_set'] * s['air_time_per_session_s'] * s['impact_rate_per_ball_s']
-    s['impacts_per_ball'] = float(f'{N_imp:.4g}')
+    s['impacts_per_ball'] = float(f'{float(N_imp):.4g}')
     s['set_age_years'] = round((TODAY - made).days / 365.25, 3)
     # --- restitution ---------------------------------------------------------------------------
     s['set_restitution_offset'] = round(0.008 * NormalDist().inv_cdf(min(max(u[7], 1e-6), 1 - 1e-6)), 4)
@@ -164,21 +164,21 @@ def scenario(u, cal, vn_all, rng):
     s_max = U(0.0, 0.006, u[13]); n_s = LU(2e5, 2e6, u[14]); de_scuff = s_max * (1 - math.exp(-N_imp / n_s))
     s.update({'fatigue_SN_exponent': round(m_sn, 3), 'fatigue_N_fail_at_10ms': round(n_fail),
               'fatigue_de_end_of_life': round(de_end, 4), 'fatigue_beta': round(beta, 3),
-              'fatigue_damage_D': float(f'{D:.3g}'), 'de_fatigue': round(de_fat, 5),
-              'aging_rate_per_year': round(r_age, 5), 'de_aging': round(de_age, 5),
-              'scuff_de_max': round(s_max, 5), 'scuff_N_scale': round(n_s), 'de_scuff': round(de_scuff, 5)})
+              'fatigue_damage_D': float(f'{D:.3g}'), 'de_fatigue': round(float(de_fat), 6),
+              'aging_rate_per_year': round(float(r_age), 6), 'de_aging': round(float(de_age), 6),
+              'scuff_de_max': round(float(s_max), 6), 'scuff_N_scale': round(n_s), 'de_scuff': round(float(de_scuff), 6)})
     # --- mass ----------------------------------------------------------------------------------
     sig_manuf = U(0.020, 0.040, u[15]); K = LU(1e-6, 1e-4, u[16]); cv = U(0.3, 0.7, u[17])
     dm_mean_g = RHO_SHELL * K * N_imp * cal['mean_archard_work_J_per_ball_impact'] / H_SHELL * 1000
     sig_wear = cv * dm_mean_g
     s.update({'mass_sigma_manufacturing_g': round(sig_manuf, 4), 'archard_K': float(f'{K:.3g}'),
-              'mass_loss_mean_mg': round(dm_mean_g * 1000, 4), 'mass_loss_cv': round(cv, 3),
+              'mass_loss_mean_mg': round(float(dm_mean_g) * 1000, 4), 'mass_loss_cv': round(cv, 3),
               'mass_sigma_wear_g': float(f'{sig_wear:.3g}')})
-    params = {'restitution': round(0.80 + s['set_restitution_offset'], 4),
-              'wear_restitution_drop': round(de_fat + de_age + de_scuff, 5),
-              'mass_tol_g': round(math.hypot(sig_manuf, sig_wear), 5),
-              'mass_g': round(3.6 - dm_mean_g, 6),
-              'mass_g_extra': round(3.6 - dm_mean_g, 6)}
+    params = {'restitution': round(float(0.80 + s['set_restitution_offset']), 4),
+              'wear_restitution_drop': round(float(de_fat + de_age + de_scuff), 5),
+              'mass_tol_g': round(float(math.hypot(sig_manuf, sig_wear)), 5),
+              'mass_g': round(float(3.6 - dm_mean_g), 6),
+              'mass_g_extra': round(float(3.6 - dm_mean_g), 6)}
     s['e_effective_at_22C'] = round(params['restitution'] - params['wear_restitution_drop'], 5)
     return params, s
 
