@@ -459,6 +459,15 @@ def main():
             print(k, v['N_eval'], round(v['hit_rate'], 4), v['p_one_sided_vs_0.1'], round(v['implied_P6_ratio_to_1e-6'], 3),
                   v['implied_P6_ratio_CI95'], {t: (x['at_least_obs'], round(x['at_least_exp'], 2)) for t, x in v['trailing'].items()}, flush=True)
     print('in-sample', wf['in_sample_best_number'], wf['in_sample_best_digits_P6_ratio'], wf['in_sample_best_digits_P6_ratio_null_mean'], wf['in_sample_best_digits_P6_p_mc'])
+    prim = {'H1_per_drum_bias_T1': res['H1']['p_mc'], 'H2_persistence_T2': res['H2']['p_mc'],
+            'H3_epochs_T3': res['H3']['p_perm'], 'H4_neighbour_dependence_T4': res['H4']['p_perm']}
+    res['summary'] = {'primary_raw_p_for_Holm': prim, 'any_primary_p<0.01': any(v < 0.01 for v in prim.values()),
+                      'holdout_p': {'H1_T1': ho['H1_T1_holdout']['p_mc'],
+                                    'H1/H2_persistence_disc_vs_hold': ho['H1_H2_persistence_discovery_vs_holdout']['p_mc'],
+                                    'H3_E3disc_vs_E4hold': ho['H3_E3discovery_vs_E4holdout']['p_perm'],
+                                    'H4_T4': ho['H4_T4_holdout']['p_perm']},
+                      'walk_forward_P6_ratio_holdout': {k: [wf[k]['implied_P6_ratio_to_1e-6']] + wf[k]['implied_P6_ratio_CI95']
+                                                        for k in ('WF_all_holdout', 'WF_epoch_holdout', 'WF_all_full_after_500')}}
     res['runtime_s'] = round(time.time() - t0, 1)
     json.dump(res, open(OUT, 'w'), indent=1, ensure_ascii=False)
     print('saved', OUT, res['runtime_s'], 's')
