@@ -1,0 +1,599 @@
+{
+ "id": "D10",
+ "factors": {
+  "earth_rotation": {
+   "coriolis": "True in sims 0-3,5-8; False in sims 4,9 (counterfactual control)",
+   "coriolis_accel_at_5mps_ms2": 0.0007292115,
+   "coriolis_over_g": 7.434068901998985e-05,
+   "coriolis_lateral_shift_per_0.2s_flight_m": 1.0864045893529008e-05,
+   "lat_deg": "48.152 + site(+-0.0003) + xi_DOV N(0,5\") + polar motion + tidal tilt + Lorentz-equivalent",
+   "polar_motion_xp_yp_arcsec": [
+    0.105116,
+    0.338166
+   ],
+   "polar_motion_dlat_arcsec": 0.0012262978473801117,
+   "LOD_ms": 1.4938,
+   "dOmega_over_Omega_from_LOD": -1.7289351851851853e-08,
+   "model_Omega_vs_IERS_relative": -1.5770458913433316e-05,
+   "note_Omega": "drum3d hard-codes Omega=7.292e-5; LOD (-1.7e-8) and the 1.6e-5 constant offset are not settable",
+   "centrifugal_vertical_ms2": 0.015124313391129206,
+   "g_local_ms2": 9.809049520699473,
+   "g_local_over_9.81_minus_1": -9.688881758695977e-05
+  },
+  "tides_today": {
+   "dg_at_17:00UTC_microGal": -10.27845159650146,
+   "dg_over_g_at_17:00UTC": -1.0478539816535165e-08,
+   "dg_range_today_microGal": [
+    -59.46403899560273,
+    84.16910803165487
+   ],
+   "dg_draw_window_microGal": [
+    -14.50174753609568,
+    -10.660665791852667
+   ],
+   "tidal_tilt_NS_arcsec_draw": 0.016116370663854417,
+   "moon_alt_deg_at_draw": -45.454761798342375,
+   "moon_dec_deg": -7.886386603128595,
+   "moon_dist_km": 389146.87789296434,
+   "sun_alt_deg_at_draw": -19.30608902010749,
+   "mapping": "mass_g = mass_g_extra = 3.6*(g_local+dg_tide)/9.81"
+  },
+  "moon_phase": {
+   "phase": "Waning Crescent",
+   "illuminated": 0.28,
+   "last_quarter_utc": "2026-12-01 06:08",
+   "next_new_moon_utc": "2026-12-09 00:52",
+   "effect": "near neap tides -> small tidal amplitude; moonlight irrelevant indoors (moon below horizon at draw)"
+  },
+  "geomagnetic": {
+   "igrf14_F_nT": 49238,
+   "D_deg": 5.523,
+   "I_deg": 64.808,
+   "Kp_NOAA_15-18UT": 2.0,
+   "Kp_NOAA_18-21UT": 1.67,
+   "Kp_GFZ_today_so_far": [
+    0.667,
+    0.667,
+    0.333
+   ],
+   "Kp_forecast_Dec04_max": 5.0,
+   "lorentz_force_N_at_5mps": 2.6210948959913543e-20,
+   "lorentz_over_weight": 7.422553163960735e-19,
+   "mapping": "Lorentz q v x B == Coriolis form -> Omega_eff = Omega + qB/(2m) -> lat shift",
+   "dlat_lorentz_deg_typ": 3.4031935091659633e-13,
+   "dlat_from_Kp_disturbance_deg_typ": 4.6728514356378636e-17,
+   "ulp_of_lat_deg_48": 7.105427357601002e-15,
+   "diamagnetic_force_N": 5.093706207173183e-19
+  },
+  "cosmic_rays_space_weather": {
+   "LMKS_neutron_last_vs_72h_mean_pct": -0.10717186267191758,
+   "OULU_neutron_last_vs_72h_mean_pct": 0.39612188024793493,
+   "forbush_decrease": false,
+   "boltzmann_rms_charge_C": 1.0646634290553452e-16,
+   "boltzmann_rms_charge_e": 664.510645369545,
+   "coulomb_force_rms_N_at_5cm": 4.0760955489357173e-20,
+   "coulomb_over_weight": 1.1542899862050196e-18,
+   "mapping": "charge_nC = |q|, q~N(0, sigma_Boltzmann) (cosmic-ray/radon ions set the floor charge; triboelectric charge is another group)",
+   "muon_hits_per_ball_per_draw": 8.166666666666666,
+   "muon_momentum_kick_kgms": 9.079000925999999e-23,
+   "muon_dv_over_v": 5.043889403333333e-21
+  },
+  "solar_activity": {
+   "F10.7_sfu": 114.0,
+   "F10.7_90d": 108.0,
+   "SSN_SWPC": 80,
+   "GOES_xray_now_Wm2": 8.7e-07,
+   "GOES_xray_6h_max_Wm2(M1.0 flare)": 1.06e-05,
+   "solar_wind_kms": 422.0,
+   "sw_density_cm3": 2.6,
+   "IMF_Bt_nT": 5.8,
+   "effect": "absorbed in ionosphere/heliosphere; indoors only via cosmic-ray modulation (no FD today) and geomagnetic field (Kp~2) -> mapped through charge_nC / lat_deg above"
+  },
+  "other_exotica_quantified": {
+   "gravitational_wave_strain_1e-21_displacement_over_0.6m_m": 6e-22,
+   "solar_tide_of_air_pressure_hPa": "~0.5 (S2 atmospheric tide; already inside measured p_hPa -> weather group)",
+   "atmospheric_electric_field_indoors": "~0 (building is a Faraday cage); outdoors 130 V/m -> induced 0.003 nC",
+   "earth_tide_floor_displacement_m": "~0.2 over 12 h (acceleration ~1e-9 m/s^2, inside delta=1.16)"
+  }
+ },
+ "data_sources": [
+  "NOAA SWPC Kp observed: https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+  "NOAA SWPC Kp forecast: https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json (+ /text/3-day-forecast.txt)",
+  "GFZ Potsdam Kp nowcast: https://kp.gfz.de/app/files/Kp_ap_nowcast.txt",
+  "NOAA SWPC F10.7: https://services.swpc.noaa.gov/json/f107_cm_flux.json ; SSN: /json/solar-cycle/swpc_observed_ssn.json",
+  "NOAA SWPC GOES X-ray 6h: https://services.swpc.noaa.gov/json/goes/primary/xrays-6-hour.json",
+  "NOAA SWPC real-time solar wind: https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json , rtsw_mag_1m.json",
+  "BGS IGRF-14 at 48.152N 17.069E 0.15 km, 2026-12-03: https://geomag.bgs.ac.uk/web_service/GMModels/igrf/14/",
+  "INTERMAGNET Hurbanovo (HRB) minute data via BGS GIN: not yet published for 2026-12-03 (all 99999) -> IGRF + Kp used",
+  "NMDB neutron monitors LMKS (Lomnicky stit, SK) + OULU, 1h: https://www.nmdb.eu/nest/ (last 3 days)",
+  "IERS/USNO EOP finals2000A.daily (x_p, y_p, UT1-UTC, LOD): https://maia.usno.navy.mil/ser7/finals2000A.daily",
+  "USNO moon phases + rise/transit/set for 48.152N 17.069E: https://aa.usno.navy.mil/api/moon/phases/date , /api/rstt/oneday",
+  "Tides: computed here from low-precision Moon/Sun ephemerides (Astronomical Almanac formulas; validated vs USNO transit times 06:18/10:41 UTC and Last Quarter elongation 269.9 deg), exact tidal acceleration GM[(d-r)/|d-r|^3 - d/|d|^3], gravimetric factor delta=1.16, Love k=0.30",
+  "Normal gravity: GRS80 Somigliana series, free-air -0.3086 mGal/m, Bouguer plate +0.1119 mGal/m"
+ ],
+ "raw_data_dir": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D10",
+ "params_per_sim": [
+  {
+   "mass_g": 3.599651161134978,
+   "mass_g_extra": 3.599651161134978,
+   "lat_deg": 48.15232340241047,
+   "coriolis": true,
+   "charge_nC": 1.0322488656153952e-07
+  },
+  {
+   "mass_g": 3.599508957992205,
+   "mass_g_extra": 3.599508957992205,
+   "lat_deg": 48.15066843973413,
+   "coriolis": true,
+   "charge_nC": 7.148348687872909e-08
+  },
+  {
+   "mass_g": 3.599541716223679,
+   "mass_g_extra": 3.599541716223679,
+   "lat_deg": 48.15305756272694,
+   "coriolis": true,
+   "charge_nC": 6.544401810002268e-08
+  },
+  {
+   "mass_g": 3.5995148879241734,
+   "mass_g_extra": 3.5995148879241734,
+   "lat_deg": 48.15350142353342,
+   "coriolis": true,
+   "charge_nC": 8.898382166053258e-08
+  },
+  {
+   "mass_g": 3.599579214098142,
+   "mass_g_extra": 3.599579214098142,
+   "lat_deg": 48.150822043663375,
+   "coriolis": false,
+   "charge_nC": 5.3888625202890904e-08
+  },
+  {
+   "mass_g": 3.5995303391180604,
+   "mass_g_extra": 3.5995303391180604,
+   "lat_deg": 48.15139871682789,
+   "coriolis": true,
+   "charge_nC": 1.993408540006304e-07
+  },
+  {
+   "mass_g": 3.599546763146115,
+   "mass_g_extra": 3.599546763146115,
+   "lat_deg": 48.15107815191552,
+   "coriolis": true,
+   "charge_nC": 2.412442561979597e-07
+  },
+  {
+   "mass_g": 3.5996013031347047,
+   "mass_g_extra": 3.5996013031347047,
+   "lat_deg": 48.153333814996564,
+   "coriolis": true,
+   "charge_nC": 6.159668410070752e-08
+  },
+  {
+   "mass_g": 3.5995159867612485,
+   "mass_g_extra": 3.5995159867612485,
+   "lat_deg": 48.15276332936035,
+   "coriolis": true,
+   "charge_nC": 5.6770692168756115e-08
+  },
+  {
+   "mass_g": 3.5995390810449006,
+   "mass_g_extra": 3.5995390810449006,
+   "lat_deg": 48.15073958561204,
+   "coriolis": false,
+   "charge_nC": 6.580138430906964e-08
+  }
+ ],
+ "derivation_per_sim": [
+  {
+   "t_draw_utc": "2026-12-03 17:00.791",
+   "dg_tide_ms2": -1.0660665791852667e-07,
+   "dg_tide_microGal": -10.660665791852667,
+   "dg_over_g": -1.0868194486485236e-08,
+   "g_local": 9.809049520699473,
+   "h_m": 147.57810472508197,
+   "bouguer_anom_mGal": 29.274223811560706,
+   "mass_scale": 0.9999031003152716,
+   "xi_arcsec": 2.111603880642285,
+   "site_deg": -0.00026797163148724204,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016116370663854417,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018829584128057256,
+   "q_C": -1.0322488656153952e-16,
+   "dphi_lorentz_deg": 5.088887490341627e-13,
+   "dphi_lorentz_from_Kp_deg": -1.3940796849422268e-16,
+   "moon_alt_deg": -45.53005379272379,
+   "sun_alt_deg": -19.435165518242563,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:01.425",
+   "dg_tide_ms2": -1.1006632383844128e-07,
+   "dg_tide_microGal": -11.006632383844128,
+   "dg_over_g": -1.1221339221122805e-08,
+   "g_local": 9.808662020595083,
+   "h_m": 170.6967771873102,
+   "bouguer_anom_mGal": -4.9283437541436905,
+   "mass_scale": 0.9998635994422791,
+   "xi_arcsec": -5.460369640587498,
+   "site_deg": 0.00018037825785239994,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016164658593815655,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018801590476958556,
+   "q_C": 7.148348687872909e-17,
+   "dphi_lorentz_deg": -3.562221243239139e-13,
+   "dphi_lorentz_from_Kp_deg": -6.717482646767174e-17,
+   "moon_alt_deg": -45.59013064744079,
+   "sun_alt_deg": -19.5387557004616,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:02.772",
+   "dg_tide_ms2": -1.1347346801899432e-07,
+   "dg_tide_microGal": -11.347346801899432,
+   "dg_over_g": -1.1568594682644597e-08,
+   "g_local": 9.808751290182995,
+   "h_m": 163.74991624789007,
+   "bouguer_anom_mGal": 2.632167490441285,
+   "mass_scale": 0.9998726989510219,
+   "xi_arcsec": 4.37200726619562,
+   "site_deg": -0.00016174255728520768,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016265460335926712,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018739130061286056,
+   "q_C": 6.544401810002268e-17,
+   "dphi_lorentz_deg": -3.2441657750927873e-13,
+   "dphi_lorentz_from_Kp_deg": -1.1953997288911827e-17,
+   "moon_alt_deg": -45.71673755065737,
+   "sun_alt_deg": -19.758845528536476,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:03.829",
+   "dg_tide_ms2": -1.158650523384315e-07,
+   "dg_tide_microGal": -11.58650523384315,
+   "dg_over_g": -1.1812504207774286e-08,
+   "g_local": 9.808678185458426,
+   "h_m": 165.32902256987933,
+   "bouguer_anom_mGal": -4.367694753013938,
+   "mass_scale": 0.9998652466456037,
+   "xi_arcsec": 4.59901063662181,
+   "site_deg": 0.00021903978599673908,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.01634455466163352,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018689194875237392,
+   "q_C": -8.898382166053258e-17,
+   "dphi_lorentz_deg": 4.389165460419653e-13,
+   "dphi_lorentz_from_Kp_deg": 3.793815299113748e-17,
+   "moon_alt_deg": -45.8151483415705,
+   "sun_alt_deg": -19.93163804126236,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:04.910",
+   "dg_tide_ms2": -1.2419890975906087e-07,
+   "dg_tide_microGal": -12.419890975906087,
+   "dg_over_g": -1.2661919150813222e-08,
+   "g_local": 9.808853482616346,
+   "h_m": 164.93624574565933,
+   "bouguer_anom_mGal": 13.084761837784049,
+   "mass_scale": 0.9998831150272617,
+   "xi_arcsec": -5.258888811319635,
+   "site_deg": 0.00027794302051578607,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016424828735566943,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018636547178131103,
+   "q_C": 5.38886252028909e-17,
+   "dphi_lorentz_deg": -2.671665932429354e-13,
+   "dphi_lorentz_from_Kp_deg": -4.510138415312008e-17,
+   "moon_alt_deg": -45.91496962887508,
+   "sun_alt_deg": -20.108493853271856,
+   "coriolis_note": "counterfactual control (Earth not rotating)"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:05.473",
+   "dg_tide_ms2": -1.2855032681737013e-07,
+   "dg_tide_microGal": -12.855032681737013,
+   "dg_over_g": -1.3105718467951294e-08,
+   "g_local": 9.80872030264704,
+   "h_m": 160.10987111928094,
+   "bouguer_anom_mGal": -1.1825829817825977,
+   "mass_scale": 0.9998695386439056,
+   "xi_arcsec": -2.0862721838790637,
+   "site_deg": -2.667789288087147e-05,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016466884342468676,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018609144044042816,
+   "q_C": 1.993408540006304e-16,
+   "dphi_lorentz_deg": -9.796108418907631e-13,
+   "dphi_lorentz_from_Kp_deg": -2.4653081306842855e-16,
+   "moon_alt_deg": -45.9665688038548,
+   "sun_alt_deg": -20.20055630067699,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:06.255",
+   "dg_tide_ms2": -1.3810265516245808e-07,
+   "dg_tide_microGal": -13.810265516245808,
+   "dg_over_g": -1.4079515026572191e-08,
+   "g_local": 9.808765067675818,
+   "h_m": 154.91499707879947,
+   "bouguer_anom_mGal": 2.272088172149807,
+   "mass_scale": 0.9998741008739208,
+   "xi_arcsec": -2.4782357248546623,
+   "site_deg": -0.00023838015627554633,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016524881162676815,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018570104112612038,
+   "q_C": -2.412442561979597e-16,
+   "dphi_lorentz_deg": 1.1895274508673552e-12,
+   "dphi_lorentz_from_Kp_deg": 7.688202481374535e-17,
+   "moon_alt_deg": -46.03793672783827,
+   "sun_alt_deg": -20.328629146276764,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:07.162",
+   "dg_tide_ms2": -1.3330852369043814e-07,
+   "dg_tide_microGal": -13.330852369043814,
+   "dg_over_g": -1.3590549165818653e-08,
+   "g_local": 9.808913684350594,
+   "h_m": 162.91201169130818,
+   "bouguer_anom_mGal": 18.706768424119346,
+   "mass_scale": 0.9998892508707513,
+   "xi_arcsec": 4.453807035370152,
+   "site_deg": 9.169690061249598e-05,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.016591813288089338,
+   "tidal_east_tilt_arcsec_not_mappable": 0.01852393474806103,
+   "q_C": 6.159668410070751e-17,
+   "dphi_lorentz_deg": -3.053332494204976e-13,
+   "dphi_lorentz_from_Kp_deg": -3.5808192281302404e-17,
+   "moon_alt_deg": -46.12012035610603,
+   "sun_alt_deg": -20.477197986057615,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:08.167",
+   "dg_tide_ms2": -1.3628642660237546e-07,
+   "dg_tide_microGal": -13.628642660237546,
+   "dg_over_g": -1.3894469992504813e-08,
+   "g_local": 9.80868120021083,
+   "h_m": 163.96841999915958,
+   "bouguer_anom_mGal": -4.333850038266582,
+   "mass_scale": 0.9998655518781245,
+   "xi_arcsec": 1.8813682381748738,
+   "site_deg": 0.00023575684595004363,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.01666651677759501,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018472582394662214,
+   "q_C": 5.677069216875612e-17,
+   "dphi_lorentz_deg": -2.7988881196878945e-13,
+   "dphi_lorentz_from_Kp_deg": 9.778744706999708e-18,
+   "moon_alt_deg": -46.2105415010734,
+   "sun_alt_deg": -20.642038577917127,
+   "coriolis_note": "real"
+  },
+  {
+   "t_draw_utc": "2026-12-03 17:09.112",
+   "dg_tide_ms2": -1.450174753609568e-07,
+   "dg_tide_microGal": -14.50174753609568,
+   "dg_over_g": -1.4784509951359656e-08,
+   "g_local": 9.80874414086483,
+   "h_m": 173.59133761163832,
+   "bouguer_anom_mGal": 3.8530432561882844,
+   "mass_scale": 0.9998719669569168,
+   "xi_arcsec": -5.569280074423708,
+   "site_deg": 0.0002816183137660078,
+   "dphi_polar_motion_arcsec": 0.0012262978473801117,
+   "dphi_tidal_tilt_arcsec": 0.01673605153214237,
+   "tidal_east_tilt_arcsec_not_mappable": 0.018422930831797222,
+   "q_C": 6.580138430906964e-17,
+   "dphi_lorentz_deg": -3.2441657750927873e-13,
+   "dphi_lorentz_from_Kp_deg": 4.835564455963719e-17,
+   "moon_alt_deg": -46.294822698909144,
+   "sun_alt_deg": -20.797025637195556,
+   "coriolis_note": "counterfactual control (Earth not rotating)"
+  }
+ ],
+ "sims": [
+  {
+   "seed": 10000,
+   "main": [
+    6,
+    17,
+    5,
+    21,
+    26,
+    25
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 10001,
+   "main": [
+    2,
+    3,
+    21,
+    8,
+    11,
+    13
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 10002,
+   "main": [
+    24,
+    16,
+    2,
+    13,
+    26,
+    17
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 10003,
+   "main": [
+    24,
+    25,
+    10,
+    12,
+    5,
+    7
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 10004,
+   "main": [
+    11,
+    3,
+    14,
+    16,
+    24,
+    5
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 10005,
+   "main": [
+    13,
+    1,
+    17,
+    9,
+    14,
+    25
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 10006,
+   "main": [
+    10,
+    5,
+    8,
+    17,
+    2,
+    22
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 10007,
+   "main": [
+    21,
+    2,
+    15,
+    23,
+    10,
+    20
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 10008,
+   "main": [
+    7,
+    13,
+    8,
+    2,
+    19,
+    11
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 10009,
+   "main": [
+    27,
+    7,
+    14,
+    3,
+    20,
+    26
+   ],
+   "extra": 5
+  }
+ ],
+ "chaos_check": {
+  "seed": 10000,
+  "base": {
+   "main": [
+    6,
+    17,
+    5,
+    21,
+    26,
+    25
+   ],
+   "extra": 3
+  },
+  "perturbed": {
+   "main": [
+    22,
+    26,
+    3,
+    25,
+    9,
+    16
+   ],
+   "extra": 2
+  },
+  "perturb_m": 1e-09,
+  "changed": true
+ },
+ "diagnostics_seed10000": {
+  "defaults_only": {
+   "main": [
+    20,
+    3,
+    21,
+    8,
+    16,
+    18
+   ],
+   "extra": 2,
+   "differs_from_sim0": true
+  },
+  "params0_coriolis_off": {
+   "main": [
+    6,
+    13,
+    7,
+    10,
+    3,
+    27
+   ],
+   "extra": 7,
+   "differs_from_sim0": true
+  },
+  "params0_without_tide": {
+   "main": [
+    8,
+    11,
+    14,
+    5,
+    13,
+    9
+   ],
+   "extra": 5,
+   "differs_from_sim0": true
+  },
+  "params0_charge0": {
+   "main": [
+    2,
+    12,
+    14,
+    24,
+    10,
+    25
+   ],
+   "extra": 6,
+   "differs_from_sim0": true
+  }
+ },
+ "notes": "All D10 factors are 1e-4 (local g vs 9.81) down to 1e-20 (muons) of the ball weight. Relative sizes vs weight: local-g correction -9.7e-05, Coriolis 7.4e-05, tide 1.0e-08, Coulomb(Boltzmann) 1.2e-18, Lorentz 7.4e-19. Kp-induced Lorentz latitude shift (5e-17 deg) is below the float64 ulp of lat_deg (7e-15 deg): literally unrepresentable. Chaos check (perturb_m=1e-9, seed 10000): numbers CHANGED. Diagnostics on seed 10000 (not part of the 10): defaults_only -> [20, 3, 21, 8, 16, 18]+2 (differs); params0_coriolis_off -> [6, 13, 7, 10, 3, 27]+7 (differs); params0_without_tide -> [8, 11, 14, 5, 13, 9]+5 (differs); params0_charge0 -> [2, 12, 14, 24, 10, 25]+6 (differs). Conclusion: the system is chaotic; any perturbation above ~1e-9 m (and tide, Coriolis, g-correction all are) reshuffles the outcome, but none of these factors carries a systematic bias towards any number -- they act as an extra random seed, not as a predictor."
+}

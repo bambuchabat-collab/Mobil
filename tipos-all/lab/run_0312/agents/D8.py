@@ -204,6 +204,10 @@ def main():
     base = sims[0]; pert = {'seed': 1000 * N_AGENT, 'main': [int(x) for x in rp['main']], 'extra': int(rp['extra'])}
     changed = (base['main'] != pert['main']) or (base['extra'] != pert['extra'])
     print('chaos:', base, pert, 'changed' if changed else 'same', flush=True)
+    # control: same seed with all-default params (new, unworn nominal set) -> does wear itself move the result?
+    rc = drum3d.simulate({}, 1000 * N_AGENT)
+    control = {'seed': 1000 * N_AGENT, 'params': 'all defaults (no wear)', 'main': [int(x) for x in rc['main']], 'extra': int(rc['extra'])}
+    print('control (defaults):', control, flush=True)
 
     from collections import Counter
     cm = Counter(x for s in sims for x in s['main']); ce = Counter(s['extra'] for s in sims)
@@ -245,6 +249,7 @@ def main():
         'derivation_per_sim': deriv,
         'sims': sims,
         'chaos_check': {'base': base, 'perturbed': pert, 'perturb_m': 1e-9, 'changed': changed},
+        'control_default_params': control,
         'counts_main': dict(sorted(cm.items(), key=lambda kv: (-kv[1], kv[0]))),
         'counts_extra': dict(sorted(ce.items(), key=lambda kv: (-kv[1], kv[0]))),
         'notes': '',
