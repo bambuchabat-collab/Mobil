@@ -325,9 +325,10 @@ def main():
         'local-g correction %.1e, Coriolis %.1e, tide %.1e, Coulomb(Boltzmann) %.1e, Lorentz %.1e. '
         'Kp-induced Lorentz latitude shift (%.0e deg) is below the float64 ulp of lat_deg (%.0e deg): literally unrepresentable. '
         'Chaos check (perturb_m=1e-9, seed %d): numbers %s. Diagnostics on seed %d (not part of the 10): %s. '
-        'Conclusion: the system is chaotic; any perturbation above ~1e-9 m (and tide, Coriolis, g-correction all are) '
-        'reshuffles the outcome, but none of these factors carries a systematic bias towards any number -- '
-        'they act as an extra random seed, not as a predictor.'
+        'Conclusion: the model is chaotic -- a 1e-9 m start shift, the 1e-8 tidal g change, Coriolis on/off and even the '
+        'Coulomb term at 1e-18 of the weight (it only touches float64 round-off) each give a completely different set. '
+        'None of these factors carries a systematic bias towards any number: they act as an extra random seed, '
+        'not as a predictor.'
     ) % (g_ref / G_MODEL - 1, cor_acc / g_ref, abs(-DELTA_GRAV * td17['up'] / g_ref), coul / W, lor / W,
          factors['geomagnetic']['dlat_from_Kp_disturbance_deg_typ'], float(np.spacing(48.152)), 1000 * N,
          'CHANGED' if chaos_changed else 'unchanged', 1000 * N,
