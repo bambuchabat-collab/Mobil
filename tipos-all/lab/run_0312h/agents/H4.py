@@ -444,7 +444,7 @@ def weighted_draw(w, k, rng):
 
 rngp = np.random.default_rng(4440)
 power = {}
-for delta in [0.1, 0.2, 0.3]:
+for delta in [0.1, 0.2, 0.3, 0.5]:
     hits = 0; R = 60
     for rep in range(R):
         Xa = np.zeros((300, 35)); Xb = np.zeros((248, 35))

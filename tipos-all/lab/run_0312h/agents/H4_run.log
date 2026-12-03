@@ -1,0 +1,13 @@
+[    0.2s] LI {'n': 2959, 'first': '1999-01-03', 'last': '2026-12-02', 'order_valid': 2585, 'order_bad_years': [1999, 2000, 2001, 2002], 'frac_sorted_records': 0.1176}
+[    0.2s] LII {'n': 2959, 'first': '1999-01-03', 'last': '2026-12-02', 'order_valid': 2585, 'order_bad_years': [1999, 2000, 2001, 2002], 'frac_sorted_records': 0.1179}
+[    0.2s] L5 {'n': 2287, 'first': '1999-04-18', 'last': '2026-12-02', 'order_valid': 2077, 'order_bad_years': [1999, 2000, 2001, 2002], 'frac_sorted_records': 0.0857}
+[    0.2s] EM {'n': 1244, 'first': '2015-01-02', 'last': '2026-12-01', 'order_valid': 1244, 'order_bad_years': [], 'frac_sorted_records': 0.0}
+[    0.2s] EJ {'n': 827, 'first': '2015-10-09', 'last': '2026-12-01', 'order_valid': 823, 'order_bad_years': [], 'frac_sorted_records': 0.0048}
+[    0.2s] D5 {'LI': {'applicable': False, 'fridays_after': 89, 'fridays_before': 4}, 'LII': {'applicable': False, 'fridays_after': 89, 'fridays_before': 4}, 'L5': {'applicable': True, 'fridays_after': 89, 'fridays_before': 0}, 'EM': {'applicable': False, 'fridays_after': 0, 'fridays_before': 1}}
+[    2.0s] distances done
+[    2.9s] I LI D1 {'T': 3.4654, 'E': 0.0231, 'E_rel': 0.0036, 'z_local': 0.6629, 'p_local': 0.2364, 'n_before': 300, 'n_after': 300, 'before_span': ['2006-02-19', '2008-12-31'], 'after_span': ['2010-01-03', '2012-11-14']}
+[    3.8s] I LI D2 {'T': 2.5545, 'E': 0.017, 'E_rel': 0.0026, 'z_local': -1.998, 'p_local': 0.9863, 'n_before': 300, 'n_after': 300, 'before_span': ['2011-11-23', '2014-10-12'], 'after_span': ['2014-10-15', '2017-08-27']}
+[    4.6s] I LI D3 {'T': 3.1242, 'E': 0.0208, 'E_rel': 0.0032, 'z_local': -0.3175, 'p_local': 0.6012, 'n_before': 300, 'n_after': 300, 'before_span': ['2017-11-08', '2020-09-20'], 'after_span': ['2020-09-23', '2023-07-30']}
+[    5.4s] I LI D4 {'T': 2.7061, 'E': 0.0199, 'E_rel': 0.0031, 'z_local': -1.5297, 'p_local': 0.9507, 'n_before': 300, 'n_after': 248, 'before_span': ['2021-12-01', '2024-09-29'], 'after_span': ['2025-05-02', '2026-12-02']}
+[    6.2s] I LII D1 {'T': 2.6066, 'E': 0.0174, 'E_rel': 0.0027, 'z_local': -1.8469, 'p_local': 0.9802, 'n_before': 300, 'n_after': 300, 'before_span': ['2006-02-19', '2008-12-31'], 'after_span': ['2010-01-03', '2012-11-14']}
+[    7.0s] I LII D2 {'T': 3.3416, 'E': 0.0223, 'E_rel': 0.0034, 'z_local': 0.3206, 'p_local': 0.3518, 'n_before': 300, 'n_after': 300, 'before_span': ['2011-11-23', '2014-10-12'], 'after_span': ['2014-10-15', '2017-08-27']}
