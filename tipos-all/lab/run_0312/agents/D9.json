@@ -1,0 +1,347 @@
+{
+ "id": "D9",
+ "factors": {
+  "group": "OPERATOR AND PROCEDURE",
+  "load_order": {
+   "values": "5x 'ascending', 5x 'random'",
+   "basis": "Herny plan cl. 20: \"pred zrebovanim sa do prveho zrebovacieho zariadenia vlozi vsetkych 27 lopticiek\" - the loading order is not regulated, so both an ordered pour (from a numbered case) and a shuffled pour are realistic."
+  },
+  "start_delay_s": {
+   "range": [
+    0.0,
+    2.0
+   ],
+   "unit": "s",
+   "basis": "Akanis PC control has Manual mode (operator triggers each step) and Automatic mode (pre-programmed). Automatic: ~0 s. Manual: simple visual reaction 0.2-0.3 s plus cue from the floor manager -> up to ~2 s. In drum3d the blower runs from t=0 and start_delay_s only postpones the first capture, i.e. it acts as extra mixing time."
+  },
+  "t_mix_s": {
+   "range": [
+    10.0,
+    30.0
+   ],
+   "unit": "s",
+   "basis": "Exact program value is in Annex 1 of the TIPOS-Akanis contract, which is redacted. The draw is a RECORDING (herny plan cl. 21: \"televizne vysielanie zaznamu zo zrebovania\"; the TV broadcast plan/stopaz is a trade secret), so no live-TV slot constrains it. Bound from the published draw videos: a Mon/Thu show (KENO 10 21 balls + KENO joker 6 digits + EXTRA VYPLATA 6+1 + VSETKO ALEBO NIC 11 = ~45 balls, 4 mixes) lasts 443 +- 12 s (n=15); with ~100-130 s of intro/result screens and ~6 s per ball, ~10-30 s per mix fits the budget: 443 ~ 115 + 4*t_mix + 45*t_between."
+  },
+  "t_between_s": {
+   "range": [
+    4.0,
+    9.0
+   ],
+   "unit": "s",
+   "basis": "Same video budget: (443 - ~115 s overhead - 4 x 10..30 s mixing) / ~45 balls = ~5-7 s per ball; widened to 4-9 s for presenter pauses / camera cuts. drum3d default is 2 s, which is shorter than anything seen on the TIPOS videos."
+  }
+ },
+ "data_sources": [
+  {
+   "what": "TIPOS game plan for number lotteries (herny plan), cl. 19-21: closed electro-pneumatic machines, 27 balls loaded before the draw, drawn one by one, numbers sent automatically to the central system; draw published as a TV RECORDING",
+   "url": "https://www.tipos.sk/loterie/ciselne-loterie/informacie-k-loteriam/herny-plan",
+   "saved": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/tipos/herny_plan.txt"
+  },
+  {
+   "what": "CRZ contract TIPOS - AKANIS TECHNOLOGIES (2024), purchase of lottery drawing machines; quotation 2024-07/0056 \"Topaze6 + Topaze1\" (124 360 EUR); Annex 1 technical spec fully redacted (no mixing/interval values published)",
+   "url": "https://crz.gov.sk//data/att/5269985.pdf",
+   "saved": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/crz/5269985.pdf (annex pages rendered annex-24..30.png)"
+  },
+  {
+   "what": "Akanis web: air-mix machines only; PC interface with Manual mode (operator activates each element) and Automatic mode (pre-programmed draws)",
+   "url": "https://akanis.tech",
+   "saved": null
+  },
+  {
+   "what": "TIPOS Slovensko YouTube draw videos: Mon/Thu show \"KENO 10, EXTRA VYPLATA, Vsetko alebo nic\" 443.3 +- 11.6 s (n=15, 422-462 s); Tue/Sat EM show 492 +- 8 s (n=6); Wed/Fri/Sun LOTO show 597 +- 9 s (n=8). Auto-thumbnails show the EV main machine (transparent drum, captured balls go to a tube on top) and the separate extra-number machine.",
+   "url": "https://www.youtube.com/@TiposSlovensko/videos",
+   "saved": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/yt/video_length_summary.json, /tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/yt/thumbs/montage.jpg"
+  },
+  {
+   "what": "CRZ broadcast contract TIPOS - MARKIZA (communiques \"informacie pre tipujucich\"): broadcast plan and stopaz are a trade secret",
+   "url": "https://crz.gov.sk//data/att/5501920.pdf",
+   "saved": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/crz/5501920.pdf"
+  },
+  {
+   "what": "Older CRZ contract: AKANIS Venus VS 06 09 72 (manufactured 2009), the previous TIPOS machine",
+   "url": "https://www.crz.gov.sk//data/att/4977087_dokument1.pdf",
+   "saved": "/tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D9/crz/4977087_dokument1.pdf"
+  }
+ ],
+ "params_per_sim": [
+  {
+   "load_order": "random",
+   "start_delay_s": 1.976,
+   "t_mix_s": 26.88,
+   "t_between_s": 4.98
+  },
+  {
+   "load_order": "ascending",
+   "start_delay_s": 0.871,
+   "t_mix_s": 22.6,
+   "t_between_s": 5.07
+  },
+  {
+   "load_order": "random",
+   "start_delay_s": 1.03,
+   "t_mix_s": 20.29,
+   "t_between_s": 7.85
+  },
+  {
+   "load_order": "random",
+   "start_delay_s": 0.15,
+   "t_mix_s": 13.94,
+   "t_between_s": 5.93
+  },
+  {
+   "load_order": "ascending",
+   "start_delay_s": 1.623,
+   "t_mix_s": 28.85,
+   "t_between_s": 6.05
+  },
+  {
+   "load_order": "ascending",
+   "start_delay_s": 0.477,
+   "t_mix_s": 24.73,
+   "t_between_s": 7.36
+  },
+  {
+   "load_order": "ascending",
+   "start_delay_s": 0.61,
+   "t_mix_s": 15.51,
+   "t_between_s": 6.69
+  },
+  {
+   "load_order": "random",
+   "start_delay_s": 0.284,
+   "t_mix_s": 19.55,
+   "t_between_s": 4.22
+  },
+  {
+   "load_order": "ascending",
+   "start_delay_s": 1.438,
+   "t_mix_s": 11.48,
+   "t_between_s": 8.99
+  },
+  {
+   "load_order": "random",
+   "start_delay_s": 1.315,
+   "t_mix_s": 17.48,
+   "t_between_s": 8.2
+  }
+ ],
+ "sims": [
+  {
+   "seed": 9000,
+   "main": [
+    27,
+    16,
+    14,
+    11,
+    10,
+    7
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 9001,
+   "main": [
+    18,
+    19,
+    9,
+    6,
+    11,
+    14
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 9002,
+   "main": [
+    1,
+    21,
+    2,
+    10,
+    16,
+    24
+   ],
+   "extra": 2
+  },
+  {
+   "seed": 9003,
+   "main": [
+    8,
+    6,
+    1,
+    10,
+    21,
+    26
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 9004,
+   "main": [
+    9,
+    15,
+    2,
+    21,
+    10,
+    25
+   ],
+   "extra": 2
+  },
+  {
+   "seed": 9005,
+   "main": [
+    22,
+    14,
+    4,
+    25,
+    2,
+    27
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 9006,
+   "main": [
+    19,
+    5,
+    17,
+    22,
+    23,
+    1
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 9007,
+   "main": [
+    2,
+    14,
+    27,
+    18,
+    9,
+    25
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 9008,
+   "main": [
+    8,
+    15,
+    5,
+    19,
+    16,
+    20
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 9009,
+   "main": [
+    16,
+    26,
+    13,
+    7,
+    3,
+    25
+   ],
+   "extra": 4
+  }
+ ],
+ "chaos_check": {
+  "seed": 9000,
+  "perturb_m": 1e-09,
+  "base": {
+   "main": [
+    27,
+    16,
+    14,
+    11,
+    10,
+    7
+   ],
+   "extra": 4
+  },
+  "perturbed": {
+   "main": [
+    9,
+    4,
+    11,
+    16,
+    2,
+    3
+   ],
+   "extra": 4
+  },
+  "changed": true,
+  "main_in_common": 2
+ },
+ "notes": {
+  "main_counts_1_27": {
+   "1": 3,
+   "2": 4,
+   "3": 1,
+   "4": 1,
+   "5": 2,
+   "6": 2,
+   "7": 2,
+   "8": 2,
+   "9": 3,
+   "10": 4,
+   "11": 2,
+   "12": 0,
+   "13": 1,
+   "14": 4,
+   "15": 2,
+   "16": 4,
+   "17": 1,
+   "18": 2,
+   "19": 3,
+   "20": 1,
+   "21": 3,
+   "22": 2,
+   "23": 1,
+   "24": 1,
+   "25": 4,
+   "26": 2,
+   "27": 3
+  },
+  "extra_counts_1_7": {
+   "1": 2,
+   "2": 2,
+   "3": 1,
+   "4": 2,
+   "5": 1,
+   "6": 1,
+   "7": 1
+  },
+  "most_frequent_main": [
+   2,
+   10,
+   14,
+   16,
+   25,
+   1,
+   9,
+   19
+  ],
+  "mean_drawn_number_ascending_load": 14.1,
+  "mean_drawn_number_random_load": 13.866666666666667,
+  "expected_mean_number": 14.0,
+  "n_steps": [
+   85277,
+   68058,
+   96762,
+   64139,
+   87369,
+   80838,
+   85398,
+   62552,
+   86386,
+   96025
+  ],
+  "wall_s_total": 154.4,
+  "model_semantics": "start_delay_s and t_mix_s only move the moment captures are enabled (blower runs from t=0); extra chamber uses t_mix_s/2. Mixing time already >> Lyapunov time of the model (<1 s), so the procedure factors change WHICH balls come out but not in any predictable direction.",
+  "honest_conclusion": "Every procedure factor changes the outcome (as does a 1e-9 m shift), but its real-world value is unknown to seconds (t_mix, t_between) or is not regulated (load order); an uncertainty of 1 ms in capture time already gives an unrelated draw. With 10 runs, any frequency pattern is noise (each number expected 10*6/27 = 2.2 times, Poisson sd ~1.5). No predictive power.",
+  "fidelity_caveat": "The real EV main machine on the videos looks like a transparent drum with a top tube, not a sphere; drum3d is a simplified sphere model."
+ }
+}
