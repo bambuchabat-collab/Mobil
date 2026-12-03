@@ -180,7 +180,7 @@
    7.9914,
    8.0257
   ],
-  "magnitude_note": "building/ventilation terms are 0.05-0.6 hPa (5e-5..6e-4 of p); hourly pressure tendency ~0.1 hPa/h"
+  "magnitude_note": "stack+HVAC+wind: -0.6..+0.2 hPa, drum blower +0.2..+1.0 hPa (each <1e-3 of p); altitude 150-200 m: -1.0..+5.4 hPa; forecast spread +-0.85 hPa; pressure tendency today ~0.1 hPa/h"
  },
  "data_sources": [
   "https://api.open-meteo.com/v1/forecast?latitude=48.15&longitude=17.07&hourly=temperature_2m,relative_humidity_2m,surface_pressure,pressure_msl&timezone=Europe/Bratislava&forecast_days=1 (best_match, 176 m: 18:00 sp 1015.8 hPa, T -3.0 C, RH 80 %)",
@@ -371,5 +371,5 @@
   "perturb_m": 1e-09,
   "changed": true
  },
- "notes": "Only p_hPa varied: 1011.25-1019.9 hPa vs default 1013 (rho 1.18826-1.19847 kg/m3, -0.17..+0.68 % vs default). Altitude (150-200 m) dominates (~0.128 hPa/m), forecast spread 0.85 hPa, building stack/HVAC/wind/drum terms together < 1.5 hPa. Same seed 4000 with default params: [5, 3, 9, 20, 21, 15] + 6 vs sim0 [22, 12, 11, 17, 2, 24] + 3. Chaos check (perturb 1e-9 m): numbers CHANGED. Pressure enters only via rho; with the constant-pressure fan rho*U^2 is invariant, so the systematic effect is ~0.1 % in jet speed/terminal velocity; any difference between sims is chaotic amplification, not a bias toward particular numbers."
+ "notes": "Only p_hPa varied: 1011.25-1019.9 hPa vs default 1013 (rho 1.18826-1.19847 kg/m3, -0.17..+0.68 % vs default). Altitude (150-200 m) dominates (~0.128 hPa/m), forecast spread 0.85 hPa, building stack/HVAC/wind/drum terms together < 1.5 hPa. Same seed 4000 with default params: [5, 3, 9, 20, 21, 15] + 6 vs sim0 [22, 12, 11, 17, 2, 24] + 3. Chaos check (perturb 1e-9 m): numbers CHANGED. Pressure enters only via rho; with the constant-pressure fan rho*U^2 is invariant, so the systematic effect is at most 0.34 % in jet speed / terminal velocity; any difference between sims is chaotic amplification, not a bias toward particular numbers."
 }
