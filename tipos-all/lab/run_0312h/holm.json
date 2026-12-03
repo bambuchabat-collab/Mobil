@@ -1,0 +1,69 @@
+{
+ "holm": {
+  "H3.1 Loto set fingerprint": [
+   0.058,
+   0.928
+  ],
+  "H2.2 Joker persistence": [
+   0.354,
+   1
+  ],
+  "H5.2 HSIC order-weighted": [
+   0.41,
+   1
+  ],
+  "H3.3 L535 period persistence": [
+   0.5,
+   1
+  ],
+  "H4.2 eras order": [
+   0.612,
+   1
+  ],
+  "H4.3 all-eras": [
+   0.635,
+   1
+  ],
+  "H5.3 permutation entropy": [
+   0.72,
+   1
+  ],
+  "H2.1 Joker drum bias": [
+   0.764,
+   1
+  ],
+  "H3.2 fingerprint change at eras": [
+   0.88,
+   1
+  ],
+  "H4.4 current-era predictor": [
+   0.896,
+   1
+  ],
+  "H2.3 Joker eras": [
+   0.899,
+   1
+  ],
+  "H5.1 ADCF": [
+   0.9,
+   1
+  ],
+  "H5.4 order copula": [
+   0.91,
+   1
+  ],
+  "H3.4 same-set predictor": [
+   0.93,
+   1
+  ],
+  "H4.1 eras energy distance": [
+   0.967,
+   1
+  ],
+  "H2.4 Joker neighbour drums": [
+   0.979,
+   1
+  ]
+ },
+ "survivors": []
+}

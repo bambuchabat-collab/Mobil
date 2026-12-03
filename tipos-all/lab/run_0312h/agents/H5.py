@@ -251,9 +251,73 @@ def merge():
               '| per series full p:', ' '.join('%s=%.3f' % (s, r['full'][s]['p']) for s in ALL))
 
 
+EPOCHS = [('E1', '0000', '2014-10-15'), ('E2', '2014-10-15', '2020-09-21'),
+          ('E3', '2020-09-21', '2025-03-07'), ('E4', '2025-03-07', '9999')]
+
+
+def hyper_pmf(N, K, n):
+    return np.array([math.comb(K, i) * math.comb(N - K, n - i) / math.comb(N, n) for i in range(min(K, n) + 1)])
+
+
+def walk_forward_h1(v, kstar):
+    """Pre-registered NW analog predictor; only draws < t are used; scored on draws with date >= cut."""
+    X = indicators(v['orders'], v['N']); m = v['m']; N = v['N']
+    D2 = 2.0 * (m - X @ X.T)
+    first = [i for i, dt in enumerate(v['dates']) if dt >= v['cut']][0]
+    tr = np.arange(first); iu = np.triu_indices(first, 1)
+    sig2 = np.median(D2[np.ix_(tr, tr)][iu])
+    hits = []
+    for t in range(first, len(X)):
+        s = np.arange(kstar, t)                        # targets s with predictor x_{s-k*}, all < t
+        w = np.exp(-D2[s - kstar, t - kstar] / (2 * sig2)); w = w - w.mean()
+        score = w @ X[s]
+        pick = np.argsort(-score, kind='stable')[:m]
+        hits.append(int(X[t, pick].sum()))
+    hits = np.array(hits); pmf = hyper_pmf(N, m, m)
+    dist = np.array([1.0])
+    for _ in hits: dist = np.convolve(dist, pmf)
+    tot = int(hits.sum())
+    return dict(k_star=kstar, n_test=len(hits), test_from=v['dates'][first], sigma2=float(sig2),
+                hits_total=tot, hits_mean=float(hits.mean()), expected_mean=m * m / N,
+                hist=np.bincount(hits, minlength=m + 1).tolist(),
+                p_one_sided=float(dist[tot:].sum()), any_prize_rule_note='hits of top-m numbers vs hypergeometric')
+
+
+def followup():
+    """Run for every (hypothesis, series) with full-history raw p < 0.01 (pre-registered follow-up)."""
+    data = load(); out = {}
+    for h in ('H1', 'H2', 'H3', 'H4'):
+        part = json.load(open(os.path.join(HERE, 'H5_part_%s.json' % h)))
+        hits = [s for s in ALL if part['full'][s]['p'] < 0.01]
+        if part['full']['pooled_TIPOS']['p'] < 0.01:
+            hits = sorted(set(hits) | set(TIPOS))
+        for s in hits:
+            v = data[s]; key = '%s_%s' % (h, s); r = {}
+            r['holdout_last20'] = part['last20'][s]; r['first80'] = part['first80'][s]
+            ep = {}
+            for name, a, b in EPOCHS:
+                idx = [i for i in select(v, h, 'full') if a <= v['dates'][i] < b]
+                if len(idx) < 60: continue
+                obj = build(h, [v['orders'][i] for i in idx], v['N'])
+                rr, _ = run_series(h, obj, len(idx), SEED0 + 1000 * HYP_NUM[h] + 10 * PERM_IDX[s] + 5 + EPOCHS.index((name, a, b)), B_SEG)
+                rr['date_from'] = v['dates'][idx[0]]; rr['date_to'] = v['dates'][idx[-1]]
+                ep[name] = rr
+                print(key, name, 'n=%d Z=%.2f p=%.4f' % (rr['n'], rr['Z'], rr['p']), flush=True)
+            r['epochs'] = ep
+            if h == 'H1':
+                comp = np.array(part['first80'][s]['comp_obs'])   # prereg: argmax of dCor^2 on first 80 %
+                kstar = LAGS[int(np.argmax(comp))]
+                r['walk_forward'] = walk_forward_h1(v, kstar)
+                print(key, 'walk-forward', r['walk_forward'], flush=True)
+            out[key] = r
+    json.dump(out, open(os.path.join(HERE, 'H5_followup.json'), 'w'), indent=1)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'merge':
         merge()
+    elif sys.argv[1] == 'followup':
+        followup()
     elif sys.argv[1] == 'selftest':
         rng = np.random.default_rng(1)
         X = rng.normal(size=(60, 3)); D = np.sqrt(((X[:, None] - X[None]) ** 2).sum(-1))
