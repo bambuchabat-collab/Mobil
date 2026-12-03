@@ -1,0 +1,312 @@
+{
+ "id": "D7",
+ "factors": {
+  "group": "electrostatic charging (triboelectric) + wall friction",
+  "outdoor_17-18h": {
+   "T_C": -3.25,
+   "RH_pct": 81.0,
+   "p_hPa": 1015.65,
+   "pv_hPa": 3.892,
+   "from_file": true
+  },
+  "indoor_model": "RH_in = (pv_out + dp)/e_s(22 C); dp ~ U(100,500) Pa (EN ISO 13788 class ~1-2)",
+  "RH_in_range_pct": [
+   18.74,
+   32.18
+  ],
+  "Q_gauss_limit_nC": 208.6,
+  "charge_model": "Q = f*Q_G*exp(-(RH-10)/RH_c), f~LN(0.08,0.4), RH_c~N(18,2)%",
+  "charge_nC_range": [
+   2.782,
+   18.329
+  ],
+  "mu_model": "mu = 0.10*(1+0.5*(45-RH)/100)*(1+F_img/0.1N)*LN(1,0.15)",
+  "mu_wall_range": [
+   0.0878,
+   0.1312
+  ],
+  "other_params": "defaults (T_room_C 22, p_hPa 1013, etc.)"
+ },
+ "data_sources": [
+  "https://api.open-meteo.com/v1/forecast?latitude=48.15&longitude=17.07&hourly=temperature_2m,relative_humidity_2m,surface_pressure,dew_point_2m&timezone=Europe/Bratislava&forecast_days=1 (fetched 2026-12-03; 17:00 -3.5C/82%/1015.5hPa, 18:00 -3.0C/80%/1015.8hPa)",
+  "EN ISO 13788 internal humidity classes (vapour-pressure excess 270/540 Pa at theta_e<=0 C)",
+  "Air breakdown field ~3 MV/m (Gauss limit for surface charge, sigma_max = eps0*E_b ~ 26.6 uC/m^2)",
+  "ESD Association / MIL-HDBK-263 table of electrostatic voltages vs RH (10-25% vs 65-90%) for RH e-folding",
+  "Tetens saturation vapour pressure (as in drum3d.air_density)"
+ ],
+ "params_per_sim": [
+  {
+   "charge_nC": 6.915,
+   "mu_wall": 0.1228,
+   "RH": 31.43
+  },
+  {
+   "charge_nC": 14.451,
+   "mu_wall": 0.1109,
+   "RH": 24.63
+  },
+  {
+   "charge_nC": 5.887,
+   "mu_wall": 0.1312,
+   "RH": 23.58
+  },
+  {
+   "charge_nC": 10.737,
+   "mu_wall": 0.1146,
+   "RH": 20.25
+  },
+  {
+   "charge_nC": 11.296,
+   "mu_wall": 0.1057,
+   "RH": 22.3
+  },
+  {
+   "charge_nC": 4.695,
+   "mu_wall": 0.1134,
+   "RH": 27.59
+  },
+  {
+   "charge_nC": 5.067,
+   "mu_wall": 0.0878,
+   "RH": 26.11
+  },
+  {
+   "charge_nC": 6.135,
+   "mu_wall": 0.1229,
+   "RH": 29.9
+  },
+  {
+   "charge_nC": 2.782,
+   "mu_wall": 0.1118,
+   "RH": 32.18
+  },
+  {
+   "charge_nC": 18.329,
+   "mu_wall": 0.1108,
+   "RH": 18.74
+  }
+ ],
+ "param_draw_details": [
+  {
+   "dp_Pa": 441.8,
+   "f_gauss": 0.1013,
+   "RH_c": 19.18,
+   "mu_scatter": 1.1489,
+   "F_coulomb_contact_over_weight": 0.00487
+  },
+  {
+   "dp_Pa": 262.0,
+   "f_gauss": 0.1469,
+   "RH_c": 19.47,
+   "mu_scatter": 1.0025,
+   "F_coulomb_contact_over_weight": 0.02126
+  },
+  {
+   "dp_Pa": 234.2,
+   "f_gauss": 0.0611,
+   "RH_c": 17.6,
+   "mu_scatter": 1.1846,
+   "F_coulomb_contact_over_weight": 0.00353
+  },
+  {
+   "dp_Pa": 146.2,
+   "f_gauss": 0.0874,
+   "RH_c": 19.36,
+   "mu_scatter": 1.0175,
+   "F_coulomb_contact_over_weight": 0.01174
+  },
+  {
+   "dp_Pa": 200.2,
+   "f_gauss": 0.0971,
+   "RH_c": 21.05,
+   "mu_scatter": 0.9468,
+   "F_coulomb_contact_over_weight": 0.01299
+  },
+  {
+   "dp_Pa": 340.3,
+   "f_gauss": 0.0735,
+   "RH_c": 14.86,
+   "mu_scatter": 1.0432,
+   "F_coulomb_contact_over_weight": 0.00224
+  },
+  {
+   "dp_Pa": 300.9,
+   "f_gauss": 0.0592,
+   "RH_c": 18.08,
+   "mu_scatter": 0.8017,
+   "F_coulomb_contact_over_weight": 0.00261
+  },
+  {
+   "dp_Pa": 401.2,
+   "f_gauss": 0.1013,
+   "RH_c": 16.08,
+   "mu_scatter": 1.1421,
+   "F_coulomb_contact_over_weight": 0.00383
+  },
+  {
+   "dp_Pa": 461.5,
+   "f_gauss": 0.0408,
+   "RH_c": 19.82,
+   "mu_scatter": 1.0501,
+   "F_coulomb_contact_over_weight": 0.00079
+  },
+  {
+   "dp_Pa": 106.2,
+   "f_gauss": 0.1393,
+   "RH_c": 18.95,
+   "mu_scatter": 0.9734,
+   "F_coulomb_contact_over_weight": 0.03421
+  }
+ ],
+ "sims": [
+  {
+   "seed": 7000,
+   "main": [
+    1,
+    13,
+    6,
+    3,
+    27,
+    25
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 7001,
+   "main": [
+    17,
+    4,
+    1,
+    26,
+    11,
+    5
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 7002,
+   "main": [
+    21,
+    3,
+    6,
+    24,
+    13,
+    1
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 7003,
+   "main": [
+    1,
+    7,
+    15,
+    9,
+    22,
+    14
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 7004,
+   "main": [
+    2,
+    18,
+    7,
+    13,
+    10,
+    25
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 7005,
+   "main": [
+    17,
+    27,
+    19,
+    26,
+    7,
+    23
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 7006,
+   "main": [
+    4,
+    11,
+    3,
+    15,
+    21,
+    26
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 7007,
+   "main": [
+    18,
+    7,
+    9,
+    8,
+    1,
+    21
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 7008,
+   "main": [
+    3,
+    9,
+    8,
+    1,
+    26,
+    20
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 7009,
+   "main": [
+    5,
+    9,
+    15,
+    2,
+    20,
+    3
+   ],
+   "extra": 2
+  }
+ ],
+ "chaos_check": {
+  "base": {
+   "seed": 7000,
+   "main": [
+    1,
+    13,
+    6,
+    3,
+    27,
+    25
+   ],
+   "extra": 1
+  },
+  "perturbed": {
+   "seed": 7000,
+   "perturb_m": 1e-09,
+   "main": [
+    4,
+    6,
+    10,
+    24,
+    3,
+    8
+   ],
+   "extra": 6
+  },
+  "changed": true
+ },
+ "notes": "Indoor RH 19-32% (dry winter, outdoor dew point ~-6 C). Charge 2.8-18.3 nC per ball gives a contact Coulomb force of 0.08-3.4% of ball weight (0.035 N), same order vs jet drag (~0.03 N); the image-force contribution to wall friction is <=0.6%. mu_wall varies mostly by assumed surface scatter. Simulator gives all balls the same constant charge and no wall counter-charge (real chamber charge partly screens the field). Chaos check: a 1e-9 m initial offset already changes the draw, so these factors alter WHICH numbers come out only as a re-seeding of chaos - they carry no predictive power."
+}

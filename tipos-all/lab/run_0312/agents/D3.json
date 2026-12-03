@@ -1,0 +1,719 @@
+{
+ "id": "D3",
+ "factors": {
+  "group": "studio temperature and humidity (studio MD C, STVR Mlynska dolina, Bratislava)",
+  "set_params": [
+   "T_room_C",
+   "RH"
+  ],
+  "meaning": "T_room_C and RH are the conditions of the air INSIDE the drum (room air at the drum position + heating by the blower and by light absorbed in the acrylic). Balls equilibrate with that air within ~10 s (3.6 g shell, forced convection), so the same temperature drives drum3d restitution term -0.002*(T-22).",
+  "model": {
+   "outdoor": "linear interpolation 17:00-18:00 CET; e_out = RH/100*es(T); dew point +N(0,1 K) forecast error",
+   "T_room": "T_set U(20.5,23.0) + dT_light + ctrl U(-0.5,0.5); dT_light = f_zone*(P_light + 75 W*n_people)/(rho*cp*Q_supply), P_light U(2,8) kW, n_people 6-14, f_zone U(0.4,0.6), Q_supply U(1.5,3.5) m3/s",
+   "e_in": "e_out + de_int, de_int U(1.0,4.5) hPa (EN ISO 13788 internal humidity classes, class 1 = 2.7 hPa, class 2 = 5.4 hPa at Te<=0 C); humidifier running with prior 0.3 (3 of 10 sims): e_in = max(e_in, RH_set*es(T_set)), RH_set U(30,40)%",
+   "T_drum": "T_room + f_fan*P_fan/(rho*cp*Q_fan) + E_abs*pi*R^2/(rho*cp*Q_fan); P_fan U(100,250) W, f_fan U(0.6,0.9), Q_fan U(0.08,0.15) m3/s, E_abs U(5,40) W/m2",
+   "RH_drum": "100*e_in/es(T_drum) (vapour pressure conserved on heating)",
+   "sampling": "Latin hypercube over 10 sims, design RNG seed 30312; simulation seed = 3000+i"
+  },
+  "ranges": {
+   "T_room_C": [
+    22.15,
+    25.71
+   ],
+   "RH": [
+    18.1,
+    34.9
+   ],
+   "rho_kg_m3": [
+    1.17709,
+    1.19153
+   ],
+   "restitution_eff": [
+    0.7926,
+    0.7997
+   ],
+   "U_jet_eff_m_s": [
+    12.291,
+    12.366
+   ]
+  },
+  "outdoor_used": {
+   "17:00": {
+    "T_C": -3.5,
+    "RH": 82.0,
+    "p_hPa": 1015.5,
+    "Td_C": -6.1,
+    "cloud_pct": 99,
+    "wind_kmh": 12.8
+   },
+   "18:00": {
+    "T_C": -3.0,
+    "RH": 80.0,
+    "p_hPa": 1015.8,
+    "Td_C": -6.0,
+    "cloud_pct": 97,
+    "wind_kmh": 13.6
+   }
+  },
+  "per_sim_inputs": [
+   {
+    "i": 0,
+    "outdoor": {
+     "w_17_18": 0.883,
+     "T_out_C": -3.06,
+     "RH_out": 80.2,
+     "dTd_forecast_err_K": 0.49,
+     "Td_out_C": -5.48,
+     "e_out_hPa": 4.059
+    },
+    "studio": {
+     "T_set_C": 20.8,
+     "ctrl_K": -0.37,
+     "P_light_W": 3216,
+     "n_people": 13,
+     "f_zone": 0.57,
+     "Q_supply_m3s": 3.19,
+     "dT_light_K": 0.62,
+     "T_room_C": 21.04,
+     "de_int_hPa": 3.31,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 7.37,
+     "RH_room": 29.6
+    },
+    "drum": {
+     "P_fan_W": 153,
+     "f_fan": 0.69,
+     "Q_fan_m3s": 0.082,
+     "E_abs_Wm2": 32.6,
+     "dT_fan_K": 1.07,
+     "dT_rad_K": 0.093,
+     "T_drum_C": 22.2,
+     "RH_drum": 27.5
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.19153,
+     "restitution_eff": 0.7996,
+     "U_jet_eff_m_s": 12.291
+    },
+    "params": {
+     "T_room_C": 22.2,
+     "RH": 27.5
+    }
+   },
+   {
+    "i": 1,
+    "outdoor": {
+     "w_17_18": 0.098,
+     "T_out_C": -3.45,
+     "RH_out": 81.8,
+     "dTd_forecast_err_K": -0.1,
+     "Td_out_C": -6.2,
+     "e_out_hPa": 3.843
+    },
+    "studio": {
+     "T_set_C": 22.75,
+     "ctrl_K": 0.14,
+     "P_light_W": 7302,
+     "n_people": 9,
+     "f_zone": 0.54,
+     "Q_supply_m3s": 2.71,
+     "dT_light_K": 1.32,
+     "T_room_C": 24.2,
+     "de_int_hPa": 2.42,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 6.264,
+     "RH_room": 20.7
+    },
+    "drum": {
+     "P_fan_W": 137,
+     "f_fan": 0.8,
+     "Q_fan_m3s": 0.109,
+     "E_abs_Wm2": 6.8,
+     "dT_fan_K": 0.83,
+     "dT_rad_K": 0.015,
+     "T_drum_C": 25.05,
+     "RH_drum": 19.7
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.18064,
+     "restitution_eff": 0.7939,
+     "U_jet_eff_m_s": 12.347
+    },
+    "params": {
+     "T_room_C": 25.05,
+     "RH": 19.7
+    }
+   },
+   {
+    "i": 2,
+    "outdoor": {
+     "w_17_18": 0.258,
+     "T_out_C": -3.37,
+     "RH_out": 81.5,
+     "dTd_forecast_err_K": -0.45,
+     "Td_out_C": -6.52,
+     "e_out_hPa": 3.749
+    },
+    "studio": {
+     "T_set_C": 21.24,
+     "ctrl_K": 0.43,
+     "P_light_W": 6766,
+     "n_people": 10,
+     "f_zone": 0.44,
+     "Q_supply_m3s": 2.53,
+     "dT_light_K": 1.09,
+     "T_room_C": 22.76,
+     "de_int_hPa": 3.71,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 7.46,
+     "RH_room": 26.9
+    },
+    "drum": {
+     "P_fan_W": 214,
+     "f_fan": 0.89,
+     "Q_fan_m3s": 0.099,
+     "E_abs_Wm2": 25.2,
+     "dT_fan_K": 1.59,
+     "dT_rad_K": 0.059,
+     "T_drum_C": 24.41,
+     "RH_drum": 24.4
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.18263,
+     "restitution_eff": 0.7952,
+     "U_jet_eff_m_s": 12.337
+    },
+    "params": {
+     "T_room_C": 24.41,
+     "RH": 24.4
+    }
+   },
+   {
+    "i": 3,
+    "outdoor": {
+     "w_17_18": 0.421,
+     "T_out_C": -3.29,
+     "RH_out": 81.2,
+     "dTd_forecast_err_K": 1.26,
+     "Td_out_C": -4.78,
+     "e_out_hPa": 4.281
+    },
+    "studio": {
+     "T_set_C": 21.86,
+     "ctrl_K": -0.17,
+     "P_light_W": 2021,
+     "n_people": 8,
+     "f_zone": 0.41,
+     "Q_supply_m3s": 1.55,
+     "dT_light_K": 0.57,
+     "T_room_C": 22.25,
+     "de_int_hPa": 2.84,
+     "humidifier_on": true,
+     "RH_set": 38.8,
+     "e_in_hPa": 10.168,
+     "RH_room": 37.9
+    },
+    "drum": {
+     "P_fan_W": 222,
+     "f_fan": 0.81,
+     "Q_fan_m3s": 0.116,
+     "E_abs_Wm2": 20.7,
+     "dT_fan_K": 1.29,
+     "dT_rad_K": 0.042,
+     "T_drum_C": 23.59,
+     "RH_drum": 34.9
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.18473,
+     "restitution_eff": 0.7968,
+     "U_jet_eff_m_s": 12.326
+    },
+    "params": {
+     "T_room_C": 23.59,
+     "RH": 34.9
+    }
+   },
+   {
+    "i": 4,
+    "outdoor": {
+     "w_17_18": 0.503,
+     "T_out_C": -3.25,
+     "RH_out": 81.0,
+     "dTd_forecast_err_K": 0.22,
+     "Td_out_C": -5.81,
+     "e_out_hPa": 3.96
+    },
+    "studio": {
+     "T_set_C": 22.18,
+     "ctrl_K": 0.39,
+     "P_light_W": 4428,
+     "n_people": 12,
+     "f_zone": 0.6,
+     "Q_supply_m3s": 2.4,
+     "dT_light_K": 1.1,
+     "T_room_C": 23.67,
+     "de_int_hPa": 1.6,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 5.564,
+     "RH_room": 19.0
+    },
+    "drum": {
+     "P_fan_W": 236,
+     "f_fan": 0.6,
+     "Q_fan_m3s": 0.147,
+     "E_abs_Wm2": 35.9,
+     "dT_fan_K": 0.81,
+     "dT_rad_K": 0.057,
+     "T_drum_C": 24.54,
+     "RH_drum": 18.1
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.18298,
+     "restitution_eff": 0.7949,
+     "U_jet_eff_m_s": 12.335
+    },
+    "params": {
+     "T_room_C": 24.54,
+     "RH": 18.1
+    }
+   },
+   {
+    "i": 5,
+    "outdoor": {
+     "w_17_18": 0.957,
+     "T_out_C": -3.02,
+     "RH_out": 80.1,
+     "dTd_forecast_err_K": -0.9,
+     "Td_out_C": -6.85,
+     "e_out_hPa": 3.654
+    },
+    "studio": {
+     "T_set_C": 21.46,
+     "ctrl_K": -0.4,
+     "P_light_W": 2803,
+     "n_people": 10,
+     "f_zone": 0.42,
+     "Q_supply_m3s": 3.31,
+     "dT_light_K": 0.37,
+     "T_room_C": 21.43,
+     "de_int_hPa": 4.17,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 7.828,
+     "RH_room": 30.7
+    },
+    "drum": {
+     "P_fan_W": 109,
+     "f_fan": 0.63,
+     "Q_fan_m3s": 0.092,
+     "E_abs_Wm2": 38.6,
+     "dT_fan_K": 0.62,
+     "dT_rad_K": 0.099,
+     "T_drum_C": 22.15,
+     "RH_drum": 29.3
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.19151,
+     "restitution_eff": 0.7997,
+     "U_jet_eff_m_s": 12.291
+    },
+    "params": {
+     "T_room_C": 22.15,
+     "RH": 29.3
+    }
+   },
+   {
+    "i": 6,
+    "outdoor": {
+     "w_17_18": 0.771,
+     "T_out_C": -3.11,
+     "RH_out": 80.5,
+     "dTd_forecast_err_K": -0.76,
+     "Td_out_C": -6.75,
+     "e_out_hPa": 3.685
+    },
+    "studio": {
+     "T_set_C": 21.73,
+     "ctrl_K": -0.25,
+     "P_light_W": 4124,
+     "n_people": 7,
+     "f_zone": 0.48,
+     "Q_supply_m3s": 2.01,
+     "dT_light_K": 0.91,
+     "T_room_C": 22.39,
+     "de_int_hPa": 2.3,
+     "humidifier_on": true,
+     "RH_set": 31.8,
+     "e_in_hPa": 8.266,
+     "RH_room": 30.5
+    },
+    "drum": {
+     "P_fan_W": 120,
+     "f_fan": 0.87,
+     "Q_fan_m3s": 0.122,
+     "E_abs_Wm2": 10.1,
+     "dT_fan_K": 0.71,
+     "dT_rad_K": 0.019,
+     "T_drum_C": 23.12,
+     "RH_drum": 29.2
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.18744,
+     "restitution_eff": 0.7978,
+     "U_jet_eff_m_s": 12.312
+    },
+    "params": {
+     "T_room_C": 23.12,
+     "RH": 29.2
+    }
+   },
+   {
+    "i": 7,
+    "outdoor": {
+     "w_17_18": 0.369,
+     "T_out_C": -3.32,
+     "RH_out": 81.3,
+     "dTd_forecast_err_K": -1.5,
+     "Td_out_C": -7.56,
+     "e_out_hPa": 3.461
+    },
+    "studio": {
+     "T_set_C": 22.3,
+     "ctrl_K": 0.28,
+     "P_light_W": 7620,
+     "n_people": 7,
+     "f_zone": 0.51,
+     "Q_supply_m3s": 2.18,
+     "dT_light_K": 1.59,
+     "T_room_C": 24.17,
+     "de_int_hPa": 1.21,
+     "humidifier_on": true,
+     "RH_set": 36.5,
+     "e_in_hPa": 9.828,
+     "RH_room": 32.6
+    },
+    "drum": {
+     "P_fan_W": 200,
+     "f_fan": 0.75,
+     "Q_fan_m3s": 0.137,
+     "E_abs_Wm2": 18.2,
+     "dT_fan_K": 0.91,
+     "dT_rad_K": 0.031,
+     "T_drum_C": 25.11,
+     "RH_drum": 30.8
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.17882,
+     "restitution_eff": 0.7938,
+     "U_jet_eff_m_s": 12.357
+    },
+    "params": {
+     "T_room_C": 25.11,
+     "RH": 30.8
+    }
+   },
+   {
+    "i": 8,
+    "outdoor": {
+     "w_17_18": 0.672,
+     "T_out_C": -3.16,
+     "RH_out": 80.7,
+     "dTd_forecast_err_K": 1.8,
+     "Td_out_C": -4.21,
+     "e_out_hPa": 4.472
+    },
+    "studio": {
+     "T_set_C": 22.97,
+     "ctrl_K": -0.01,
+     "P_light_W": 5820,
+     "n_people": 14,
+     "f_zone": 0.5,
+     "Q_supply_m3s": 1.8,
+     "dT_light_K": 1.58,
+     "T_room_C": 24.54,
+     "de_int_hPa": 3.91,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 8.38,
+     "RH_room": 27.2
+    },
+    "drum": {
+     "P_fan_W": 187,
+     "f_fan": 0.76,
+     "Q_fan_m3s": 0.106,
+     "E_abs_Wm2": 27.3,
+     "dT_fan_K": 1.12,
+     "dT_rad_K": 0.06,
+     "T_drum_C": 25.71,
+     "RH_drum": 25.4
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.17709,
+     "restitution_eff": 0.7926,
+     "U_jet_eff_m_s": 12.366
+    },
+    "params": {
+     "T_room_C": 25.71,
+     "RH": 25.4
+    }
+   },
+   {
+    "i": 9,
+    "outdoor": {
+     "w_17_18": 0.187,
+     "T_out_C": -3.41,
+     "RH_out": 81.6,
+     "dTd_forecast_err_K": 0.55,
+     "Td_out_C": -5.54,
+     "e_out_hPa": 4.042
+    },
+    "studio": {
+     "T_set_C": 20.71,
+     "ctrl_K": 0.09,
+     "P_light_W": 5227,
+     "n_people": 12,
+     "f_zone": 0.56,
+     "Q_supply_m3s": 3.02,
+     "dT_light_K": 0.94,
+     "T_room_C": 21.74,
+     "de_int_hPa": 2.01,
+     "humidifier_on": false,
+     "RH_set": null,
+     "e_in_hPa": 6.051,
+     "RH_room": 23.3
+    },
+    "drum": {
+     "P_fan_W": 169,
+     "f_fan": 0.7,
+     "Q_fan_m3s": 0.131,
+     "E_abs_Wm2": 12.8,
+     "dT_fan_K": 0.75,
+     "dT_rad_K": 0.023,
+     "T_drum_C": 22.51,
+     "RH_drum": 22.2
+    },
+    "effect_in_sim": {
+     "rho_kg_m3": 1.19087,
+     "restitution_eff": 0.799,
+     "U_jet_eff_m_s": 12.294
+    },
+    "params": {
+     "T_room_C": 22.51,
+     "RH": 22.2
+    }
+   }
+  ]
+ },
+ "data_sources": [
+  "open-meteo forecast for 48.15N 17.07E, 3.12.2026, hourly T/RH/surface pressure (+dew point, cloud, wind), downloaded ~08:01 CET; raw JSON in scratchpad sim0312/D3/openmeteo_forecast.json and openmeteo_extended.json",
+  "drum3d.py air_density (Tetens) and restitution temperature term",
+  "EN 16798-1 (indoor environment, category II heating-season operative temperature ~20-24 C)",
+  "EN ISO 13788 Annex A internal humidity classes (moisture excess at Te<=0 C)",
+  "Engineering estimates (no public data on STVR MD C HVAC, lighting rig or Akanis blower): lighting 2-8 kW, supply air 1.5-3.5 m3/s, blower 100-250 W, 0.08-0.15 m3/s"
+ ],
+ "params_per_sim": [
+  {
+   "T_room_C": 22.2,
+   "RH": 27.5
+  },
+  {
+   "T_room_C": 25.05,
+   "RH": 19.7
+  },
+  {
+   "T_room_C": 24.41,
+   "RH": 24.4
+  },
+  {
+   "T_room_C": 23.59,
+   "RH": 34.9
+  },
+  {
+   "T_room_C": 24.54,
+   "RH": 18.1
+  },
+  {
+   "T_room_C": 22.15,
+   "RH": 29.3
+  },
+  {
+   "T_room_C": 23.12,
+   "RH": 29.2
+  },
+  {
+   "T_room_C": 25.11,
+   "RH": 30.8
+  },
+  {
+   "T_room_C": 25.71,
+   "RH": 25.4
+  },
+  {
+   "T_room_C": 22.51,
+   "RH": 22.2
+  }
+ ],
+ "sims": [
+  {
+   "seed": 3000,
+   "main": [
+    15,
+    19,
+    7,
+    18,
+    12,
+    8
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 3001,
+   "main": [
+    24,
+    12,
+    11,
+    3,
+    16,
+    2
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 3002,
+   "main": [
+    25,
+    7,
+    26,
+    11,
+    22,
+    24
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 3003,
+   "main": [
+    15,
+    21,
+    26,
+    4,
+    16,
+    9
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 3004,
+   "main": [
+    21,
+    20,
+    23,
+    25,
+    17,
+    12
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 3005,
+   "main": [
+    5,
+    12,
+    19,
+    2,
+    14,
+    18
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 3006,
+   "main": [
+    15,
+    6,
+    18,
+    13,
+    2,
+    16
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 3007,
+   "main": [
+    11,
+    10,
+    26,
+    17,
+    24,
+    3
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 3008,
+   "main": [
+    15,
+    26,
+    11,
+    21,
+    3,
+    14
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 3009,
+   "main": [
+    1,
+    23,
+    11,
+    4,
+    9,
+    3
+   ],
+   "extra": 4
+  }
+ ],
+ "chaos_check": {
+  "base": {
+   "seed": 3000,
+   "main": [
+    15,
+    19,
+    7,
+    18,
+    12,
+    8
+   ],
+   "extra": 5
+  },
+  "perturbed": {
+   "seed": 3000,
+   "main": [
+    14,
+    13,
+    2,
+    4,
+    26,
+    5
+   ],
+   "extra": 2,
+   "perturb_m": 1e-09
+  },
+  "changed": true
+ },
+ "notes": [
+  "Outdoor 17-18 CET: -3.5..-3.0 C, RH 82..80 %, dew point ~-6 C, e_out ~3.9 hPa, p 1015.5-1015.8 hPa (pressure not set: other group; default 1013).",
+  "Heated to ~23-25 C the same air would have RH ~14 %; internal moisture lifts it to ~20-30 %, a humidifier (if any) to ~30-40 %. Inside the drum (blower +0.4-2 K) RH is a few % lower.",
+  "Spread across sims: T 22.1-25.7 C, RH 18-35 %, rho 1.1771-1.1915 kg/m3 (~1.2 %), effective restitution 0.7926-0.7997.",
+  "In drum3d the jet speed is scaled U = 12*sqrt(1.25/rho), so dynamic pressure and thus drag on slow balls does not depend on rho at all; density enters only through the ~0.5 % change of jet speed and drag on fast balls. Humidity enters only via rho (RH 20 -> 40 % changes rho by ~0.25 %). Temperature also lowers restitution by 0.002/K (dT +0.15..+3.71 K vs 22 C -> 0.0003..0.0074 below 0.80).",
+  "Sign caveat: drum3d makes warm balls less bouncy; for hollow rubber balls rebound usually grows with temperature, for hard thermoplastic shells the change is small. Kept the shared model.",
+  "Not set (other groups): in real dry winter air (RH ~20 %) the strongest humidity channel would be triboelectric charging of plastic balls (charge_nC), which drum3d keeps separate.",
+  "Chaos: a 1e-9 m change of initial positions changes the drawn numbers, so per-sim differences come from chaos/seeds, not from T/RH."
+ ]
+}

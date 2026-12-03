@@ -1,0 +1,358 @@
+{
+ "id": "D6",
+ "factors": "BLOWER AND AIRFLOW: fan speed variation, mains voltage/frequency fluctuation (SK grid 230 V/50 Hz), intake filter clogging, turbulence intensity, jet radius -> air_speed, turbulence, jet_radius",
+ "data_sources": [
+  "Energy-Charts (Fraunhofer ISE) 1-s grid frequency, region DE-Freiburg (same Continental Europe synchronous area as SK): https://api.energy-charts.info/frequency?region=DE-Freiburg&start=2026-11-26&end=2026-11-26 (Thu 26.11.2026 18:00-18:05 CET used for the draw window) and ...?region=DE-Freiburg (today 2026-12-03 01:00..08:59 CET)",
+  "Today 03.12.2026 grid frequency so far: mean 49.9807 Hz, std 0.0196 Hz, min 49.9205, max 50.0384 (n=28794 s)",
+  "Mains voltage: no public real-time LV voltage for Bratislava; STN EN 50160 (230 V, +-10 % of 10-min means), task spec +-1 % short-term fluctuation used: uniform 227.7..232.3 V",
+  "Open-Meteo forecast Bratislava (context only, not used: blower takes heated studio air; T/p/RH belong to another group): 18:00 CET -3.0 C, 80 % RH, 1015.8 hPa",
+  "Physics: induction-motor slip s ~ 1/V^2 at constant torque; fan affinity laws (Q ~ n); fan curve vs system curve with filter dP (G4 clean ~60 Pa, final ~250 Pa); turbulence intensity Ti ~ Re^-1/8; round-jet spreading rate 0.086-0.11 (Wygnanski & Fiedler 1969, Hussein et al. 1994, Panchapakesan & Lumley 1993)"
+ ],
+ "formulas": {
+  "air_speed": "12.0 * (f/50)*(1-s)/(1-0.05) * k_fan * k_filter;  s = 0.05*(230/V)^2;  k_fan ~ N(1, 0.01);  k_filter = sqrt(1000/(940+60 r)), r ~ U(1, 2.5)",
+  "turbulence": "0.35 * (air_speed/12)^(-1/8) * (1 + N(0, 0.05))",
+  "jet_radius": "0.12 * spread/0.096;  spread = 0.096*(1 + 0.4*(turbulence/0.35 - 1)) + N(0, 0.003)"
+ },
+ "params_per_sim": [
+  {
+   "i": 0,
+   "seed": 6000,
+   "params": {
+    "air_speed": 11.74389,
+    "turbulence": 0.3655,
+    "jet_radius": 0.12565
+   },
+   "derived": {
+    "f_grid_Hz": 49.98314,
+    "V_mains": 230.333,
+    "slip": 0.049856,
+    "k_mains": 0.999815,
+    "k_fan": 0.99503,
+    "filter_dp_ratio": 1.5559,
+    "k_filter": 0.98373,
+    "jet_spread": 0.10052
+   }
+  },
+  {
+   "i": 1,
+   "seed": 6001,
+   "params": {
+    "air_speed": 11.44358,
+    "turbulence": 0.35309,
+    "jet_radius": 0.12272
+   },
+   "derived": {
+    "f_grid_Hz": 49.96421,
+    "V_mains": 228.203,
+    "slip": 0.05079,
+    "k_mains": 0.998453,
+    "k_fan": 0.99254,
+    "filter_dp_ratio": 2.3318,
+    "k_filter": 0.96229,
+    "jet_spread": 0.09817
+   }
+  },
+  {
+   "i": 2,
+   "seed": 6002,
+   "params": {
+    "air_speed": 11.48538,
+    "turbulence": 0.34904,
+    "jet_radius": 0.11829
+   },
+   "derived": {
+    "f_grid_Hz": 49.97498,
+    "V_mains": 230.586,
+    "slip": 0.049746,
+    "k_mains": 0.999767,
+    "k_fan": 0.98936,
+    "filter_dp_ratio": 2.1336,
+    "k_filter": 0.96763,
+    "jet_spread": 0.09463
+   }
+  },
+  {
+   "i": 3,
+   "seed": 6003,
+   "params": {
+    "air_speed": 12.09786,
+    "turbulence": 0.35541,
+    "jet_radius": 0.11819
+   },
+   "derived": {
+    "f_grid_Hz": 49.95442,
+    "V_mains": 231.445,
+    "slip": 0.049378,
+    "k_mains": 0.999743,
+    "k_fan": 1.00895,
+    "filter_dp_ratio": 1.0176,
+    "k_filter": 0.99947,
+    "jet_spread": 0.09455
+   }
+  },
+  {
+   "i": 4,
+   "seed": 6004,
+   "params": {
+    "air_speed": 11.60628,
+    "turbulence": 0.38538,
+    "jet_radius": 0.12089
+   },
+   "derived": {
+    "f_grid_Hz": 49.97276,
+    "V_mains": 230.166,
+    "slip": 0.049928,
+    "k_mains": 0.999531,
+    "k_fan": 1.00152,
+    "filter_dp_ratio": 2.1873,
+    "k_filter": 0.96618,
+    "jet_spread": 0.09671
+   }
+  },
+  {
+   "i": 5,
+   "seed": 6005,
+   "params": {
+    "air_speed": 11.58007,
+    "turbulence": 0.34285,
+    "jet_radius": 0.12067
+   },
+   "derived": {
+    "f_grid_Hz": 49.9729,
+    "V_mains": 230.513,
+    "slip": 0.049778,
+    "k_mains": 0.999692,
+    "k_fan": 0.98813,
+    "filter_dp_ratio": 1.7974,
+    "k_filter": 0.9769,
+    "jet_spread": 0.09653
+   }
+  },
+  {
+   "i": 6,
+   "seed": 6006,
+   "params": {
+    "air_speed": 11.84434,
+    "turbulence": 0.3341,
+    "jet_radius": 0.11797
+   },
+   "derived": {
+    "f_grid_Hz": 49.97875,
+    "V_mains": 229.656,
+    "slip": 0.05015,
+    "k_mains": 0.999417,
+    "k_fan": 1.0034,
+    "filter_dp_ratio": 1.5374,
+    "k_filter": 0.98426,
+    "jet_spread": 0.09438
+   }
+  },
+  {
+   "i": 7,
+   "seed": 6007,
+   "params": {
+    "air_speed": 11.8994,
+    "turbulence": 0.3282,
+    "jet_radius": 0.11446
+   },
+   "derived": {
+    "f_grid_Hz": 49.98061,
+    "V_mains": 229.039,
+    "slip": 0.05042,
+    "k_mains": 0.99917,
+    "k_fan": 1.0035,
+    "filter_dp_ratio": 1.3736,
+    "k_filter": 0.98898,
+    "jet_spread": 0.09157
+   }
+  },
+  {
+   "i": 8,
+   "seed": 6008,
+   "params": {
+    "air_speed": 11.72775,
+    "turbulence": 0.34667,
+    "jet_radius": 0.11504
+   },
+   "derived": {
+    "f_grid_Hz": 49.98729,
+    "V_mains": 230.815,
+    "slip": 0.049647,
+    "k_mains": 1.000117,
+    "k_fan": 1.01315,
+    "filter_dp_ratio": 2.2489,
+    "k_filter": 0.96452,
+    "jet_spread": 0.09203
+   }
+  },
+  {
+   "i": 9,
+   "seed": 6009,
+   "params": {
+    "air_speed": 11.93031,
+    "turbulence": 0.33578,
+    "jet_radius": 0.11864
+   },
+   "derived": {
+    "f_grid_Hz": 49.98882,
+    "V_mains": 229.087,
+    "slip": 0.0504,
+    "k_mains": 0.999356,
+    "k_fan": 1.00769,
+    "filter_dp_ratio": 1.4337,
+    "k_filter": 0.98724,
+    "jet_spread": 0.09491
+   }
+  }
+ ],
+ "sims": [
+  {
+   "seed": 6000,
+   "main": [
+    24,
+    8,
+    20,
+    21,
+    2,
+    15
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 6001,
+   "main": [
+    25,
+    27,
+    26,
+    9,
+    14,
+    11
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 6002,
+   "main": [
+    13,
+    22,
+    3,
+    11,
+    23,
+    24
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 6003,
+   "main": [
+    4,
+    17,
+    5,
+    7,
+    25,
+    20
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 6004,
+   "main": [
+    25,
+    7,
+    17,
+    22,
+    12,
+    3
+   ],
+   "extra": 6
+  },
+  {
+   "seed": 6005,
+   "main": [
+    11,
+    3,
+    6,
+    23,
+    24,
+    7
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 6006,
+   "main": [
+    4,
+    11,
+    5,
+    22,
+    15,
+    19
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 6007,
+   "main": [
+    23,
+    4,
+    21,
+    25,
+    20,
+    11
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 6008,
+   "main": [
+    7,
+    10,
+    22,
+    9,
+    14,
+    5
+   ],
+   "extra": 2
+  },
+  {
+   "seed": 6009,
+   "main": [
+    22,
+    14,
+    10,
+    23,
+    24,
+    11
+   ],
+   "extra": 5
+  }
+ ],
+ "chaos_check": {
+  "base": {
+   "main": [
+    24,
+    8,
+    20,
+    21,
+    2,
+    15
+   ],
+   "extra": 5
+  },
+  "perturbed": {
+   "main": [
+    7,
+    5,
+    15,
+    22,
+    3,
+    26
+   ],
+   "extra": 5
+  },
+  "changed": true,
+  "perturb_m": 1e-09,
+  "seed": 6000
+ },
+ "notes": ""
+}

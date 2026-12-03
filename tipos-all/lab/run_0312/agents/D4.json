@@ -1,0 +1,375 @@
+{
+ "id": "D4",
+ "factors": {
+  "group": "atmospheric pressure and air density",
+  "varied_param": "p_hPa (T_room_C=22, RH=45 left at defaults: other agents own them)",
+  "formula": "p_hPa = [P_ref(192 m,18:00) + dp_fc] * exp(-g (z-192)/(Rd Tv)) + (dp_stack + dp_hvac + dp_wind + dp_drum)/100",
+  "P_ref_192m_18h_hPa": 1013.19,
+  "sigma_forecast_hPa": 0.85,
+  "ensemble_192m_hPa": [
+   1013.7,
+   1014.1,
+   1013.0,
+   1013.1,
+   1011.5,
+   1013.75
+  ],
+  "obs_check_09h_192m_hPa": {
+   "from_METAR_LZIB_Q1037": 1013.18,
+   "open_meteo_current": 1013.2
+  },
+  "T18_C": -3.0,
+  "RH18": 80.0,
+  "Tv_K": 270.55,
+  "dp_dz_hPa_per_m": 0.1279,
+  "z_studio_m_range": [
+   150.0,
+   200.0
+  ],
+  "stack_Pa_per_m": 1.119,
+  "neutral_plane_m_range": [
+   5.0,
+   50.0
+  ],
+  "hvac_Pa_range": [
+   0.0,
+   15.0
+  ],
+  "wind_Pa_amplitude": 2.79,
+  "drum_overpressure_Pa_range": [
+   20.0,
+   100.0
+  ],
+  "per_sim_breakdown": [
+   {
+    "i": 0,
+    "forecast_err_hPa": -0.123,
+    "z_studio_m": 192.9,
+    "p_outdoor_hPa": 1012.96,
+    "stack_Pa": -20.1,
+    "hvac_Pa": 5.3,
+    "wind_Pa": -1.2,
+    "drum_Pa": 30.3,
+    "p_hPa": 1013.1,
+    "rho_kg_m3": 1.19044
+   },
+   {
+    "i": 1,
+    "forecast_err_hPa": -0.628,
+    "z_studio_m": 173.0,
+    "p_outdoor_hPa": 1015.0,
+    "stack_Pa": -44.9,
+    "hvac_Pa": 7.3,
+    "wind_Pa": -0.7,
+    "drum_Pa": 83.3,
+    "p_hPa": 1015.45,
+    "rho_kg_m3": 1.19321
+   },
+   {
+    "i": 2,
+    "forecast_err_hPa": 1.041,
+    "z_studio_m": 165.0,
+    "p_outdoor_hPa": 1017.7,
+    "stack_Pa": -8.2,
+    "hvac_Pa": 13.1,
+    "wind_Pa": 2.5,
+    "drum_Pa": 63.2,
+    "p_hPa": 1018.41,
+    "rho_kg_m3": 1.19671
+   },
+   {
+    "i": 3,
+    "forecast_err_hPa": -1.145,
+    "z_studio_m": 198.1,
+    "p_outdoor_hPa": 1011.27,
+    "stack_Pa": -55.7,
+    "hvac_Pa": 8.8,
+    "wind_Pa": -1.9,
+    "drum_Pa": 46.1,
+    "p_hPa": 1011.25,
+    "rho_kg_m3": 1.18826
+   },
+   {
+    "i": 4,
+    "forecast_err_hPa": 0.139,
+    "z_studio_m": 187.9,
+    "p_outdoor_hPa": 1013.86,
+    "stack_Pa": -24.5,
+    "hvac_Pa": 14.4,
+    "wind_Pa": 0.5,
+    "drum_Pa": 20.9,
+    "p_hPa": 1013.97,
+    "rho_kg_m3": 1.19147
+   },
+   {
+    "i": 5,
+    "forecast_err_hPa": -0.305,
+    "z_studio_m": 181.2,
+    "p_outdoor_hPa": 1014.26,
+    "stack_Pa": -14.8,
+    "hvac_Pa": 11.5,
+    "wind_Pa": 2.2,
+    "drum_Pa": 75.5,
+    "p_hPa": 1015.01,
+    "rho_kg_m3": 1.1927
+   },
+   {
+    "i": 6,
+    "forecast_err_hPa": 1.377,
+    "z_studio_m": 151.8,
+    "p_outdoor_hPa": 1019.73,
+    "stack_Pa": -30.9,
+    "hvac_Pa": 10.3,
+    "wind_Pa": 0.8,
+    "drum_Pa": 36.4,
+    "p_hPa": 1019.9,
+    "rho_kg_m3": 1.19847
+   },
+   {
+    "i": 7,
+    "forecast_err_hPa": -0.99,
+    "z_studio_m": 156.8,
+    "p_outdoor_hPa": 1016.71,
+    "stack_Pa": -28.6,
+    "hvac_Pa": 3.2,
+    "wind_Pa": 1.5,
+    "drum_Pa": 84.4,
+    "p_hPa": 1017.31,
+    "rho_kg_m3": 1.19541
+   },
+   {
+    "i": 8,
+    "forecast_err_hPa": 0.381,
+    "z_studio_m": 175.0,
+    "p_outdoor_hPa": 1015.75,
+    "stack_Pa": -35.9,
+    "hvac_Pa": 2.8,
+    "wind_Pa": -2.7,
+    "drum_Pa": 52.1,
+    "p_hPa": 1015.91,
+    "rho_kg_m3": 1.19376
+   },
+   {
+    "i": 9,
+    "forecast_err_hPa": 0.521,
+    "z_studio_m": 165.5,
+    "p_outdoor_hPa": 1017.11,
+    "stack_Pa": -50.2,
+    "hvac_Pa": 1.1,
+    "wind_Pa": -0.4,
+    "drum_Pa": 97.2,
+    "p_hPa": 1017.59,
+    "rho_kg_m3": 1.19574
+   }
+  ],
+  "p_hPa_range": [
+   1011.25,
+   1019.9
+  ],
+  "rho_kg_m3_range": [
+   1.18826,
+   1.19847
+  ],
+  "rho_default_1013": 1.19032,
+  "rel_rho_change_vs_default": [
+   -0.00173,
+   0.00684
+  ],
+  "jet_speed_change": "U = air_speed*sqrt(1.25/rho) -> dU/U = -0.5 drho/rho; rho*U^2 (drag on a resting ball) is invariant",
+  "terminal_velocity_m_s": [
+   7.9914,
+   8.0257
+  ],
+  "magnitude_note": "building/ventilation terms are 0.05-0.6 hPa (5e-5..6e-4 of p); hourly pressure tendency ~0.1 hPa/h"
+ },
+ "data_sources": [
+  "https://api.open-meteo.com/v1/forecast?latitude=48.15&longitude=17.07&hourly=temperature_2m,relative_humidity_2m,surface_pressure,pressure_msl&timezone=Europe/Bratislava&forecast_days=1 (best_match, 176 m: 18:00 sp 1015.8 hPa, T -3.0 C, RH 80 %)",
+  "https://api.open-meteo.com/v1/forecast?latitude=48.152&longitude=17.069&hourly=surface_pressure,...&models=icon_seamless,ecmwf_ifs025,gfs_seamless,meteofrance_seamless,ukmo_seamless (192 m, 18:00 sp 1013.7/1014.1/1013.0/1013.1/1011.5 hPa)",
+  "https://api.open-meteo.com/v1/forecast?latitude=48.152&longitude=17.069&current=surface_pressure,... (09:00: 1013.2 hPa at 192 m, -5.0 C)",
+  "https://aviationweather.gov/api/data/metar?ids=LZIB&hours=6&format=raw (METAR LZIB 030800Z M05/M06 Q1037)",
+  "https://api.open-meteo.com/v1/elevation (studio point 192 m; 145-215 m within ~400 m; LZIB 131 m)",
+  "physics: hypsometric equation; stack effect dp=(rho_out-rho_in) g h; ASHRAE building pressurization +2.5..12.5 Pa; drum blower overpressure ~0.5 rho U^2",
+  "raw downloads: /tmp/claude-0/-home-user-Mobil/719827ba-fdad-545b-9011-edbf1daf2521/scratchpad/sim0312/D4/"
+ ],
+ "params_per_sim": [
+  {
+   "p_hPa": 1013.1
+  },
+  {
+   "p_hPa": 1015.45
+  },
+  {
+   "p_hPa": 1018.41
+  },
+  {
+   "p_hPa": 1011.25
+  },
+  {
+   "p_hPa": 1013.97
+  },
+  {
+   "p_hPa": 1015.01
+  },
+  {
+   "p_hPa": 1019.9
+  },
+  {
+   "p_hPa": 1017.31
+  },
+  {
+   "p_hPa": 1015.91
+  },
+  {
+   "p_hPa": 1017.59
+  }
+ ],
+ "sims": [
+  {
+   "seed": 4000,
+   "main": [
+    22,
+    12,
+    11,
+    17,
+    2,
+    24
+   ],
+   "extra": 3
+  },
+  {
+   "seed": 4001,
+   "main": [
+    21,
+    26,
+    7,
+    25,
+    1,
+    5
+   ],
+   "extra": 5
+  },
+  {
+   "seed": 4002,
+   "main": [
+    9,
+    3,
+    2,
+    22,
+    7,
+    17
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 4003,
+   "main": [
+    9,
+    25,
+    1,
+    7,
+    4,
+    21
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 4004,
+   "main": [
+    25,
+    9,
+    27,
+    22,
+    26,
+    3
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 4005,
+   "main": [
+    6,
+    22,
+    2,
+    19,
+    5,
+    13
+   ],
+   "extra": 1
+  },
+  {
+   "seed": 4006,
+   "main": [
+    6,
+    23,
+    21,
+    4,
+    19,
+    16
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 4007,
+   "main": [
+    7,
+    23,
+    16,
+    4,
+    18,
+    17
+   ],
+   "extra": 4
+  },
+  {
+   "seed": 4008,
+   "main": [
+    19,
+    18,
+    9,
+    13,
+    11,
+    1
+   ],
+   "extra": 7
+  },
+  {
+   "seed": 4009,
+   "main": [
+    8,
+    5,
+    3,
+    25,
+    26,
+    18
+   ],
+   "extra": 5
+  }
+ ],
+ "chaos_check": {
+  "base": {
+   "main": [
+    22,
+    12,
+    11,
+    17,
+    2,
+    24
+   ],
+   "extra": 3
+  },
+  "perturbed": {
+   "main": [
+    24,
+    23,
+    27,
+    25,
+    4,
+    13
+   ],
+   "extra": 6
+  },
+  "perturb_m": 1e-09,
+  "changed": true
+ },
+ "notes": "Only p_hPa varied: 1011.25-1019.9 hPa vs default 1013 (rho 1.18826-1.19847 kg/m3, -0.17..+0.68 % vs default). Altitude (150-200 m) dominates (~0.128 hPa/m), forecast spread 0.85 hPa, building stack/HVAC/wind/drum terms together < 1.5 hPa. Same seed 4000 with default params: [5, 3, 9, 20, 21, 15] + 6 vs sim0 [22, 12, 11, 17, 2, 24] + 3. Chaos check (perturb 1e-9 m): numbers CHANGED. Pressure enters only via rho; with the constant-pressure fan rho*U^2 is invariant, so the systematic effect is ~0.1 % in jet speed/terminal velocity; any difference between sims is chaotic amplification, not a bias toward particular numbers."
+}
